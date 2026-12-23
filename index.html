@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monte sua caneca</title>
+<meta name="description" content="Monte sua caneca personalizada e envie o pedido para a Bambolê.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Pacifico&display=swap">
+<style>
+:root{color-scheme:light;--roxo:#54228f;--escuro:#2b0f4d;--tinta:#26153d;--rosa:#e6217f;--claro:#f3ebfc;--linha:#cbb8e2;--verde:#0a7a3c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--roxo);color:var(--tinta);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,fieldset{margin:0;padding:0;border:0}
+button,input,a.zap{font:inherit}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{color:#fff;padding:26px 16px 6px;text-align:center}
+h1{font:400 clamp(34px,9vw,52px)/1.2 Pacifico,cursive}
+header p{max-width:34em;margin:6px auto 0}
+.palco{position:sticky;top:0;z-index:2;background:var(--roxo);padding:6px 16px 10px;text-align:center}
+.palco svg{display:block;width:100%;height:clamp(150px,27vh,230px);margin:auto}
+.palco small{color:#fff;font-size:14px}
+</style>
+<header>
+  <h1>Monte sua caneca</h1>
+  <p>Toque nas opções, veja como fica e envie o pedido.</p>
+</header>
+<main>
+<section class="palco" aria-label="Desenho da caneca">
+  <svg id="desenho" viewBox="0 0 500 240" role="img" aria-label="Os dois lados da caneca com as opções escolhidas"></svg>
+  <small>Desenho só para dar uma ideia da arte.</small>
+</section>
+
+<style>
+form{background:#fff;padding:26px max(16px,4vw) 40px;border-radius:26px 26px 0 0}
+fieldset{margin-bottom:32px;scroll-margin-top:calc(clamp(150px,27vh,230px) + 56px)}
+legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:10px}
+.op{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;margin-bottom:8px;border:2px solid var(--linha);border-radius:14px;cursor:pointer}
+.op input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--roxo)}
+.op:has(:checked){border-color:var(--roxo);background:var(--claro);font-weight:700}
+.sub{padding:4px 0 12px 14px;margin:0 0 8px 10px}
+.sub>p{font-weight:700;margin-bottom:6px}
+.cores{display:flex;flex-wrap:wrap;gap:8px}
+.cor{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border:2px solid var(--linha);border-radius:99px;cursor:pointer;font-size:16px}
+.cor input{position:absolute;opacity:0;width:1px;height:1px}
+.cor i{width:26px;height:26px;border-radius:50%;border:1px solid #0003}
+.cor:has(:checked){border-color:var(--roxo);background:var(--claro);font-weight:700}
+.cor:has(:focus-visible){outline:3px solid var(--rosa);outline-offset:2px}
+.txt{display:block;width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--linha);border-radius:12px;background:#fff;color:var(--tinta);margin-top:8px}
+.falta legend::after{content:" Falta responder";color:#b3124f;font-size:15px}
+.qtd{display:flex;gap:8px;align-items:center}
+.qtd button{width:52px;height:52px;border:0;border-radius:14px;background:var(--roxo);color:#fff;font-size:26px;font-weight:800;cursor:pointer}
+.qtd input{width:90px;margin:0;text-align:center;font-weight:800;font-size:20px;height:52px}
+.fim h2{font-size:21px;line-height:1.25;font-weight:800;margin-bottom:10px}
+#resumo{white-space:pre-wrap;overflow-wrap:anywhere;background:#dcf5d2;border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:16px}
+.foto{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#ffe45c;color:#26153d}
+.zap{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:16px;padding:10px 16px;border-radius:16px;background:var(--verde);color:#fff;font-weight:800;font-size:19px;text-decoration:none;text-align:center}
+#aviso{color:#b3124f;font-weight:700;margin-top:10px}
+.mais{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mais button{flex:1 1 150px;min-height:48px;border:2px solid var(--roxo);border-radius:14px;background:#fff;color:var(--roxo);font-weight:700;cursor:pointer}
+.zap.btn{width:100%;border:0;cursor:pointer}.zap.btn:disabled{opacity:.7;cursor:wait}
+.anexar{display:flex;align-items:center;justify-content:center;min-height:60px;border:2px dashed var(--roxo);border-radius:14px;color:var(--roxo);font-weight:800;cursor:pointer;text-align:center;padding:10px}
+.anexar:has(:focus-visible){outline:3px solid var(--rosa)}.anexar input{position:absolute;opacity:0;width:1px;height:1px}
+#minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
+#minis div{position:relative;font-size:14px;text-align:center}#minis img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--claro)}
+#minis button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;border-radius:0 12px 0 12px;background:var(--escuro);color:#fff;font-size:22px;cursor:pointer}
+.dica{font-size:15px;margin-top:8px}
+#ok{background:#fff;border-radius:26px 26px 0 0;padding:32px max(16px,4vw) 48px}#ok h2{font-size:28px;line-height:1.2;margin-bottom:8px}
+.nota{font-size:15px;margin-top:12px}
+footer{background:var(--escuro);color:#fff;padding:24px 16px;text-align:center;font-size:15px}
+footer b{display:block;font:400 24px/1.4 Pacifico,cursive}
+@media(min-width:860px){
+ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;max-width:1240px;margin:auto}
+ .palco{padding:40px 24px}.palco svg{height:auto}
+ form{border-radius:26px 26px 0 0;margin-top:20px}fieldset{scroll-margin-top:24px}}
+</style>
+<form id="form" novalidate>
+  <fieldset id="q-caneca"><legend>Cor da caneca</legend></fieldset>
+  <fieldset id="q-fundo"><legend>Fundo da arte</legend></fieldset>
+  <fieldset id="q-foto"><legend>Como vai a foto</legend></fieldset>
+  <fieldset id="q-lado"><legend>Outro lado da caneca</legend></fieldset>
+  <fieldset id="q-qtd"><legend>Quantidade</legend>
+    <div class="qtd"><button type="button" id="menos" aria-label="Diminuir">−</button>
+    <input class="txt" id="qtd" type="number" inputmode="numeric" min="1" value="1" aria-label="Quantidade de canecas">
+    <button type="button" id="mais" aria-label="Aumentar">+</button></div></fieldset>
+  <fieldset id="q-data"><legend>Para que dia precisa?</legend>
+    <input class="txt" id="data" type="date" aria-label="Data em que precisa da caneca"></fieldset>
+  <fieldset id="q-arquivos" hidden><legend>Suas fotos</legend>
+    <label class="anexar">Escolher fotos<input type="file" id="arquivos" accept="image/*" multiple></label>
+    <div id="minis"></div>
+    <p class="dica" id="dica-lados" hidden>A foto 1 vai de um lado e a foto 2 do outro.</p>
+    <p class="dica">Até 6 fotos. Se preferir, mande depois pelo WhatsApp da loja.</p>
+    <p class="dica" id="erro-foto" role="alert" style="color:#b3124f;font-weight:700"></p></fieldset>
+  <fieldset id="q-nome" hidden><legend>Seu nome</legend>
+    <input class="txt" id="nome" type="text" maxlength="80" autocomplete="name" aria-label="Seu nome"></fieldset>
+  <fieldset id="q-fone" hidden><legend>Seu WhatsApp, com DDD</legend>
+    <input class="txt" id="fone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" placeholder="(44) 90000-0000" aria-label="Seu WhatsApp com DDD">
+    <p class="dica">É por ele que a loja fala com você sobre o pedido.</p></fieldset>
+  <section class="fim">
+    <h2>Confira seu pedido</h2>
+    <div id="resumo" aria-live="polite"></div>
+    <p class="foto" id="lembrete"><b>As fotos vão pela conversa.</b> Depois de enviar o pedido, mande as fotos no WhatsApp. Se puder, mande como documento, para não perder qualidade.</p>
+    <a class="zap" id="zap" href="https://wa.me/5544991478917" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+    <button type="button" class="zap btn" id="enviar" hidden>Enviar pedido</button>
+    <p id="aviso" role="alert"></p>
+    <div class="mais"><button type="button" id="copiar">Copiar pedido</button><button type="button" id="limpar">Montar outra caneca</button></div>
+    <p class="nota" id="nota">Se o WhatsApp não abrir, copie o pedido e mande para (44) 99147-8917.</p>
+  </section>
+</form>
+<section id="ok" hidden tabindex="-1">
+  <h2 id="ok-t"></h2><p id="ok-p"></p>
+  <a class="zap" id="ok-zap" target="_blank" rel="noopener" href="https://wa.me/5544991478917">Falar com a loja no WhatsApp</a>
+  <div class="mais"><button type="button" id="ok-novo">Montar outra caneca</button></div>
+</section>
+</main>
+<footer><b>Bambolê</b>Embalagens &amp; Festas</footer>
+
+<script>
+{
+/* ====== PARA EDITAR ====== */
+/* Endereço do App da Web da planilha (termina em /exec). Vazio = o pedido vai pelo WhatsApp. */
+const PLANILHA='https://script.google.com/macros/s/AKfycbz7g6D2xtUroOZ3hsHZh0muYURKiL_RR0T16g45HCF_EwFkhEXFcSfWmjTaX8GKT_I/exec';
+/* WhatsApp da loja e cores disponíveis */
+const ZAP='5544991478917';
+const CORES_ALCA=[['Vermelha','#d9202a'],['Rosa','#f56fae'],['Azul','#1f5fd0'],['Amarela','#ffd01f'],['Verde','#1c9a4b'],['Preta','#1d1b22']];
+const CORES_FUNDO=[['Rosa','#f9a3cb'],['Vermelho','#d9202a'],['Amarelo','#ffd84a'],['Verde','#5cc27a'],['Azul-claro','#8fd0f5'],['Azul-escuro','#1d3f91'],['Lilás','#bb9be8'],['Preto','#1d1b22']];
+/* =============================================================== */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const Q={
+ caneca:[['branca','Toda branca'],['alca','Branca com alça colorida',{cores:CORES_ALCA,p:'Qual cor?'}]],
+ fundo:[['branco','Branco, sem fundo'],['cor','Cor lisa',{cores:CORES_FUNDO,p:'Qual cor?'}],['outro','Outro (praia, flores, céu...)',{p:'Qual?',ph:'Ex.: praia, flores, céu'}]],
+ foto:[['moldura','Em moldura'],['recorte','Recortada, só a pessoa, sem o fundo da foto'],['inteira','Foto inteira, sem moldura'],['sem','Sem foto']],
+ lado:[['repetir','Repetir a mesma foto'],['outra','Colocar outra foto'],['nome','Colocar nome ou frase',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['desenho','Colocar desenho ou logo',{p:'Qual?',ph:'Ex.: coração, logo da empresa'}],['fundo','Deixar só o fundo']]};
+for(const q in Q)$('q-'+q).insertAdjacentHTML('beforeend',Q[q].map(([v,t,s])=>{
+ const id=q+'-'+v;
+ return `<label class="op"><input type="radio" name="${q}" id="${id}" value="${v}"><span id="t-${id}">${t}</span></label>`+(s?`<div class="sub" id="s-${id}" hidden><p>${s.p}</p>`+
+ (s.cores?`<div class="cores">${[...s.cores,['Outra cor','conic-gradient(#e33,#fd3,#3b6,#39f,#a4e,#e33)']].map(([n,c],i)=>`<label class="cor"><input type="radio" name="c-${id}" id="c-${id}-${i}" value="${n}"><i style="background:${c}"></i>${n}</label>`).join('')}</div>`:'')+
+ `<input class="txt" type="text" id="x-${id}" maxlength="120" autocomplete="off" aria-label="${s.p}" placeholder="${s.ph||'Escreva a cor'}"></div>`:'')}).join(''));
+
+const val=n=>document.querySelector(`input[name="${n}"]:checked`)?.value||'';
+const opc=(q,v)=>Q[q].find(o=>o[0]===v);
+/* detalhe escrito ou cor escolhida em uma opção */
+function det(q,v){const s=opc(q,v)?.[2];if(!s)return null;const id=q+'-'+v,x=$('x-'+id).value.trim();
+ if(!s.cores)return x;const c=val('c-'+id);return c==='Outra cor'?x:c}
+const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const qtd=()=>{const n=+$('qtd').value;return Number.isInteger(n)&&n>0?n:0};
+
+function faltas(){const f=[];
+ for(const q in Q){const v=val(q);if(!v||det(q,v)==='')f.push('q-'+q)}
+ if(!qtd())f.push('q-qtd');
+ if(!$('data').value||$('data').value<hojeISO())f.push('q-data');
+ if(DIRETO){if(!$('nome').value.trim())f.push('q-nome');if(!/^\d{10,11}$/.test(fone()))f.push('q-fone')}
+ return f}
+const DIRETO=!!PLANILHA;
+let fotos=[],pid=null,enviando=false;
+const fone=()=>{const d=$('fone').value.replace(/\D/g,'');return d.length>11&&d.startsWith('55')?d.slice(2):d};
+const usaFoto=()=>['moldura','recorte','inteira'].includes(val('foto'))||val('lado')==='outra';
+
+const l=(q)=>{const v=val(q);if(!v)return '____';const d=det(q,v);
+  let t=v==='outro'?'':$('t-'+q+'-'+v).textContent;
+  if(d===null)return t;const e=d||'____';return t?t+': '+e:e};
+function texto(){
+ let dia='____';const d=$('data').value;
+ if(d&&d>=hojeISO()){const [a,m,j]=d.split('-').map(Number);dia=new Date(a,m-1,j).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'})}
+ return ['☕ *PEDIDO DE CANECA PERSONALIZADA*','',...(DIRETO?['*Nome:* '+($('nome').value.trim()||'____')]:[]),'*Cor da caneca:* '+l('caneca'),'*Fundo da arte:* '+l('fundo'),'*Foto:* '+l('foto'),'*Outro lado:* '+l('lado'),'*Quantidade:* '+(qtd()||'____'),'*Para o dia:* '+dia].join('\n')+(usaFoto()&&!DIRETO?'\n\n📸 Vou mandar as fotos aqui na conversa.':'')}
+
+/* ---------- desenho ---------- */
+const pessoa='<path d="M-32 46Q-32 13 0 13T32 46Z" fill="#e6217f"/><path d="M-20 -8Q-24 -34 0 -34T20 -8Q24 14 14 18H-14Q-24 14 -20 -8Z" fill="#3b2016"/><path d="M-6 6H6V18Q0 23 -6 18Z" fill="#b9764b"/><ellipse cy="-7" rx="15" ry="18" fill="#d6976a"/><path d="M-15 -9Q-12 -26 4 -25T15 -9Q4 -12 0 -19Q-4 -11 -15 -9Z" fill="#3b2016"/><circle cx="-6" cy="-5" r="1.8"/><circle cx="6" cy="-5" r="1.8"/><path d="M-6 2Q0 8 6 2" fill="none" stroke="#7c2a2a" stroke-width="2" stroke-linecap="round"/>';
+const cao='<path d="M-26 46Q-26 14 0 14T26 46Z" fill="#b8763a"/><path d="M-9 46Q-9 24 0 24T9 46Z" fill="#fff2dc"/><ellipse cy="-6" rx="21" ry="22" fill="#c98645"/><path d="M-16 -22Q-34 -22 -30 8Q-20 8 -16 -8ZM16 -22Q34 -22 30 8Q20 8 16 -8Z" fill="#7b4619"/><ellipse cy="5" rx="11" ry="9" fill="#fff2dc"/><circle cx="-8" cy="-9" r="2.6"/><circle cx="8" cy="-9" r="2.6"/><ellipse cy="1" rx="4" ry="3"/><path d="M-5 8Q0 12 5 8" fill="none" stroke="#000" stroke-width="1.6"/>';
+function foto(quem,modo){
+ const cena=`<rect x="-44" y="-46" width="88" height="92" fill="#a6e0ee"/><path d="M-44 24Q-10 8 44 26V46H-44Z" fill="#6cbf72"/>${quem}`;
+ if(modo==='recorte')return `<g transform="translate(75 134) scale(1.12)"><g stroke="#fff" stroke-width="9" stroke-linejoin="round">${quem}</g>${quem}</g>`;
+ if(modo==='inteira')return `<g transform="translate(75 135) scale(1.18)">${cena}</g>`;
+ return `<g transform="translate(75 135) scale(.92)">${cena}<rect x="-44" y="-46" width="88" height="92" rx="3" fill="none" stroke="#c88a1c" stroke-width="12"/><rect x="-44" y="-46" width="88" height="92" rx="3" fill="none" stroke="#ffd66b" stroke-width="7"/></g>`}
+const flor=(x,y,c)=>`<g transform="translate(${x} ${y})" fill="${c}">${[0,72,144,216,288].map(a=>`<ellipse cy="-8" rx="6" ry="8" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="#ffd84a"/></g>`;
+function fundo(){const v=val('fundo');
+ if(v==='cor'){const c=CORES_FUNDO.find(c=>c[0]===val('c-fundo-cor'));return `<rect width="150" height="230" fill="${c?c[1]:'#e4dcef'}"/>`}
+ if(v==='outro'){const t=$('x-fundo-outro').value.toLowerCase();
+  if(/flor|rosa|jardim/.test(t))return '<rect width="150" height="230" fill="#ffe3ef"/>'+[[18,88],[60,82],[110,90],[140,120],[14,130],[136,166],[24,176],[70,192],[112,190]].map(([x,y],i)=>flor(x,y,['#e6217f','#a55be0','#ff8a5c'][i%3])).join('');
+  if(/praia|mar\b|areia/.test(t))return '<rect width="150" height="230" fill="#9fe0f7"/><circle cx="118" cy="92" r="14" fill="#ffd84a"/><rect y="128" width="150" height="100" fill="#22a3bf"/><path d="M0 164Q40 150 80 164T150 160V230H0Z" fill="#f6dca0"/>';
+  return '<rect width="150" height="230" fill="#8fd0f5"/><g fill="#fff"><path d="M6 104q2-14 16-12q8-12 20-2q14-2 14 14Z"/><path d="M92 92q2-12 14-10q8-10 18-1q12-1 12 11Z"/><path d="M84 184q2-14 16-12q8-12 20-2q14-2 14 14Z"/></g>'}
+ return ''}
+const vazio=t=>`<rect x="22" y="94" width="106" height="82" rx="8" fill="none" stroke="#a58cc4" stroke-width="2.5" stroke-dasharray="7 6"/><text x="75" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="#6b4a95" font-family="Nunito,sans-serif">${t}</text>`;
+function frase(t){const ps=t.split(/\s+/),L=[''];for(const p of ps){const u=L[L.length-1];if(u&&(u+' '+p).length>11)L.push(p);else L[L.length-1]=(u+' '+p).trim()}
+ const l=L.slice(0,4);if(L.length>4)l[3]+='…';const m=Math.max(...l.map(s=>s.length)),f=Math.min(30,190/m,96/l.length/1.15);
+ return l.map((s,i)=>`<text x="75" y="${138+(i-(l.length-1)/2)*f*1.25+f*.3}" text-anchor="middle" font-size="${f}" font-family="Pacifico,cursive" fill="#2b0f4d" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(s)}</text>`).join('')}
+function caneca(x,dir,arte,cor,leg){
+ const h=dir?'M146 82C206 70 206 182 146 170':'M4 82C-56 70 -56 182 4 170',k=dir?'a':'b';
+ return `<g transform="translate(${x} -8)"><ellipse cx="75" cy="213" rx="96" ry="9" fill="#2b0f4d" opacity=".45"/>
+ <path d="${h}" fill="none" stroke="#2b0f4d" stroke-opacity=".25" stroke-width="21"/><path d="${h}" fill="none" stroke="${cor}" stroke-width="17"/>
+ <path d="M0 44V196Q75 222 150 196V44Z" fill="#fff"/>
+ <clipPath id="k${k}"><path d="M0 60Q75 86 150 60V190Q75 216 0 190Z"/></clipPath><g clip-path="url(#k${k})">${fundo()}${arte}</g>
+ <path d="M118 52V206Q138 202 150 196V44Z" fill="#2b0f4d" opacity=".12"/><path d="M10 56V196L20 199V58Z" fill="#fff" opacity=".45"/>
+ <ellipse cx="75" cy="44" rx="75" ry="14" fill="#fff"/><ellipse cx="75" cy="45" rx="68" ry="10" fill="#d9cfe6"/>
+ <text x="75" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">${leg}</text></g>`}
+function desenhar(){
+ const f=val('foto'),l=val('lado'),c=CORES_ALCA.find(c=>c[0]===val('c-caneca-alca'));
+ const cor=val('caneca')==='alca'?(c?c[1]:'#b9a6d3'):'#f1ecf7';
+ const a=!f?vazio('sua foto'):f==='sem'?'':foto(pessoa,f);
+ const b=!l?vazio('outro lado'):l==='repetir'?(f?a:vazio('sua foto')):l==='outra'?foto(cao,f&&f!=='sem'?f:'inteira'):l==='nome'?frase($('x-lado-nome').value.trim()||'Seu nome'):l==='desenho'?'<path d="M75 176C20 140 34 98 58 100Q71 101 75 116Q79 101 92 100C116 98 130 140 75 176Z" fill="#e6217f" stroke="#fff" stroke-width="5"/>':'';
+ $('desenho').innerHTML=caneca(40,true,a,cor,'Um lado')+caneca(310,false,b,cor,'Outro lado')}
+
+let tentou=false;
+function atualizar(){
+ for(const q in Q)for(const [v,,s] of Q[q])if(s){const id=q+'-'+v;$('s-'+id).hidden=val(q)!==v;if(s.cores)$('x-'+id).hidden=val('c-'+id)!=='Outra cor'}
+ $('t-lado-repetir').textContent=val('foto')==='sem'?'Repetir a mesma arte':'Repetir a mesma foto';
+ $('lembrete').hidden=DIRETO||!usaFoto();$('q-arquivos').hidden=!DIRETO||!usaFoto();$('dica-lados').hidden=val('lado')!=='outra'||val('foto')==='sem';
+ const t=texto(),f=faltas();
+ $('resumo').innerHTML=esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
+ $('zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
+ if(tentou){document.querySelectorAll('fieldset').forEach(e=>e.classList.toggle('falta',f.includes(e.id)));if(!f.length)$('aviso').textContent=''}
+ desenhar()}
+$('data').min=hojeISO();
+$('form').addEventListener('input',()=>{pid=null;atualizar()});
+$('form').addEventListener('change',atualizar);
+$('form').addEventListener('submit',e=>e.preventDefault());
+const passo=n=>{$('qtd').value=Math.max(1,qtd()+n);$('qtd').dispatchEvent(new Event('input',{bubbles:true}))};
+$('mais').onclick=()=>passo(1);$('menos').onclick=()=>passo(-1);
+function completo(){const f=faltas();tentou=true;atualizar();if(!f.length)return true;
+ $('aviso').textContent=f.length===1?'Falta 1 resposta. Veja a pergunta marcada.':'Faltam '+f.length+' respostas. Veja as perguntas marcadas.';
+ $(f[0]).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return false}
+$('zap').addEventListener('click',e=>{if(!completo())e.preventDefault()});
+$('copiar').onclick=async()=>{if(!completo())return;const b=$('copiar');
+ try{await navigator.clipboard.writeText(texto());b.textContent='Pedido copiado'}
+ catch{const r=getSelection();r.selectAllChildren($('resumo'));b.textContent='Selecionado: toque em copiar'}
+ setTimeout(()=>b.textContent='Copiar pedido',2500)};
+$('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;$('aviso').textContent='';document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));atualizar();scrollTo(0,0)};
+
+/* ---------- pedido direto para a planilha ---------- */
+function miniaturas(){$('minis').innerHTML=fotos.map((f,i)=>`<div><img src="${f.url}" alt="Foto ${i+1}"><button type="button" data-i="${i}" aria-label="Tirar foto ${i+1}">×</button>Foto ${i+1}</div>`).join('')}
+$('arquivos').addEventListener('change',e=>{const er=[];
+ for(const f of e.target.files){
+  if(!/^image\/(jpeg|png|webp|hei[cf])$/.test(f.type))er.push(f.name+' não é uma foto que a página aceita.');
+  else if(f.size>15*1024*1024)er.push(f.name+' passa de 15 MB. Mande essa pelo WhatsApp.');
+  else if(fotos.length>=6){er.push('O limite é de 6 fotos.');break}
+  else fotos.push({f,url:URL.createObjectURL(f),foi:false})}
+ e.target.value='';pid=null;$('erro-foto').textContent=er.join(' ');miniaturas()});
+$('minis').onclick=e=>{const b=e.target.closest('button');if(!b||enviando)return;URL.revokeObjectURL(fotos[b.dataset.i].url);fotos.splice(b.dataset.i,1);pid=null;miniaturas()};
+async function post(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),120000);
+ try{const r=await fetch(PLANILHA,{method:'POST',body:JSON.stringify(o),signal:c.signal}),j=await r.json();if(!j.ok)throw Error(j.erro);return j}finally{clearTimeout(t)}}
+const base64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+const novoId=()=>{const b=crypto.getRandomValues(new Uint8Array(16)),h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')};
+$('enviar').onclick=async()=>{if(enviando||!completo())return;
+ const b=$('enviar'),campos=[...$('form').querySelectorAll('input,button')];
+ enviando=true;campos.forEach(c=>c.disabled=true);$('aviso').textContent='';b.textContent='Enviando pedido...';
+ if(!pid){pid=novoId();fotos.forEach(f=>f.foi=false)}
+ let falhou=0;
+ try{
+  const r=await post({tipo:'pedido',id:pid,nome:$('nome').value.trim(),whatsapp:fone(),caneca:l('caneca'),fundo:l('fundo'),foto:l('foto'),lado:l('lado'),quantidade:qtd(),dia:$('data').value});
+  const fila=usaFoto()?fotos:[];
+  for(const [i,f] of fila.entries()){b.textContent=`Enviando foto ${i+1} de ${fila.length}...`;
+   for(let t=0;t<2&&!f.foi;t++)try{await post({tipo:'foto',id:pid,n:i+1,mime:f.f.type,dados:await base64(f.f)});f.foi=true}catch{}
+   if(!f.foi)falhou++}
+  const n=Number(r.numero);
+  $('ok-t').textContent='Pedido nº '+n+' recebido!';
+  $('ok-p').textContent=falhou?`O pedido chegou, mas ${falhou===1?'1 foto não foi':falhou+' fotos não foram'}. Toque no botão abaixo e mande pelo WhatsApp.`:usaFoto()&&!fotos.length?'Falta só mandar as fotos. Toque no botão abaixo e mande pelo WhatsApp, se puder como documento.':'A loja vai falar com você pelo WhatsApp que você informou.';
+  $('ok-zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent('Oi! Fiz o pedido de caneca nº '+n+' pelo site. Nome: '+$('nome').value.trim());
+  $('form').hidden=true;$('ok').hidden=false;$('ok').focus({preventScroll:true});scrollTo(0,0)
+ }catch{$('aviso').textContent='Não deu para confirmar o envio. Confira a internet e tente de novo, ou mande o pedido pelo WhatsApp, nos botões acima.';$('zap').hidden=false}
+ enviando=false;campos.forEach(c=>c.disabled=false);b.textContent='Enviar pedido'};
+$('ok-novo').onclick=()=>{$('ok').hidden=true;$('form').hidden=false;$('zap').hidden=true;$('limpar').click()};
+if(DIRETO){for(const i of['q-nome','q-fone','enviar'])$(i).hidden=false;for(const i of['zap','copiar','nota'])$(i).hidden=true}
+atualizar();
+}
+</script>
+</body></html>

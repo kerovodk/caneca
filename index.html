@@ -54,7 +54,8 @@ legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:1
 .qtd button{width:52px;height:52px;border:0;border-radius:14px;background:var(--roxo);color:#fff;font-size:26px;font-weight:800;cursor:pointer}
 .qtd input{width:90px;margin:0;text-align:center;font-weight:800;font-size:20px;height:52px}
 .fim h2{font-size:21px;line-height:1.25;font-weight:800;margin-bottom:10px}
-#resumo{white-space:pre-wrap;overflow-wrap:anywhere;background:#dcf5d2;border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:16px}
+#conf{border:0;border-radius:22px;padding:22px 18px;width:min(460px,calc(100vw - 28px));max-height:90dvh;color:var(--tinta)}#conf::backdrop{background:#2b0f4dcc}#conf h2{font-size:24px;line-height:1.2;margin-bottom:12px}
+#resumo{margin:0}#resumo div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--linha)}#resumo dt{font-size:14px;color:#66547f}#resumo dd{margin:0;font-weight:800;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
 .foto{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#ffe45c;color:#26153d}
 .zap{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:16px;padding:10px 16px;border-radius:16px;background:var(--verde);color:#fff;font-weight:800;font-size:19px;text-decoration:none;text-align:center}
 #aviso{color:#b3124f;font-weight:700;margin-top:10px}
@@ -113,8 +114,6 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
     <input class="txt" id="fone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" placeholder="(44) 90000-0000" aria-label="Seu WhatsApp com DDD">
     <p class="dica">É por ele que a loja fala com você sobre o pedido.</p></fieldset>
   <section class="fim">
-    <h2>Confira seu pedido</h2>
-    <div id="resumo" aria-live="polite"></div>
     <p class="foto" id="lembrete"><b>As fotos vão pela conversa.</b> Depois de enviar o pedido, mande as fotos no WhatsApp. Se puder, mande como documento, para não perder qualidade.</p>
     <a class="zap" id="zap" href="https://wa.me/5544991478917" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
     <button type="button" class="zap btn" id="enviar" hidden>Enviar pedido</button>
@@ -123,6 +122,10 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
     <p class="nota" id="nota">Se o WhatsApp não abrir, copie o pedido e mande para (44) 99147-8917.</p>
   </section>
 </form>
+<dialog id="conf" aria-labelledby="conf-t"><h2 id="conf-t">Está tudo certo?</h2>
+  <dl id="resumo"></dl>
+  <button type="button" class="zap btn" id="conf-ok">Confirmar pedido</button>
+  <div class="mais"><button type="button" id="conf-x">Voltar e corrigir</button></div></dialog>
 <section id="ok" hidden tabindex="-1">
   <h2 id="ok-t"></h2><p id="ok-p"></p>
   <a class="zap" id="ok-zap" target="_blank" rel="noopener" href="https://wa.me/5544991478917">Falar com a loja no WhatsApp</a>
@@ -274,7 +277,6 @@ function atualizar(){
  $("arq-txt").textContent=cat==='catalogo'?'Por enquanto, tire uma foto da arte que você escolheu ou procure a imagem no celular.':cat==='arte'?'Aceita imagem ou PDF, até 15 MB cada. O arquivo vai no original.':'';
  $('arq-l').textContent='O envio começa assim que você escolhe. Até 3 arquivos em cada parte.'+(cat==='foto'?' Se preferir, mande depois pelo WhatsApp da loja.':'');
  const t=texto(),f=faltas();
- $('resumo').innerHTML=esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
  $('zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
  if(tentou){document.querySelectorAll('fieldset').forEach(e=>e.classList.toggle('falta',f.includes(e.id)));if(!f.length)$('aviso').textContent=''}
  desenhar()}
@@ -332,7 +334,16 @@ async function post(o,extra){const c=new AbortController(),t=setTimeout(()=>c.ab
  try{const r=await fetch(PLANILHA,{method:'POST',body:JSON.stringify(o),signal:c.signal,...extra}),j=await r.json();if(!j.ok)throw Error(j.erro);return j}finally{clearTimeout(t)}}
 const base64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
 const novoId=()=>{const b=crypto.getRandomValues(new Uint8Array(16)),h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')};
-$('enviar').onclick=async()=>{if(enviando||!completo())return;
+/* resumo antes de enviar */
+$('enviar').onclick=()=>{if(enviando||!completo())return;
+ const L=texto().split('\n').map(x=>/^\*(.+?):\* (.*)$/.exec(x)).filter(Boolean).map(m=>[m[1],m[2]]),n=grupos().reduce((s,g)=>s+fotos.filter(f=>f.lado===g.lado).length,0);
+ const a=L.findIndex(x=>x[0]==='Lado 1');if(a>=0&&L[a][1]===L[a+1][1])L.splice(a,2,['Lados 1 e 2',L[a][1]]);
+ if(grupos().length)L.push(['Fotos e artes',n?n+(n===1?' arquivo anexado':' arquivos anexados'):'Nenhuma ainda. Você pode mandar pelo WhatsApp']);
+ L.push(['Seu WhatsApp',$('fone').value.trim()]);
+ $('resumo').innerHTML=L.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');$('conf').showModal();$('conf').scrollTop=0};
+$('conf-x').onclick=()=>$('conf').close();
+$('conf-ok').onclick=()=>{$('conf').close();mandar()};
+async function mandar(){if(enviando||!completo())return;
  const b=$('enviar'),tudo=[...$('form').querySelectorAll('input,button,textarea')];
  enviando=true;tudo.forEach(c=>c.disabled=true);$('aviso').textContent='';b.textContent='Enviando pedido...';
  if(!pid){pid=novoId();fotos.forEach(f=>f.foi=false)}
@@ -358,7 +369,7 @@ $('enviar').onclick=async()=>{if(enviando||!completo())return;
  }catch(e){if(e.message==='TURNO'||e.message==='DATA'){recusado=true;$('aviso').textContent='A última vaga desse turno acabou de ser preenchida. Escolha outro turno ou outro dia.'}
   else{$('aviso').textContent='Não deu para confirmar o envio. Confira a internet e tente de novo, ou mande o pedido pelo WhatsApp, nos botões acima.';$('zap').hidden=false}}
  enviando=false;tudo.forEach(c=>c.disabled=false);b.textContent='Enviar pedido';verTurnos();
- if(recusado){pid=null;for(const i of'mt')$('turno-'+i).checked=false;await buscarVagas();$('q-data').scrollIntoView()}};
+ if(recusado){pid=null;for(const i of'mt')$('turno-'+i).checked=false;await buscarVagas();$('q-data').scrollIntoView()}}
 $('ok-novo').onclick=()=>{$('ok').hidden=true;$('form').hidden=false;$('zap').hidden=true;$('limpar').click();buscarVagas()};
 if(DIRETO){for(const i of['q-nome','q-fone','enviar'])$(i).hidden=false;for(const i of['zap','copiar','nota'])$(i).hidden=true}
 atualizar();buscarVagas();

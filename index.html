@@ -67,6 +67,7 @@ legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:1
 .minis div{position:relative;font-size:14px;text-align:center}.minis img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--claro)}
 .minis button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;border-radius:0 12px 0 12px;background:var(--escuro);color:#fff;font-size:22px;cursor:pointer}
 .grupo{margin-bottom:18px}.grupo>p{font-weight:700;margin-bottom:6px}
+.minis span{display:block;font-size:14px;font-weight:700}.minis progress{display:block;width:100%;height:8px;margin-top:6px;accent-color:var(--roxo)}.minis .foi{color:var(--verde)}
 .dica{font-size:15px;margin-top:8px}
 #ok{background:#fff;border-radius:26px 26px 0 0;padding:32px max(16px,4vw) 48px}#ok h2{font-size:28px;line-height:1.2;margin-bottom:8px}
 .nota{font-size:15px;margin-top:12px}
@@ -94,7 +95,7 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
   <fieldset id="q-arquivos" hidden><legend>Suas fotos</legend>
     <div class="grupo" id="g-1" hidden><p id="gt-1"></p><label class="anexar">Escolher foto<input type="file" id="arq-1" data-lado="1" accept="image/*" multiple></label><div class="minis" id="m-1"></div></div>
     <div class="grupo" id="g-2" hidden><p id="gt-2"></p><label class="anexar">Escolher foto<input type="file" id="arq-2" data-lado="2" accept="image/*" multiple></label><div class="minis" id="m-2"></div></div>
-    <p class="dica">Até 3 fotos em cada lado. Se preferir, mande depois pelo WhatsApp da loja.</p>
+    <p class="dica">A foto começa a ser enviada assim que você escolhe. Até 3 fotos em cada lado. Se preferir, mande depois pelo WhatsApp da loja.</p>
     <p class="dica" id="erro-foto" role="alert" style="color:#b3124f;font-weight:700"></p></fieldset>
   <fieldset id="q-nome" hidden><legend>Seu nome</legend>
     <input class="txt" id="nome" type="text" maxlength="80" autocomplete="name" aria-label="Seu nome"></fieldset>
@@ -253,15 +254,36 @@ $('copiar').onclick=async()=>{if(!completo())return;const b=$('copiar');
 $('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;$('aviso').textContent='';document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));atualizar();scrollTo(0,0)};
 
 /* ---------- pedido direto para a planilha ---------- */
-function miniaturas(){for(const n of'12')$('m-'+n).innerHTML=fotos.map((f,i)=>f.lado===n?`<div><img src="${f.url}" alt="Foto escolhida"><button type="button" data-i="${i}" aria-label="Tirar esta foto">×</button></div>`:'').join('')}
+function miniaturas(){for(const n of'12')$('m-'+n).innerHTML=fotos.map((f,i)=>f.lado===n?`<div><img src="${f.url}" alt="Foto escolhida"><button type="button" data-i="${i}" aria-label="Tirar esta foto">×</button><progress id="b-${f.cod}" max="100" aria-label="Envio da foto"></progress><span id="p-${f.cod}"></span></div>`:'').join('');fotos.forEach(andar)}
+/* porcentagem do que já chegou na loja */
+const pct=x=>x.previa||x.foi?100:Math.floor(100*(x.feitas||0)/((x.partes||1)+1));
+function andar(x){const s=$('p-'+x.cod),b=$('b-'+x.cod);if(!s)return;const p=pct(x);b.hidden=!x.subindo;b.value=p;s.className=p===100?'foi':'';
+ s.textContent=p===100?'Enviada':!x.subindo?'Vai junto com o pedido':x.partes?'Enviando '+p+'%':'Na fila'}
 for(const n of'12')$('arq-'+n).addEventListener('change',e=>{const er=[];
  for(const f of e.target.files){
   if(!/^image\/(jpeg|png|webp|hei[cf])$/.test(f.type))er.push(f.name+' não é uma foto que a página aceita.');
   else if(f.size>15*1024*1024)er.push(f.name+' passa de 15 MB. Mande essa pelo WhatsApp.');
   else if(fotos.filter(x=>x.lado===n).length>=3){er.push('O limite é de 3 fotos em cada lado.');break}
-  else fotos.push({f,lado:n,url:URL.createObjectURL(f),foi:false})}
+  else{const x={f,lado:n,url:URL.createObjectURL(f),foi:false,cod:novoId()};fotos.push(x);adiantar(x)}}
  e.target.value='';pid=null;$('erro-foto').textContent=er.join(' ');miniaturas()});
-$('q-arquivos').onclick=e=>{const b=e.target.closest('button');if(!b||enviando)return;URL.revokeObjectURL(fotos[b.dataset.i].url);fotos.splice(b.dataset.i,1);pid=null;miniaturas()};
+$('q-arquivos').onclick=e=>{const b=e.target.closest('button');if(!b||enviando)return;const [x]=fotos.splice(b.dataset.i,1);URL.revokeObjectURL(x.url);x.fora=true;if(x.previa)post({tipo:'descartar',id:x.cod}).catch(()=>{});pid=null;miniaturas()};
+/* deixa a foto leve para subir rápido: 2400 pontos é o dobro do que um lado da caneca usa na impressão */
+async function reduzir(f){const u=URL.createObjectURL(f);try{const m=new Image();m.src=u;await m.decode();
+  const w=m.naturalWidth,h=m.naturalHeight,k=Math.min(1,2400/Math.max(w,h));if(k===1&&f.size<9e5)return f;
+  const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});let vaza=false;
+  if(f.type!=='image/jpeg'){c.width=c.height=160;x.drawImage(m,0,0,160,160);vaza=x.getImageData(0,0,160,160).data.some((v,i)=>i%4===3&&v<250)}
+  c.width=Math.round(w*k);c.height=Math.round(h*k);x.imageSmoothingQuality='high';x.drawImage(m,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,vaza?'image/png':'image/jpeg',.87));c.width=c.height=0;return b&&b.size<f.size?b:f}catch{return f}finally{URL.revokeObjectURL(u)}}
+/* manda em pedaços, três por vez, e junta tudo no fim */
+async function emPartes(x){const d=await base64(x.leve),T=190000,N=Math.ceil(d.length/T);x.partes=N;x.feitas=0;andar(x);let i=0;
+ const um=async()=>{while(i<N&&!x.fora){const k=i++;for(let t=0;;t++)try{await post({tipo:'parte',id:x.cod,i:k,dados:d.slice(k*T,k*T+T)});break}catch(e){if(t>1)throw e}x.feitas++;andar(x);if(x.aoAndar)x.aoAndar()}};
+ await Promise.all([um(),um(),um()]);if(x.fora)throw 0;
+ try{await post({tipo:'previa',id:x.cod,mime:x.leve.type,partes:N})}catch{await post({tipo:'previa',id:x.cod,mime:x.leve.type,dados:d})}}
+/* a foto já vai subindo enquanto o cliente preenche o resto, duas por vez */
+let vagasFila=2;const espera=[];
+function adiantar(x){if(!DIRETO)return;x.subindo=true;x.sobe=(async()=>{if(vagasFila>0)vagasFila--;else await new Promise(r=>espera.push(r));
+ try{x.leve=await reduzir(x.f);if(!x.fora&&x.leve.size<5*1024*1024){await emPartes(x);x.previa=true;if(x.fora)post({tipo:'descartar',id:x.cod}).catch(()=>{})}}catch{}
+ finally{x.subindo=false;const p=espera.shift();p?p():vagasFila++;andar(x)}})()}
 async function post(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),120000);
  try{const r=await fetch(PLANILHA,{method:'POST',body:JSON.stringify(o),signal:c.signal}),j=await r.json();if(!j.ok)throw Error(j.erro);return j}finally{clearTimeout(t)}}
 const base64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
@@ -274,8 +296,12 @@ $('enviar').onclick=async()=>{if(enviando||!completo())return;
  try{
   const r=await post({tipo:'pedido',id:pid,nome:$('nome').value.trim(),whatsapp:fone(),caneca:l('caneca'),fundo:l('fundo'),foto:l('foto'),lado:l('lado'),quantidade:qtd(),dia:$('data').value,turno:val('turno')});
   const G=grupos(),fila=G.flatMap(g=>fotos.filter(f=>f.lado===g.lado).map((f,i)=>({f,n:i+1,lado:g.envio}))),semFoto=G.filter(g=>!g.livre&&!fotos.some(f=>f.lado===g.lado));
-  for(const [i,{f,n,lado}] of fila.entries()){b.textContent=`Enviando foto ${i+1} de ${fila.length}...`;
-   for(let t=0;t<2&&!f.foi;t++)try{await post({tipo:'foto',id:pid,lado,n,mime:f.f.type,dados:await base64(f.f)});f.foi=true}catch{}
+  const total=()=>{b.textContent=`Enviando ${fila.length===1?'foto':'fotos'}: ${Math.floor(fila.reduce((s,{f})=>s+pct(f),0)/fila.length)}%`};
+  if(fila.some(({f})=>f.subindo)){total();for(const {f} of fila)f.aoAndar=total;await Promise.all(fila.map(({f})=>f.sobe.then(total)))}
+  const prontas=fila.filter(x=>x.f.previa&&!x.f.foi);
+  if(prontas.length){b.textContent='Finalizando...';try{const j=await post({tipo:'juntar',id:pid,fotos:prontas.map(x=>({previa:x.f.cod,lado:x.lado,n:x.n}))});for(const x of prontas)if(j.feitas.includes(x.f.cod))x.f.foi=true}catch{}}
+  for(const [i,{f,n,lado}] of fila.entries()){if(!f.foi)b.textContent=`Enviando foto ${i+1} de ${fila.length}...`;
+   for(let t=0;t<2&&!f.foi;t++)try{const a=f.leve||f.f;await post({tipo:'foto',id:pid,lado,n,mime:a.type,dados:await base64(a)});f.foi=true}catch{}
    if(!f.foi)falhou++}
   const n=Number(r.numero);
   $('ok-t').textContent='Pedido nº '+n+' recebido!';

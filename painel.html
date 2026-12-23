@@ -28,6 +28,11 @@ header button{min-height:44px;padding:8px 16px;border:2px solid #ffffff80;border
 #lista b{font-size:18px;overflow-wrap:anywhere}#lista small{font-size:14px;overflow-wrap:anywhere}
 .st{justify-self:end;align-self:start;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:800;background:var(--c,#e6e0ee);color:var(--t,#26153d);white-space:nowrap}
 .prazo{font-weight:800;font-size:14px}.prazo.ja{color:var(--erro)}
+.cron{font-weight:800;font-size:14px;color:var(--roxo);justify-self:end;font-variant-numeric:tabular-nums}.cron.ja{color:var(--erro)}
+#cron{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--claro)}#cron b{display:block;font-size:44px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--roxo)}#cron.ja{background:#fde7ee}#cron.ja b{color:var(--erro)}#cron button{min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--roxo);font-weight:800;text-decoration:underline}
+#dp{border:0;border-radius:20px;padding:22px 18px;width:min(420px,calc(100vw - 32px));color:var(--tinta)}#dp::backdrop{background:#2b0f4db0}#dp h2{font-size:22px;line-height:1.25;margin-bottom:14px}
+#rap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#rap button{min-height:50px;border:2px solid var(--linha);border-radius:12px;background:#fff;font-weight:800}
+.hm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.hm label{font-weight:700}#dp .btn+.btn{margin-top:8px}
 .vazio{padding:36px 16px;text-align:center}
 #det{position:fixed;inset:0;z-index:5;background:#fff;overflow:auto;padding:0 16px 40px}
 #det .topo{position:sticky;top:0;background:#fff;padding:10px 0;z-index:1}#det .topo button{min-height:44px;border:0;background:none;color:var(--roxo);font-weight:800;padding:8px 0}
@@ -56,6 +61,11 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}dt{color:#
     <p id="aviso" class="erro" role="status"></p><ul id="lista"></ul></section>
   <section id="det" hidden aria-label="Detalhes do pedido"></section>
 </main>
+<dialog id="dp" aria-labelledby="dp-t"><h2 id="dp-t">Em quanto tempo fica pronto?</h2>
+  <div id="rap"></div>
+  <div class="hm"><label>Horas<input class="campo" id="dp-h" type="number" inputmode="numeric" min="0" max="720"></label><label>Minutos<input class="campo" id="dp-m" type="number" inputmode="numeric" min="0" max="59"></label></div>
+  <p class="erro" id="dp-e" role="alert"></p>
+  <button type="button" class="btn" id="dp-ok">Começar a contar</button><button type="button" class="btn leve" id="dp-sem">Em produção, sem prazo</button><button type="button" class="btn leve" id="dp-x">Voltar</button></dialog>
 <dialog id="grande" aria-label="Foto ampliada"><img id="g-img" alt="Foto do cliente"><button type="button" id="g-x">Fechar</button></dialog>
 <script>
 {
@@ -71,7 +81,7 @@ async function api(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),9
  try{const r=await fetch(PLANILHA,{method:'POST',body:JSON.stringify({chave,...o}),signal:c.signal});j=await r.json()}
  catch{throw Error('Sem conexão com a planilha. Confira a internet e tente de novo.')}finally{clearTimeout(t)}
  if(!j.ok){if(j.erro==='SESSAO'){guardar(null);tela();throw Error('Entre de novo com a senha.')}throw Error(j.erro)}return j}
-function tela(){const d=!!chave;$('login').hidden=d;$('app').hidden=$('atualizar').hidden=$('sair').hidden=!d;if(!d){pedidos=[];mini={};limparFotos();$('det').hidden=true;$('det').innerHTML=$('lista').innerHTML='';if($('grande').open)$('grande').close()}}
+function tela(){const d=!!chave;$('login').hidden=d;$('app').hidden=$('atualizar').hidden=$('sair').hidden=!d;if(!d){pedidos=[];mini={};limparFotos();$('det').hidden=true;$('det').innerHTML=$('lista').innerHTML='';if($('grande').open)$('grande').close();if($('dp').open)$('dp').close()}}
 function limparFotos(){for(const k in cheia)URL.revokeObjectURL(cheia[k].url);cheia={}}
 
 const dias=d=>{if(!d)return null;const [a,m,j]=d.split('-').map(Number),h=new Date();return Math.round((new Date(a,m-1,j)-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5)};
@@ -88,16 +98,23 @@ function desenhar(){
  const L=pedidos.filter(p=>b?(p.nome.toLowerCase().includes(b)||p.numero===b.replace(/^n?º?\s*/,'')||(n.length>3&&fone(p).includes(n))):passa(p,filtro))
   .sort((x,y)=>FIM.includes(x.status)-FIM.includes(y.status)||((x.dia||'9')+x.turno).localeCompare((y.dia||'9')+y.turno)||y.numero-x.numero);
  $('lista').innerHTML=L.map(p=>`<li><button type="button" data-id="${esc(p.id)}" aria-current="${p===at}"><b>nº ${esc(p.numero)} ${esc(p.nome)}</b><span class="st" style="${cor(p.status)}">${esc(p.status||'Sem status')}</span>
-  <small>${esc(p.quantidade)} un. · ${esc(p.caneca)}${p.fotos?` · ${p.fotos} ${p.fotos===1?'foto':'fotos'}`:''}</small><span></span>${prazo(p)}</button></li>`).join('')||`<li class="vazio">${b?'Nenhum pedido com essa busca.':'Nenhum pedido aqui.'}</li>`}
+  <small>${esc(p.quantidade)} un. · ${esc(p.caneca)}${p.fotos?` · ${p.fotos} ${p.fotos===1?'foto':'fotos'}`:''}</small><span></span>${prazo(p)}${conta(p)?`<span class="cron" data-fim="${p.pronto}"></span>`:''}</button></li>`).join('')||`<li class="vazio">${b?'Nenhum pedido com essa busca.':'Nenhum pedido aqui.'}</li>`}
+/* cronômetro: usa o relógio da planilha, para dar igual em todos os aparelhos */
+let dif=0;const PROD='Em produção',conta=p=>p.status===PROD&&p.pronto>0;
+const hms=ms=>{const s=Math.floor(Math.abs(ms)/1000),d=n=>String(n).padStart(2,'0');return Math.floor(s/3600)+':'+d(Math.floor(s/60)%60)+':'+d(s%60)};
+const hora=ms=>{const d=new Date(ms),h=new Date();return (d.toDateString()===h.toDateString()?'hoje':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}))+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+function tique(){const ag=Date.now()+dif;for(const e of document.querySelectorAll('[data-fim]')){const f=+e.dataset.fim-ag,ja=f<=0;
+  if(e.id==='cron'){e.classList.toggle('ja',ja);$('cr-t').textContent=ja?'Passou do prazo há':'Fica pronto em';$('cr-n').textContent=hms(f)}else{e.classList.toggle('ja',ja);e.textContent=ja?'Passou '+hms(f):'⏱ '+hms(f)}}}
+function cronometro(p){const c=$('cr');if(!c)return;c.innerHTML=conta(p)?`<div id="cron" data-fim="${p.pronto}"><span id="cr-t"></span><b id="cr-n" role="timer"></b><span>Previsto para ${esc(hora(p.pronto))}</span><br><button type="button" data-a="prazo">Mudar o tempo</button></div>`:p.status===PROD?'<div id="cron"><span>Em produção, sem prazo marcado.</span><br><button type="button" data-a="prazo">Marcar o tempo</button></div>':'';tique()}
 const aberto=()=>pedidos.find(p=>'#pedido-'+p.numero===location.hash);
 function detalhe(){const p=aberto(),d=$('det');d.hidden=!p;document.body.style.overflow=p&&innerWidth<900?'hidden':'';if(!p){d.innerHTML='';return}
  const m='Oi, '+p.nome.split(' ')[0]+'! Aqui é da Bambolê. Sobre o seu pedido de caneca nº '+p.numero+': ';
  d.innerHTML=`<div class="topo"><button type="button" data-a="voltar">‹ Voltar aos pedidos</button></div><h2>nº ${esc(p.numero)} ${esc(p.nome)}</h2>${prazo(p)}
- <h3>Status</h3><div id="sts">${status.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===p.status}" style="${cor(s)}">${esc(s)}</button>`).join('')}</div><p class="erro" id="e-st" role="status"></p>
+ <h3>Status</h3><div id="sts">${status.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===p.status}" style="${cor(s)}">${esc(s)}</button>`).join('')}</div><p class="erro" id="e-st" role="status"></p><div id="cr"></div>
  <h3>Pedido</h3><dl>${[['Cor da caneca',p.caneca],['Fundo da arte',p.fundo],['Lado 1',p.foto],['Lado 2',p.lado],['Quantidade',p.quantidade],['Para o dia',quando(p)],['WhatsApp',p.whatsapp],['Recebido em',p.recebido?br(p.recebido)+' às '+p.recebido.slice(11):'']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)||'-'}</dd>`).join('')}</dl>
  <div class="acoes"><a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/${fone(p)}?text=${encodeURIComponent(m)}">Chamar no WhatsApp</a></div>
  <h3>Fotos do cliente</h3><div id="fts"></div><p id="e-ft" role="status"></p><div class="acoes"><button type="button" class="btn leve" data-a="todas" hidden>Baixar todas</button></div>`;
- fotos(p)}
+ cronometro(p);fotos(p)}
 async function fotos(p){const f=$('fts');
  if(!mini[p.id]){if(!p.fotos){f.innerHTML='';$('e-ft').textContent='Nenhuma foto veio pela página. Veja se o cliente mandou pelo WhatsApp.';return}
   $('e-ft').textContent='Carregando fotos...';try{const r=await api({tipo:'fotos',id:p.id});if(chave)mini[p.id]=r.fotos}catch(e){if(aberto()===p&&$('e-ft'))$('e-ft').textContent=e.message;return}}
@@ -110,13 +127,13 @@ async function pegar(p,i){const x=mini[p.id][i],k=p.id+x.nome;if(!cheia[k]){cons
   const b=Uint8Array.from(atob(r.dados),c=>c.charCodeAt(0));cheia[k]={url:URL.createObjectURL(new Blob([b],{type:/^image\//.test(r.mime)?r.mime:'application/octet-stream'}))}}return cheia[k].url}
 const limpo=s=>s.replace(/[^\p{L}\d .-]/gu,'').trim();
 async function baixar(p,i){const u=await pegar(p,i),a=document.createElement('a');a.href=u;a.download=limpo('Pedido '+p.numero+' '+p.nome+' - '+mini[p.id][i].nome);document.body.append(a);a.click();a.remove()}
-async function mudar(p,s){if(p.status===s)return;const era=p.status;p.status=s;salvando++;pinta(p);
- try{await api({tipo:'status',id:p.id,status:s})}catch(e){if(p.status===s)p.status=era;pinta(p);if($('e-st'))$('e-st').textContent='Não salvou: '+e.message}finally{salvando--}}
-function pinta(p){desenhar();if(aberto()?.id===p.id){$('e-st').textContent='';document.querySelectorAll('#sts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===p.status))}}
+async function mudar(p,s,horas){if(p.status===s&&horas===undefined)return;const era=p.status,tinha=p.pronto;p.status=s;if(horas!==undefined)p.pronto=horas?Date.now()+dif+horas*36e5:0;salvando++;pinta(p);
+ try{const r=await api({tipo:'status',id:p.id,status:s,horas});if(horas!==undefined){p.pronto=r.pronto;dif=r.agora-Date.now();pinta(p)}}catch(e){if(p.status===s){p.status=era;p.pronto=tinha}pinta(p);if($('e-st'))$('e-st').textContent='Não salvou: '+e.message}finally{salvando--}}
+function pinta(p){desenhar();tique();if(aberto()?.id===p.id){$('e-st').textContent='';document.querySelectorAll('#sts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===p.status));cronometro(p)}}
 async function carregar(quieto){if(!chave||ocupado||salvando)return;ocupado=true;const b=$('atualizar');if(!quieto){b.disabled=true;b.textContent='Atualizando...'}
  try{const r=await api({tipo:'lista'});if(!salvando){const antes=aberto(),k=JSON.stringify(antes),h=pedidos.length?r.pedidos.filter(p=>!pedidos.some(q=>q.id===p.id)).length:0;
-   pedidos=r.pedidos;status=r.status;$('aviso').className='erro bom';$('aviso').textContent=h?(h===1?'Chegou 1 pedido novo!':`Chegaram ${h} pedidos novos!`):'';
-   const ag=aberto();if(antes&&ag&&ag.fotos!==antes.fotos)delete mini[ag.id];desenhar();if(JSON.stringify(ag)!==k||(!ag&&!$('det').hidden))detalhe()}}
+   pedidos=r.pedidos;status=r.status;dif=r.agora-Date.now();$('aviso').className='erro bom';$('aviso').textContent=h?(h===1?'Chegou 1 pedido novo!':`Chegaram ${h} pedidos novos!`):'';
+   const ag=aberto();if(antes&&ag&&ag.fotos!==antes.fotos)delete mini[ag.id];desenhar();tique();if(JSON.stringify(ag)!==k||(!ag&&!$('det').hidden))detalhe()}}
  catch(e){if(chave){$('aviso').className='erro';$('aviso').textContent=e.message}else $('erro-login').textContent=e.message}
  ocupado=false;b.disabled=false;b.textContent='Atualizar'}
 
@@ -125,18 +142,26 @@ $('login').onsubmit=async e=>{e.preventDefault();const b=$('entrar');b.disabled=
  catch(x){$('erro-login').textContent=x.message}b.disabled=false;b.textContent='Entrar'};
 $('sair').onclick=async()=>{const c=chave;guardar(null);tela();try{await api({tipo:'sair',chave:c})}catch{}$('erro-login').textContent=''};
 $('atualizar').onclick=()=>carregar();
-$('filtros').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;$('busca').value='';const x=$('filtros').scrollLeft;desenhar();$('filtros').scrollLeft=x}};
-$('busca').oninput=desenhar;
+$('filtros').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;$('busca').value='';const x=$('filtros').scrollLeft;desenhar();tique();$('filtros').scrollLeft=x}};
+$('busca').oninput=()=>{desenhar();tique()};
 $('lista').onclick=e=>{const b=e.target.closest('button');if(b)location.hash='pedido-'+pedidos.find(p=>p.id===b.dataset.id).numero};
-addEventListener('hashchange',()=>{if(chave){desenhar();detalhe();$('det').scrollTop=0}});
+addEventListener('hashchange',()=>{if(chave){desenhar();tique();detalhe();$('det').scrollTop=0}});
 $('det').onclick=async e=>{const b=e.target.closest('button'),p=aberto();if(!b||!p)return;
  if(b.dataset.a==='voltar'){location.hash='';return}
+ if(b.dataset.a==='prazo'||b.dataset.s===PROD)return pedirTempo(p);
  if(b.dataset.s)return mudar(p,b.dataset.s);
  const t=b.textContent,ver=b.dataset.v!==undefined;b.disabled=true;$('e-ft').textContent=ver?'Abrindo foto...':'Baixando...';
  try{if(ver){$('g-img').src=await pegar(p,+b.dataset.v);if(chave)$('grande').showModal()}
   else if(b.dataset.a==='todas')for(let i=0;i<mini[p.id].length;i++){await baixar(p,i);await new Promise(r=>setTimeout(r,500))}
   else await baixar(p,+b.dataset.b);if($('e-ft'))$('e-ft').textContent=''}
  catch(x){if($('e-ft'))$('e-ft').textContent=x.message}b.disabled=false};
+$('rap').innerHTML=[[.5,'30 min'],[1,'1 hora'],[2,'2 horas'],[3,'3 horas'],[4,'4 horas'],[24,'1 dia']].map(([h,t])=>`<button type="button" data-h="${h}">${t}</button>`).join('');
+let alvo=null;function pedirTempo(p){alvo=p;$('dp-h').value=$('dp-m').value='';$('dp-e').textContent='';$('dp').showModal()}
+const comTempo=h=>{$('dp').close();if(alvo)mudar(alvo,PROD,h)};
+$('rap').onclick=e=>{const b=e.target.closest('button');if(b)comTempo(+b.dataset.h)};
+$('dp-ok').onclick=()=>{const h=+$('dp-h').value+$('dp-m').value/60;if(!(h>0&&h<=720)){$('dp-e').textContent='Escreva as horas ou os minutos, ou toque em um dos tempos.';return}comTempo(h)};
+$('dp-sem').onclick=()=>comTempo(0);$('dp-x').onclick=()=>$('dp').close();
+setInterval(tique,1000);
 $('g-x').onclick=()=>$('grande').close();
 setInterval(()=>{if(!document.hidden)carregar(true)},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar(true)});

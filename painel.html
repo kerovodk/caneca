@@ -96,6 +96,8 @@ function prazo(p){if(!p.dia)return '<span class="prazo">Sem data</span>';if(FIM.
 const fone=p=>{const d=p.whatsapp.replace(/\D/g,'');return d.length>11&&d.startsWith('55')?d:'55'+d};
 const quando=p=>br(p.dia)+(p.turno?', '+p.turno.toLowerCase():'');
 const passa=(p,f)=>f==='todos'||(f==='abertos'?!FIM.includes(p.status):p.status===f);
+/* pedido aberto que precisa de foto ou arte e ainda não tem arquivo */
+const falta=p=>!p.fotos&&!FIM.includes(p.status)&&p.status!=='Pronto'&&(p.categoria!=='Caneca com foto'||/^(Foto|Em moldura|Recortada)/.test(p.foto)||/^Colocar outra foto/.test(p.lado));
 function desenhar(){
  const F=[['abertos','Abertos'],...status.map(s=>[s,s]),['todos','Todos']];
  $('filtros').innerHTML=F.map(([v,t])=>`<button type="button" data-f="${esc(v)}" aria-pressed="${v===filtro}">${esc(t)} ${pedidos.filter(p=>passa(p,v)).length}</button>`).join('');
@@ -103,7 +105,7 @@ function desenhar(){
  const L=pedidos.filter(p=>b?(p.nome.toLowerCase().includes(b)||p.numero===b.replace(/^n?º?\s*/,'')||(n.length>3&&fone(p).includes(n))):passa(p,filtro))
   .sort((x,y)=>FIM.includes(x.status)-FIM.includes(y.status)||((x.dia||'9')+x.turno).localeCompare((y.dia||'9')+y.turno)||y.numero-x.numero);
  $('lista').innerHTML=L.map(p=>`<li><button type="button" data-id="${esc(p.id)}" aria-current="${p===at}"><b>nº ${esc(p.numero)} ${esc(p.nome)}</b><span class="st" style="${cor(p.status)}">${esc(p.status||'Sem status')}</span>
-  <small>${esc(p.quantidade)} un. · ${esc(p.categoria)} · ${esc(p.caneca)}${p.fotos?` · ${p.fotos} ${p.fotos===1?'arquivo':'arquivos'}`:''}</small><span></span>${prazo(p)}${conta(p)?`<span class="cron" data-fim="${p.pronto}"></span>`:''}</button></li>`).join('')||`<li class="vazio">${b?'Nenhum pedido com essa busca.':'Nenhum pedido aqui.'}</li>`}
+  <small>${esc(p.quantidade)} un. · ${esc(p.categoria)} · ${esc(p.caneca)}${p.fotos?` · ${p.fotos} ${p.fotos===1?'arquivo':'arquivos'}`:''}</small>${falta(p)?'<span class="prazo ja">Falta a arte</span>':'<span></span>'}${prazo(p)}${conta(p)?`<span class="cron" data-fim="${p.pronto}"></span>`:''}</button></li>`).join('')||`<li class="vazio">${b?'Nenhum pedido com essa busca.':'Nenhum pedido aqui.'}</li>`}
 /* cronômetro: usa o relógio da planilha, para dar igual em todos os aparelhos */
 let dif=0;const PROD='Em produção',conta=p=>p.status===PROD&&p.pronto>0;
 const hms=ms=>{const s=Math.floor(Math.abs(ms)/1000),d=n=>String(n).padStart(2,'0');return Math.floor(s/3600)+':'+d(Math.floor(s/60)%60)+':'+d(s%60)};
@@ -122,7 +124,7 @@ function detalhe(){const p=aberto(),d=$('det');d.hidden=!p;document.body.style.o
  <div class="an"><b>Anexar foto ou arte</b><label>Onde vai<select class="campo" id="an-l">${[['1','Lado 1'],['2','Lado 2'],['12','Dois lados'],['c','Arte do catálogo']].map(([v,t])=>`<option value="${v}"${v==='c'&&p.categoria==='Arte de catálogo'?' selected':''}>${t}</option>`).join('')}</select></label><label class="btn arq">Escolher arquivo<input type="file" id="an-f" accept="image/*,application/pdf"></label><p id="e-an" role="status">Imagem ou PDF, até 10 MB.</p></div>`;
  cronometro(p);fotos(p)}
 async function fotos(p){const f=$('fts');
- if(!mini[p.id]){if(!p.fotos){f.innerHTML='';$('e-ft').textContent='Nenhum arquivo veio pela página. Veja se o cliente mandou pelo WhatsApp.';return}
+ if(!mini[p.id]){if(!p.fotos){f.innerHTML='';$('e-ft').textContent='Nenhum arquivo ainda. Se o cliente mandar pelo WhatsApp, anexe aqui embaixo.';return}
   $('e-ft').textContent='Carregando fotos...';try{const r=await api({tipo:'fotos',id:p.id});if(chave)mini[p.id]=r.fotos}catch(e){if(aberto()===p&&$('e-ft'))$('e-ft').textContent=e.message;return}}
  if(aberto()?.id!==p.id||!$('fts'))return;$('e-ft').textContent=mini[p.id].length?'':'As fotos não estão mais na pasta do Drive.';
  const cartao=(x,i)=>`<div><button type="button" class="ver" data-v="${i}" aria-label="Ampliar ${esc(x.nome)}">${x.mini.startsWith('data:image/')?`<img src="${esc(x.mini)}" alt="${esc(x.nome)}">`:x.pdf?'PDF':'Ver foto'}</button><button type="button" class="btn" data-b="${i}">Baixar</button><label class="btn leve arq">Trocar<input type="file" data-t="${i}" accept="image/*,application/pdf"></label></div>`;

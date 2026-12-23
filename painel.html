@@ -94,7 +94,7 @@ function detalhe(){const p=aberto(),d=$('det');d.hidden=!p;document.body.style.o
  const m='Oi, '+p.nome.split(' ')[0]+'! Aqui é da Bambolê. Sobre o seu pedido de caneca nº '+p.numero+': ';
  d.innerHTML=`<div class="topo"><button type="button" data-a="voltar">‹ Voltar aos pedidos</button></div><h2>nº ${esc(p.numero)} ${esc(p.nome)}</h2>${prazo(p)}
  <h3>Status</h3><div id="sts">${status.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===p.status}" style="${cor(s)}">${esc(s)}</button>`).join('')}</div><p class="erro" id="e-st" role="status"></p>
- <h3>Pedido</h3><dl>${[['Cor da caneca',p.caneca],['Fundo da arte',p.fundo],['Lado 1 (foto)',p.foto],['Lado 2',p.lado],['Quantidade',p.quantidade],['Para o dia',quando(p)],['WhatsApp',p.whatsapp],['Recebido em',p.recebido?br(p.recebido)+' às '+p.recebido.slice(11):'']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)||'-'}</dd>`).join('')}</dl>
+ <h3>Pedido</h3><dl>${[['Cor da caneca',p.caneca],['Fundo da arte',p.fundo],['Lado 1',p.foto],['Lado 2',p.lado],['Quantidade',p.quantidade],['Para o dia',quando(p)],['WhatsApp',p.whatsapp],['Recebido em',p.recebido?br(p.recebido)+' às '+p.recebido.slice(11):'']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)||'-'}</dd>`).join('')}</dl>
  <div class="acoes"><a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/${fone(p)}?text=${encodeURIComponent(m)}">Chamar no WhatsApp</a></div>
  <h3>Fotos do cliente</h3><div id="fts"></div><p id="e-ft" role="status"></p><div class="acoes"><button type="button" class="btn leve" data-a="todas" hidden>Baixar todas</button></div>`;
  fotos(p)}

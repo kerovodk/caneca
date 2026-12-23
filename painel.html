@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel de pedidos de caneca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Pacifico&display=swap">
+<style>
+:root{color-scheme:light;--roxo:#54228f;--escuro:#2b0f4d;--tinta:#26153d;--rosa:#e6217f;--claro:#f3ebfc;--linha:#cbb8e2;--verde:#0a7a3c;--erro:#b3124f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--tinta);font:500 16px/1.45 Nunito,system-ui,sans-serif}
+h1,h2,p,dl,dd{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+header{background:var(--roxo);color:#fff;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+h1{font:400 28px/1.3 Pacifico,cursive;flex:1 1 100px}
+header button{min-height:44px;padding:8px 16px;border:2px solid #ffffff80;border-radius:12px;background:none;color:#fff;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 16px;border:0;border-radius:14px;background:var(--roxo);color:#fff;font-weight:800;text-decoration:none;text-align:center;width:100%}
+.btn.zap{background:var(--verde)}.btn.leve{background:#fff;color:var(--roxo);border:2px solid var(--roxo)}.btn:disabled{opacity:.6;cursor:wait}
+.campo{display:block;width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--linha);border-radius:12px;background:#fff}
+#login{max-width:420px;margin:0 auto;padding:40px 16px;display:grid;gap:14px}#login h2{font-size:24px}
+.erro{color:var(--erro);font-weight:700}.erro.bom{color:var(--verde)}
+#filtros{display:flex;gap:8px;overflow-x:auto;padding:12px 16px}
+#filtros button{flex:none;min-height:44px;padding:8px 14px;border:2px solid var(--linha);border-radius:99px;background:#fff;font-weight:700}
+#filtros button[aria-pressed=true]{background:var(--roxo);border-color:var(--roxo);color:#fff}
+#busca{margin:0 16px 12px;width:calc(100% - 32px)}#aviso{padding:0 16px 10px}
+#lista{list-style:none;margin:0;padding:0 16px 32px;display:grid;gap:10px}
+#lista button{width:100%;text-align:left;border:2px solid var(--linha);border-radius:16px;background:#fff;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+#lista button[aria-current=true]{border-color:var(--roxo);background:var(--claro)}
+#lista b{font-size:18px;overflow-wrap:anywhere}#lista small{font-size:14px;overflow-wrap:anywhere}
+.st{justify-self:end;align-self:start;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:800;background:var(--c,#e6e0ee);color:var(--t,#26153d);white-space:nowrap}
+.prazo{font-weight:800;font-size:14px}.prazo.ja{color:var(--erro)}
+.vazio{padding:36px 16px;text-align:center}
+#det{position:fixed;inset:0;z-index:5;background:#fff;overflow:auto;padding:0 16px 40px}
+#det .topo{position:sticky;top:0;background:#fff;padding:10px 0;z-index:1}#det .topo button{min-height:44px;border:0;background:none;color:var(--roxo);font-weight:800;padding:8px 0}
+#det h2{font-size:26px;line-height:1.2;overflow-wrap:anywhere}#det h3{font-size:18px;margin:24px 0 10px}
+#sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+#sts button{min-height:48px;padding:6px 10px;border:2px solid var(--linha);border-radius:12px;background:#fff;font-weight:700}
+#sts button[aria-pressed=true]{background:var(--c);color:var(--t);border-color:var(--tinta)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}dt{color:#66547f}dd{font-weight:700;overflow-wrap:anywhere}
+#fts h4{margin:14px 0 8px;font-size:16px}.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#fts .gr div{display:grid;gap:6px}#fts .ver{border:0;padding:0;border-radius:14px;overflow:hidden;background:var(--claro);aspect-ratio:1;font-weight:700}#fts img{display:block;width:100%;height:100%;object-fit:contain}
+.acoes{display:grid;gap:10px;margin-top:16px}
+#grande{border:0;padding:0;background:#000;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh}#grande img{width:100%;height:100%;object-fit:contain}
+#grande button{position:absolute;top:12px;right:12px;min-height:48px;padding:8px 18px;border:0;border-radius:12px;background:#fff;font-weight:800}
+@media(min-width:900px){#app{display:grid;grid-template-columns:minmax(340px,460px) minmax(0,1fr)}#esq{border-right:2px solid var(--linha);height:calc(100dvh - 76px);overflow:auto}
+ #det{position:static;height:calc(100dvh - 76px);padding:20px 32px 40px;max-width:820px}#det .topo{display:none}.acoes{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Pedidos</h1><button type="button" id="atualizar" hidden>Atualizar</button><button type="button" id="sair" hidden>Sair</button></header>
+<form id="login" hidden><h2>Entrar no painel</h2>
+  <label for="senha">Senha do painel</label><input class="campo" id="senha" type="password" autocomplete="current-password" required>
+  <button class="btn" id="entrar">Entrar</button><p class="erro" id="erro-login" role="alert"></p>
+  <p>Fica conectado por 30 dias neste aparelho. A senha é criada na planilha, no menu Caneca.</p></form>
+<main id="app" hidden>
+  <section id="esq"><div id="filtros" role="group" aria-label="Filtrar por status"></div>
+    <input class="campo" id="busca" type="search" placeholder="Buscar nome, número ou WhatsApp" aria-label="Buscar pedido">
+    <p id="aviso" class="erro" role="status"></p><ul id="lista"></ul></section>
+  <section id="det" hidden aria-label="Detalhes do pedido"></section>
+</main>
+<dialog id="grande" aria-label="Foto ampliada"><img id="g-img" alt="Foto do cliente"><button type="button" id="g-x">Fechar</button></dialog>
+<script>
+{
+const PLANILHA='https://script.google.com/macros/s/AKfycbz7g6D2xtUroOZ3hsHZh0muYURKiL_RR0T16g45HCF_EwFkhEXFcSfWmjTaX8GKT_I/exec';
+const CORES={'Novo':['#e6217f','#fff'],'Em conversa':['#ffd84a','#26153d'],'Arte em aprovação':['#a6e0ee','#26153d'],'Em produção':['#54228f','#fff'],'Pronto':['#0a7a3c','#fff'],'Entregue':['#dcd5e5','#26153d'],'Cancelado':['#5b5166','#fff']};
+const FIM=['Entregue','Cancelado'];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cor=s=>{const c=CORES[s]||['#e6e0ee','#26153d'];return `--c:${c[0]};--t:${c[1]}`};
+let chave=null,pedidos=[],status=[],filtro='abertos',mini={},cheia={},salvando=0,ocupado=false;
+try{chave=localStorage.getItem('painel-caneca')}catch{}
+const guardar=c=>{chave=c;try{c?localStorage.setItem('painel-caneca',c):localStorage.removeItem('painel-caneca')}catch{}};
+async function api(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),90000);let j;
+ try{const r=await fetch(PLANILHA,{method:'POST',body:JSON.stringify({chave,...o}),signal:c.signal});j=await r.json()}
+ catch{throw Error('Sem conexão com a planilha. Confira a internet e tente de novo.')}finally{clearTimeout(t)}
+ if(!j.ok){if(j.erro==='SESSAO'){guardar(null);tela();throw Error('Entre de novo com a senha.')}throw Error(j.erro)}return j}
+function tela(){const d=!!chave;$('login').hidden=d;$('app').hidden=$('atualizar').hidden=$('sair').hidden=!d;if(!d){pedidos=[];mini={};limparFotos();$('det').hidden=true;$('det').innerHTML=$('lista').innerHTML='';if($('grande').open)$('grande').close()}}
+function limparFotos(){for(const k in cheia)URL.revokeObjectURL(cheia[k].url);cheia={}}
+
+const dias=d=>{if(!d)return null;const [a,m,j]=d.split('-').map(Number),h=new Date();return Math.round((new Date(a,m-1,j)-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5)};
+const br=d=>d?d.slice(0,10).split('-').reverse().join('/'):'sem data';
+function prazo(p){if(!p.dia)return '<span class="prazo">Sem data</span>';if(FIM.includes(p.status)||p.status==='Pronto')return `<span class="prazo">Para ${esc(quando(p))}</span>`;
+ const n=dias(p.dia),tn=p.turno?', '+p.turno.toLowerCase():'',t=n<0?`Atrasado, era ${quando(p)}`:n===0?'É para hoje'+tn:n===1?'É para amanhã'+tn:`Para ${quando(p)}, faltam ${n} dias`;return `<span class="prazo${n<=1?' ja':''}">${esc(t)}</span>`}
+const fone=p=>{const d=p.whatsapp.replace(/\D/g,'');return d.length>11&&d.startsWith('55')?d:'55'+d};
+const quando=p=>br(p.dia)+(p.turno?', '+p.turno.toLowerCase():'');
+const passa=(p,f)=>f==='todos'||(f==='abertos'?!FIM.includes(p.status):p.status===f);
+function desenhar(){
+ const F=[['abertos','Abertos'],...status.map(s=>[s,s]),['todos','Todos']];
+ $('filtros').innerHTML=F.map(([v,t])=>`<button type="button" data-f="${esc(v)}" aria-pressed="${v===filtro}">${esc(t)} ${pedidos.filter(p=>passa(p,v)).length}</button>`).join('');
+ const b=$('busca').value.trim().toLowerCase(),n=b.replace(/\D/g,''),at=aberto();
+ const L=pedidos.filter(p=>b?(p.nome.toLowerCase().includes(b)||p.numero===b.replace(/^n?º?\s*/,'')||(n.length>3&&fone(p).includes(n))):passa(p,filtro))
+  .sort((x,y)=>FIM.includes(x.status)-FIM.includes(y.status)||((x.dia||'9')+x.turno).localeCompare((y.dia||'9')+y.turno)||y.numero-x.numero);
+ $('lista').innerHTML=L.map(p=>`<li><button type="button" data-id="${esc(p.id)}" aria-current="${p===at}"><b>nº ${esc(p.numero)} ${esc(p.nome)}</b><span class="st" style="${cor(p.status)}">${esc(p.status||'Sem status')}</span>
+  <small>${esc(p.quantidade)} un. · ${esc(p.caneca)}${p.fotos?` · ${p.fotos} ${p.fotos===1?'foto':'fotos'}`:''}</small><span></span>${prazo(p)}</button></li>`).join('')||`<li class="vazio">${b?'Nenhum pedido com essa busca.':'Nenhum pedido aqui.'}</li>`}
+const aberto=()=>pedidos.find(p=>'#pedido-'+p.numero===location.hash);
+function detalhe(){const p=aberto(),d=$('det');d.hidden=!p;document.body.style.overflow=p&&innerWidth<900?'hidden':'';if(!p){d.innerHTML='';return}
+ const m='Oi, '+p.nome.split(' ')[0]+'! Aqui é da Bambolê. Sobre o seu pedido de caneca nº '+p.numero+': ';
+ d.innerHTML=`<div class="topo"><button type="button" data-a="voltar">‹ Voltar aos pedidos</button></div><h2>nº ${esc(p.numero)} ${esc(p.nome)}</h2>${prazo(p)}
+ <h3>Status</h3><div id="sts">${status.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===p.status}" style="${cor(s)}">${esc(s)}</button>`).join('')}</div><p class="erro" id="e-st" role="status"></p>
+ <h3>Pedido</h3><dl>${[['Cor da caneca',p.caneca],['Fundo da arte',p.fundo],['Lado 1 (foto)',p.foto],['Lado 2',p.lado],['Quantidade',p.quantidade],['Para o dia',quando(p)],['WhatsApp',p.whatsapp],['Recebido em',p.recebido?br(p.recebido)+' às '+p.recebido.slice(11):'']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)||'-'}</dd>`).join('')}</dl>
+ <div class="acoes"><a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/${fone(p)}?text=${encodeURIComponent(m)}">Chamar no WhatsApp</a></div>
+ <h3>Fotos do cliente</h3><div id="fts"></div><p id="e-ft" role="status"></p><div class="acoes"><button type="button" class="btn leve" data-a="todas" hidden>Baixar todas</button></div>`;
+ fotos(p)}
+async function fotos(p){const f=$('fts');
+ if(!mini[p.id]){if(!p.fotos){f.innerHTML='';$('e-ft').textContent='Nenhuma foto veio pela página. Veja se o cliente mandou pelo WhatsApp.';return}
+  $('e-ft').textContent='Carregando fotos...';try{const r=await api({tipo:'fotos',id:p.id});if(chave)mini[p.id]=r.fotos}catch(e){if(aberto()===p&&$('e-ft'))$('e-ft').textContent=e.message;return}}
+ if(aberto()?.id!==p.id||!$('fts'))return;$('e-ft').textContent=mini[p.id].length?'':'As fotos não estão mais na pasta do Drive.';
+ const cartao=(x,i)=>`<div><button type="button" class="ver" data-v="${i}" aria-label="Ampliar ${esc(x.nome)}">${x.mini.startsWith('data:image/')?`<img src="${esc(x.mini)}" alt="${esc(x.nome)}">`:'Ver foto'}</button><button type="button" class="btn" data-b="${i}">Baixar</button></div>`;
+ $('fts').innerHTML=['Lado 1','Lado 2','Dois lados',''].map(n=>{const c=mini[p.id].map((x,i)=>ladoDe(x)===n?cartao(x,i):'').join('');return c?`<h4>${n==='Dois lados'?'Vai nos dois lados':n||'Lado não informado'}</h4><div class="gr">${c}</div>`:''}).join('');
+ document.querySelector('[data-a=todas]').hidden=mini[p.id].length<2}
+const ladoDe=x=>(/^(Lado [12]|Dois lados) - /.exec(x.nome)||['',''])[1];
+async function pegar(p,i){const x=mini[p.id][i],k=p.id+x.nome;if(!cheia[k]){const r=await api({tipo:'baixar',id:p.id,nome:x.nome});
+  const b=Uint8Array.from(atob(r.dados),c=>c.charCodeAt(0));cheia[k]={url:URL.createObjectURL(new Blob([b],{type:/^image\//.test(r.mime)?r.mime:'application/octet-stream'}))}}return cheia[k].url}
+const limpo=s=>s.replace(/[^\p{L}\d .-]/gu,'').trim();
+async function baixar(p,i){const u=await pegar(p,i),a=document.createElement('a');a.href=u;a.download=limpo('Pedido '+p.numero+' '+p.nome+' - '+mini[p.id][i].nome);document.body.append(a);a.click();a.remove()}
+async function mudar(p,s){if(p.status===s)return;const era=p.status;p.status=s;salvando++;pinta(p);
+ try{await api({tipo:'status',id:p.id,status:s})}catch(e){if(p.status===s)p.status=era;pinta(p);if($('e-st'))$('e-st').textContent='Não salvou: '+e.message}finally{salvando--}}
+function pinta(p){desenhar();if(aberto()?.id===p.id){$('e-st').textContent='';document.querySelectorAll('#sts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===p.status))}}
+async function carregar(quieto){if(!chave||ocupado||salvando)return;ocupado=true;const b=$('atualizar');if(!quieto){b.disabled=true;b.textContent='Atualizando...'}
+ try{const r=await api({tipo:'lista'});if(!salvando){const antes=aberto(),k=JSON.stringify(antes),h=pedidos.length?r.pedidos.filter(p=>!pedidos.some(q=>q.id===p.id)).length:0;
+   pedidos=r.pedidos;status=r.status;$('aviso').className='erro bom';$('aviso').textContent=h?(h===1?'Chegou 1 pedido novo!':`Chegaram ${h} pedidos novos!`):'';
+   const ag=aberto();if(antes&&ag&&ag.fotos!==antes.fotos)delete mini[ag.id];desenhar();if(JSON.stringify(ag)!==k||(!ag&&!$('det').hidden))detalhe()}}
+ catch(e){if(chave){$('aviso').className='erro';$('aviso').textContent=e.message}else $('erro-login').textContent=e.message}
+ ocupado=false;b.disabled=false;b.textContent='Atualizar'}
+
+$('login').onsubmit=async e=>{e.preventDefault();const b=$('entrar');b.disabled=true;b.textContent='Entrando...';$('erro-login').textContent='';
+ try{const r=await api({tipo:'entrar',senha:$('senha').value});$('senha').value='';guardar(r.chave);tela();$('lista').innerHTML='<li class="vazio">Carregando pedidos...</li>';await carregar()}
+ catch(x){$('erro-login').textContent=x.message}b.disabled=false;b.textContent='Entrar'};
+$('sair').onclick=async()=>{const c=chave;guardar(null);tela();try{await api({tipo:'sair',chave:c})}catch{}$('erro-login').textContent=''};
+$('atualizar').onclick=()=>carregar();
+$('filtros').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;$('busca').value='';const x=$('filtros').scrollLeft;desenhar();$('filtros').scrollLeft=x}};
+$('busca').oninput=desenhar;
+$('lista').onclick=e=>{const b=e.target.closest('button');if(b)location.hash='pedido-'+pedidos.find(p=>p.id===b.dataset.id).numero};
+addEventListener('hashchange',()=>{if(chave){desenhar();detalhe();$('det').scrollTop=0}});
+$('det').onclick=async e=>{const b=e.target.closest('button'),p=aberto();if(!b||!p)return;
+ if(b.dataset.a==='voltar'){location.hash='';return}
+ if(b.dataset.s)return mudar(p,b.dataset.s);
+ const t=b.textContent,ver=b.dataset.v!==undefined;b.disabled=true;$('e-ft').textContent=ver?'Abrindo foto...':'Baixando...';
+ try{if(ver){$('g-img').src=await pegar(p,+b.dataset.v);if(chave)$('grande').showModal()}
+  else if(b.dataset.a==='todas')for(let i=0;i<mini[p.id].length;i++){await baixar(p,i);await new Promise(r=>setTimeout(r,500))}
+  else await baixar(p,+b.dataset.b);if($('e-ft'))$('e-ft').textContent=''}
+ catch(x){if($('e-ft'))$('e-ft').textContent=x.message}b.disabled=false};
+$('g-x').onclick=()=>$('grande').close();
+setInterval(()=>{if(!document.hidden)carregar(true)},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar(true)});
+tela();if(chave){$('lista').innerHTML='<li class="vazio">Carregando pedidos...</li>';carregar()}
+}
+</script>
+</body></html>

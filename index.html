@@ -81,7 +81,7 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
 <form id="form" novalidate>
   <fieldset id="q-caneca"><legend>Cor da caneca</legend></fieldset>
   <fieldset id="q-fundo"><legend>Fundo da arte</legend></fieldset>
-  <fieldset id="q-foto"><legend>Lado 1: como vai a foto</legend></fieldset>
+  <fieldset id="q-foto"><legend>Lado 1: foto, nome ou frase</legend></fieldset>
   <fieldset id="q-lado"><legend>Lado 2: o outro lado da caneca</legend></fieldset>
   <fieldset id="q-qtd"><legend>Quantidade</legend>
     <div class="qtd"><button type="button" id="menos" aria-label="Diminuir">−</button>
@@ -132,11 +132,13 @@ const CORES_FUNDO=[['Rosa','#f9a3cb'],['Vermelho','#d9202a'],['Amarelo','#ffd84a
 /* =============================================================== */
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* texto opcional que vai junto da foto */
+const JUNTO={p:'Nome ou frase junto da foto, se quiser',ph:'Ex.: Feliz aniversário, Ana',livre:true};
 const Q={
  caneca:[['branca','Toda branca'],['alca','Branca com alça colorida',{cores:CORES_ALCA,p:'Qual cor?'}]],
  fundo:[['branco','Branco, sem fundo'],['cor','Cor lisa',{cores:CORES_FUNDO,p:'Qual cor?'}],['outro','Outro (praia, flores, céu...)',{p:'Qual?',ph:'Ex.: praia, flores, céu'}]],
- foto:[['moldura','Em moldura'],['recorte','Recortada, só a pessoa, sem o fundo da foto'],['inteira','Foto inteira, sem moldura'],['sem','Sem foto']],
- lado:[['repetir','Repetir a mesma foto'],['outra','Colocar outra foto'],['nome','Colocar nome ou frase',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['desenho','Colocar desenho ou logo',{p:'Qual?',ph:'Ex.: coração, logo da empresa'}],['fundo','Deixar só o fundo']]};
+ foto:[['moldura','Foto em moldura',JUNTO],['recorte','Foto recortada, só a pessoa, sem o fundo',JUNTO],['inteira','Foto inteira, sem moldura',JUNTO],['nome','Só nome ou frase, sem foto',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['sem','Nada nesse lado']],
+ lado:[['repetir','Repetir a mesma foto'],['outra','Colocar outra foto',JUNTO],['nome','Colocar nome ou frase',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['desenho','Colocar desenho ou logo',{p:'Qual?',ph:'Ex.: coração, logo da empresa'}],['fundo','Deixar só o fundo']]};
 for(const q in Q)$('q-'+q).insertAdjacentHTML('beforeend',Q[q].map(([v,t,s])=>{
  const id=q+'-'+v;
  return `<label class="op"><input type="radio" name="${q}" id="${id}" value="${v}"><span id="t-${id}">${t}</span></label>`+(s?`<div class="sub" id="s-${id}" hidden><p>${s.p}</p>`+
@@ -152,7 +154,7 @@ const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMon
 const qtd=()=>{const n=+$('qtd').value;return Number.isInteger(n)&&n>0?n:0};
 
 function faltas(){const f=[];
- for(const q in Q){const v=val(q);if(!v||det(q,v)==='')f.push('q-'+q)}
+ for(const q in Q){const v=val(q);if(!v||(det(q,v)===''&&!opc(q,v)[2].livre))f.push('q-'+q)}
  if(!qtd())f.push('q-qtd');
  if(!$('data').value||$('data').value<hojeISO()||!val('turno'))f.push('q-data');
  if(DIRETO){if(!$('nome').value.trim())f.push('q-nome');if(!/^\d{10,11}$/.test(fone()))f.push('q-fone')}
@@ -165,17 +167,17 @@ const usaFoto=()=>['moldura','recorte','inteira'].includes(val('foto'))||val('la
 
 /* quais fotos pedir e de que lado cada uma vai */
 function grupos(){const g=[],f=val('foto'),o=val('lado');
- if(f&&f!=='sem')g.push(o==='repetir'?{lado:'1',envio:'12',t:'Foto dos dois lados'}:{lado:'1',envio:'1',t:'Foto do lado 1'});
+ if(['moldura','recorte','inteira'].includes(f))g.push(o==='repetir'?{lado:'1',envio:'12',t:'Foto dos dois lados'}:{lado:'1',envio:'1',t:'Foto do lado 1'});
  if(o==='outra')g.push({lado:'2',envio:'2',t:'Foto do lado 2'});
  if(o==='desenho')g.push({lado:'2',envio:'2',t:'Desenho ou logo do lado 2, se tiver',livre:true});
  return g}
 const l=(q)=>{const v=val(q);if(!v)return '____';const d=det(q,v);
   let t=v==='outro'?'':$('t-'+q+'-'+v).textContent;
-  if(d===null)return t;const e=d||'____';return t?t+': '+e:e};
+  if(d===null)return t;if(opc(q,v)[2].livre)return d?t+', com a frase: '+d:t;const e=d||'____';return t?t+': '+e:e};
 function texto(){
  let dia='____';const d=$('data').value;
  if(d&&d>=hojeISO()){const [a,m,j]=d.split('-').map(Number);dia=new Date(a,m-1,j).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'})}
- return ['☕ *PEDIDO DE CANECA PERSONALIZADA*','',...(DIRETO?['*Nome:* '+($('nome').value.trim()||'____')]:[]),'*Cor da caneca:* '+l('caneca'),'*Fundo da arte:* '+l('fundo'),'*Foto:* '+l('foto'),'*Outro lado:* '+l('lado'),'*Quantidade:* '+(qtd()||'____'),'*Para o dia:* '+dia+', '+(val('turno').toLowerCase()||'____')].join('\n')+(usaFoto()&&!DIRETO?'\n\n📸 Vou mandar as fotos aqui na conversa.':'')}
+ return ['☕ *PEDIDO DE CANECA PERSONALIZADA*','',...(DIRETO?['*Nome:* '+($('nome').value.trim()||'____')]:[]),'*Cor da caneca:* '+l('caneca'),'*Fundo da arte:* '+l('fundo'),'*Lado 1:* '+l('foto'),'*Lado 2:* '+l('lado'),'*Quantidade:* '+(qtd()||'____'),'*Para o dia:* '+dia+', '+(val('turno').toLowerCase()||'____')].join('\n')+(usaFoto()&&!DIRETO?'\n\n📸 Vou mandar as fotos aqui na conversa.':'')}
 
 /* ---------- desenho ---------- */
 const pessoa='<path d="M-32 46Q-32 13 0 13T32 46Z" fill="#e6217f"/><path d="M-20 -8Q-24 -34 0 -34T20 -8Q24 14 14 18H-14Q-24 14 -20 -8Z" fill="#3b2016"/><path d="M-6 6H6V18Q0 23 -6 18Z" fill="#b9764b"/><ellipse cy="-7" rx="15" ry="18" fill="#d6976a"/><path d="M-15 -9Q-12 -26 4 -25T15 -9Q4 -12 0 -19Q-4 -11 -15 -9Z" fill="#3b2016"/><circle cx="-6" cy="-5" r="1.8"/><circle cx="6" cy="-5" r="1.8"/><path d="M-6 2Q0 8 6 2" fill="none" stroke="#7c2a2a" stroke-width="2" stroke-linecap="round"/>';
@@ -197,6 +199,7 @@ const vazio=t=>`<rect x="22" y="94" width="106" height="82" rx="8" fill="none" s
 function frase(t){const ps=t.split(/\s+/),L=[''];for(const p of ps){const u=L[L.length-1];if(u&&(u+' '+p).length>11)L.push(p);else L[L.length-1]=(u+' '+p).trim()}
  const l=L.slice(0,4);if(L.length>4)l[3]+='…';const m=Math.max(...l.map(s=>s.length)),f=Math.min(30,190/m,96/l.length/1.15);
  return l.map((s,i)=>`<text x="75" y="${138+(i-(l.length-1)/2)*f*1.25+f*.3}" text-anchor="middle" font-size="${f}" font-family="Pacifico,cursive" fill="#2b0f4d" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(s)}</text>`).join('')}
+const legenda=t=>{t=t.trim();if(!t)return '';if(t.length>22)t=t.slice(0,21)+'…';return `<text x="75" y="190" text-anchor="middle" font-size="${Math.min(19,230/t.length)}" font-family="Pacifico,cursive" fill="#2b0f4d" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(t)}</text>`};
 function caneca(x,dir,arte,cor,leg){
  const h=dir?'M146 82C206 70 206 182 146 170':'M4 82C-56 70 -56 182 4 170',k=dir?'a':'b';
  return `<g transform="translate(${x} -8)"><ellipse cx="75" cy="213" rx="96" ry="9" fill="#2b0f4d" opacity=".45"/>
@@ -209,8 +212,8 @@ function caneca(x,dir,arte,cor,leg){
 function desenhar(){
  const f=val('foto'),l=val('lado'),c=CORES_ALCA.find(c=>c[0]===val('c-caneca-alca'));
  const cor=val('caneca')==='alca'?(c?c[1]:'#b9a6d3'):'#f1ecf7';
- const a=!f?vazio('sua foto'):f==='sem'?'':foto(pessoa,f);
- const b=!l?vazio('lado 2'):l==='repetir'?(f?a:vazio('sua foto')):l==='outra'?foto(cao,f&&f!=='sem'?f:'inteira'):l==='nome'?frase($('x-lado-nome').value.trim()||'Seu nome'):l==='desenho'?'<path d="M75 176C20 140 34 98 58 100Q71 101 75 116Q79 101 92 100C116 98 130 140 75 176Z" fill="#e6217f" stroke="#fff" stroke-width="5"/>':'';
+ const a=!f?vazio('lado 1'):f==='sem'?'':f==='nome'?frase($('x-foto-nome').value.trim()||'Seu nome'):foto(pessoa,f)+legenda($('x-foto-'+f).value);
+ const b=!l?vazio('lado 2'):l==='repetir'?(f?a:vazio('lado 2')):l==='outra'?foto(cao,['moldura','recorte'].includes(f)?f:'inteira')+legenda($('x-lado-outra').value):l==='nome'?frase($('x-lado-nome').value.trim()||'Seu nome'):l==='desenho'?'<path d="M75 176C20 140 34 98 58 100Q71 101 75 116Q79 101 92 100C116 98 130 140 75 176Z" fill="#e6217f" stroke="#fff" stroke-width="5"/>':'';
  $('desenho').innerHTML=caneca(40,true,a,cor,'Lado 1')+caneca(310,false,b,cor,'Lado 2')}
 
 /* para hoje só cabe 1 pedido por turno; a planilha diz se ainda tem vaga */
@@ -223,7 +226,7 @@ let tentou=false;
 function atualizar(){
  verTurnos();
  for(const q in Q)for(const [v,,s] of Q[q])if(s){const id=q+'-'+v;$('s-'+id).hidden=val(q)!==v;if(s.cores)$('x-'+id).hidden=val('c-'+id)!=='Outra cor'}
- $('t-lado-repetir').textContent=val('foto')==='sem'?'Repetir a mesma arte':'Repetir a mesma foto';
+ $('t-lado-repetir').textContent={nome:'Repetir o mesmo nome ou frase',sem:'Repetir o lado 1'}[val('foto')]||'Repetir a mesma foto';
  $('lembrete').hidden=DIRETO||!usaFoto();const G=grupos();$('q-arquivos').hidden=!DIRETO||!G.length;for(const n of'12'){const g=G.find(g=>g.lado===n);$('g-'+n).hidden=!g;if(g)$('gt-'+n).textContent=g.t}
  const t=texto(),f=faltas();
  $('resumo').innerHTML=esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
@@ -231,6 +234,8 @@ function atualizar(){
  if(tentou){document.querySelectorAll('fieldset').forEach(e=>e.classList.toggle('falta',f.includes(e.id)));if(!f.length)$('aviso').textContent=''}
  desenhar()}
 $('data').min=hojeISO();
+/* o texto junto da foto continua se o cliente trocar o tipo de foto */
+const TF=['moldura','recorte','inteira'];for(const a of TF)$('x-foto-'+a).addEventListener('input',e=>{for(const b of TF)$('x-foto-'+b).value=e.target.value});
 $('data').addEventListener('change',()=>{if($('data').value===hojeISO())buscarVagas()});
 $('form').addEventListener('input',()=>{pid=null;atualizar()});
 $('form').addEventListener('change',atualizar);

@@ -66,9 +66,14 @@ legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:1
 .minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
 .minis div{position:relative;font-size:14px;text-align:center}.minis img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--claro)}
 .minis button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;border-radius:0 12px 0 12px;background:var(--escuro);color:#fff;font-size:22px;cursor:pointer}
+.op small{display:block;font-size:14px;font-weight:500}
+.breve{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;margin-bottom:12px;border:2px solid var(--linha);border-radius:14px;background:#f1eef5;color:#5f5370}.breve span{flex:none;padding:3px 12px;border-radius:99px;background:#ffe45c;color:var(--tinta);font-weight:800;font-size:14px}
+.pega{display:flex;gap:8px;flex-wrap:wrap}.pega .anexar{position:relative;flex:1 1 130px}
+.pdf{display:grid;place-content:center;aspect-ratio:1;border-radius:12px;background:var(--claro);color:var(--roxo);font-size:24px}.nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+textarea.txt{font:inherit;resize:vertical}
 .grupo{margin-bottom:18px}.grupo>p{font-weight:700;margin-bottom:6px}
 .minis span{display:block;font-size:14px;font-weight:700}.minis progress{display:block;width:100%;height:8px;margin-top:6px;accent-color:var(--roxo)}.minis .foi{color:var(--verde)}
-.dica{font-size:15px;margin-top:8px}
+.dica{font-size:15px;margin:8px 0}
 #ok{background:#fff;border-radius:26px 26px 0 0;padding:32px max(16px,4vw) 48px}#ok h2{font-size:28px;line-height:1.2;margin-bottom:8px}
 .nota{font-size:15px;margin-top:12px}
 footer{background:#fff;border-top:6px solid var(--rosa);padding:24px 16px;text-align:center;font-size:15px}
@@ -80,23 +85,28 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
  form{border-radius:26px 26px 0 0;margin-top:20px}fieldset{scroll-margin-top:24px}}
 </style>
 <form id="form" novalidate>
-  <fieldset id="q-caneca"><legend>Cor da caneca</legend></fieldset>
-  <fieldset id="q-fundo"><legend>Fundo da arte</legend></fieldset>
-  <fieldset id="q-foto"><legend>Lado 1: foto, nome ou frase</legend></fieldset>
-  <fieldset id="q-lado"><legend>Lado 2: o outro lado da caneca</legend></fieldset>
-  <fieldset id="q-qtd"><legend>Quantidade</legend>
-    <div class="qtd"><button type="button" id="menos" aria-label="Diminuir">−</button>
-    <input class="txt" id="qtd" type="number" inputmode="numeric" min="1" value="1" aria-label="Quantidade de canecas">
-    <button type="button" id="mais" aria-label="Aumentar">+</button></div></fieldset>
   <fieldset id="q-data"><legend>Para que dia precisa?</legend>
     <input class="txt" id="data" type="date" aria-label="Data em que precisa da caneca">
     <div id="turnos" role="radiogroup" aria-label="Turno"><label class="op"><input type="radio" name="turno" id="turno-m" value="Manhã"><span>Manhã<small id="tt-m"></small></span></label><label class="op"><input type="radio" name="turno" id="turno-t" value="Tarde"><span>Tarde<small id="tt-t"></small></span></label></div>
     <p class="dica" id="dica-dia" role="status"></p></fieldset>
-  <fieldset id="q-arquivos" hidden><legend>Suas fotos</legend>
-    <div class="grupo" id="g-1" hidden><p id="gt-1"></p><label class="anexar">Escolher foto<input type="file" id="arq-1" data-lado="1" accept="image/*" multiple></label><div class="minis" id="m-1"></div></div>
-    <div class="grupo" id="g-2" hidden><p id="gt-2"></p><label class="anexar">Escolher foto<input type="file" id="arq-2" data-lado="2" accept="image/*" multiple></label><div class="minis" id="m-2"></div></div>
-    <p class="dica">A foto começa a ser enviada assim que você escolhe. Até 3 fotos em cada lado. Se preferir, mande depois pelo WhatsApp da loja.</p>
+  <fieldset id="q-cat"><legend>Que caneca você quer?</legend></fieldset>
+  <fieldset id="q-caneca"><legend>Cor da caneca</legend></fieldset>
+  <fieldset id="q-fundo"><legend>Fundo da arte</legend></fieldset>
+  <fieldset id="q-foto"><legend>Lado 1: foto, nome ou frase</legend></fieldset>
+  <fieldset id="q-lado"><legend>Lado 2: o outro lado da caneca</legend></fieldset>
+  <fieldset id="q-arte"><legend>Como está a sua arte?</legend></fieldset>
+  <fieldset id="q-arquivos" hidden><legend id="arq-t">Suas fotos</legend>
+    <div class="breve" id="breve"><b>Escolher no catálogo do site</b><span>Em breve</span></div>
+    <p class="dica" id="arq-txt"></p>
+    <div id="grupos"></div>
+    <p class="dica" id="arq-l"></p>
     <p class="dica" id="erro-foto" role="alert" style="color:#b3124f;font-weight:700"></p></fieldset>
+  <fieldset id="q-obs"><legend>Observação, se quiser</legend>
+    <textarea class="txt" id="obs" rows="4" maxlength="500" placeholder="Ex.: centralizar o nome, usar a cor rosa da arte" aria-label="Observação"></textarea></fieldset>
+  <fieldset id="q-qtd"><legend>Quantidade</legend>
+    <div class="qtd"><button type="button" id="menos" aria-label="Diminuir">−</button>
+    <input class="txt" id="qtd" type="number" inputmode="numeric" min="1" value="1" aria-label="Quantidade de canecas">
+    <button type="button" id="mais" aria-label="Aumentar">+</button></div></fieldset>
   <fieldset id="q-nome" hidden><legend>Seu nome</legend>
     <input class="txt" id="nome" type="text" maxlength="80" autocomplete="name" aria-label="Seu nome"></fieldset>
   <fieldset id="q-fone" hidden><legend>Seu WhatsApp, com DDD</legend>
@@ -136,16 +146,23 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* texto opcional que vai junto da foto */
 const JUNTO={p:'Nome ou frase junto da foto, se quiser',ph:'Ex.: Feliz aniversário, Ana',livre:true};
 const Q={
+ cat:[['foto','Caneca com foto<small>Você manda a foto e escolhe fundo, moldura e frase</small>'],['catalogo','Caneca com arte de catálogo<small>Uma arte pronta da loja</small>'],['arte','Arte do cliente<small>Você já tem a arte pronta, em imagem ou PDF</small>']],
+ arte:[['dois','Um arquivo só, já com os dois lados prontos'],['um','Um arquivo para cada lado']],
  caneca:[['branca','Toda branca'],['alca','Branca com alça colorida',{cores:CORES_ALCA,p:'Qual cor?'}]],
  fundo:[['branco','Branco, sem fundo'],['cor','Cor lisa',{cores:CORES_FUNDO,p:'Qual cor?'}],['outro','Outro (praia, flores, céu...)',{p:'Qual?',ph:'Ex.: praia, flores, céu'}]],
  foto:[['moldura','Foto em moldura',JUNTO],['recorte','Foto recortada, só a pessoa, sem o fundo',JUNTO],['inteira','Foto inteira, sem moldura',JUNTO],['nome','Só nome ou frase, sem foto',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['sem','Nada nesse lado']],
  lado:[['repetir','Repetir a mesma foto'],['outra','Colocar outra foto',JUNTO],['nome','Colocar nome ou frase',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['desenho','Colocar desenho ou logo',{p:'Qual?',ph:'Ex.: coração, logo da empresa'}],['fundo','Deixar só o fundo']]};
+/* perguntas de cada categoria */
+const PERG={foto:['caneca','fundo','foto','lado'],catalogo:['caneca'],arte:['caneca','arte']},NOME={foto:'Caneca com foto',catalogo:'Arte de catálogo',arte:'Arte do cliente'};
+const vale=q=>q==='cat'||(PERG[val('cat')]||[]).includes(q);
 for(const q in Q)$('q-'+q).insertAdjacentHTML('beforeend',Q[q].map(([v,t,s])=>{
  const id=q+'-'+v;
  return `<label class="op"><input type="radio" name="${q}" id="${id}" value="${v}"><span id="t-${id}">${t}</span></label>`+(s?`<div class="sub" id="s-${id}" hidden><p>${s.p}</p>`+
  (s.cores?`<div class="cores">${[...s.cores,['Outra cor','conic-gradient(#e33,#fd3,#3b6,#39f,#a4e,#e33)']].map(([n,c],i)=>`<label class="cor"><input type="radio" name="c-${id}" id="c-${id}-${i}" value="${n}"><i style="background:${c}"></i>${n}</label>`).join('')}</div>`:'')+
  `<input class="txt" type="text" id="x-${id}" maxlength="120" autocomplete="off" aria-label="${s.p}" placeholder="${s.ph||'Escreva a cor'}"></div>`:'')}).join(''));
 
+$('s-lados')||$('q-arte').insertAdjacentHTML('beforeend','<div class="sub" id="s-lados" hidden><p>Em quais lados vai arte?</p><label class="op"><input type="checkbox" id="la-1" checked><span>Lado 1</span></label><label class="op"><input type="checkbox" id="la-2" checked><span>Lado 2</span></label></div>');
+$('grupos').innerHTML=['1','2','c','d','a','b'].map(k=>`<div class="grupo" id="g-${k}" hidden><p id="gt-${k}"></p><div class="pega">${k==='c'?'<label class="anexar">Tirar foto<input type="file" id="cam-c" accept="image/*" capture="environment"></label>':''}<label class="anexar">${k==='c'?'Procurar no celular':'dab'.includes(k)?'Escolher arte':'Escolher foto'}<input type="file" id="arq-${k}" accept="image/*${'dab'.includes(k)?',application/pdf':''}" multiple></label></div><div class="minis" id="m-${k}"></div></div>`).join('');
 const val=n=>document.querySelector(`input[name="${n}"]:checked`)?.value||'';
 const opc=(q,v)=>Q[q].find(o=>o[0]===v);
 /* detalhe escrito ou cor escolhida em uma opção */
@@ -155,19 +172,23 @@ const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMon
 const qtd=()=>{const n=+$('qtd').value;return Number.isInteger(n)&&n>0?n:0};
 
 function faltas(){const f=[];
- for(const q in Q){const v=val(q);if(!v||(det(q,v)===''&&!opc(q,v)[2].livre))f.push('q-'+q)}
- if(!qtd())f.push('q-qtd');
  if(!$('data').value||$('data').value<hojeISO()||!val('turno'))f.push('q-data');
- if(DIRETO){if(!$('nome').value.trim())f.push('q-nome');if(!/^\d{10,11}$/.test(fone()))f.push('q-fone')}
+ for(const q in Q)if(vale(q)){const v=val(q);if(!v||(det(q,v)===''&&!opc(q,v)[2].livre))f.push('q-'+q)}
+ if(vale('arte')&&val('arte')==='um'&&!$('la-1').checked&&!$('la-2').checked)f.push('q-arte');
+ if(grupos().some(g=>g.obriga&&!fotos.some(x=>x.lado===g.lado)))f.push('q-arquivos');
+ if(!qtd())f.push('q-qtd');
+ if(!$('nome').value.trim())f.push('q-nome');if(!/^\d{10,11}$/.test(fone()))f.push('q-fone');
  return f}
 const DIRETO=!!PLANILHA;
 let fotos=[],pid=null,enviando=false;
 const fone=()=>{const d=$('fone').value.replace(/\D/g,'');return d.length>11&&d.startsWith('55')?d.slice(2):d};
 let vagas=null;
-const usaFoto=()=>['moldura','recorte','inteira'].includes(val('foto'))||val('lado')==='outra';
-
-/* quais fotos pedir e de que lado cada uma vai */
-function grupos(){const g=[],f=val('foto'),o=val('lado');
+/* que arquivos pedir e de que lado cada um vai */
+function grupos(){const g=[],c=val('cat'),f=val('foto'),o=val('lado');
+ if(c==='catalogo')g.push({lado:'c',envio:'c',t:'Foto da arte que você escolheu',obriga:1});
+ if(c==='arte'&&val('arte')==='dois')g.push({lado:'d',envio:'12',t:'Arte com os dois lados',obriga:1});
+ if(c==='arte'&&val('arte')==='um'){if($('la-1').checked)g.push({lado:'a',envio:'1',t:'Arte do lado 1',obriga:1});if($('la-2').checked)g.push({lado:'b',envio:'2',t:'Arte do lado 2',obriga:1})}
+ if(c!=='foto')return g;
  if(['moldura','recorte','inteira'].includes(f))g.push(o==='repetir'?{lado:'1',envio:'12',t:'Foto dos dois lados'}:{lado:'1',envio:'1',t:'Foto do lado 1'});
  if(o==='outra')g.push({lado:'2',envio:'2',t:'Foto do lado 2'});
  if(o==='desenho')g.push({lado:'2',envio:'2',t:'Desenho ou logo do lado 2, se tiver',livre:true});
@@ -175,10 +196,21 @@ function grupos(){const g=[],f=val('foto'),o=val('lado');
 const l=(q)=>{const v=val(q);if(!v)return '____';const d=det(q,v);
   let t=v==='outro'?'':$('t-'+q+'-'+v).textContent;
   if(d===null)return t;if(opc(q,v)[2].livre)return d?t+', com a frase: '+d:t;const e=d||'____';return t?t+': '+e:e};
+/* o que vai para a planilha em cada categoria */
+function campos(){const c=val('cat');
+ if(c==='catalogo')return{fundo:'Conforme a arte',foto:'Arte do catálogo, ver foto anexa',lado:'Conforme a arte'};
+ if(c==='arte'){const d=val('arte')==='dois',x=n=>d?'Arte pronta com os dois lados':$('la-'+n).checked?'Arte do cliente anexada':'Nada nesse lado';return{fundo:'Conforme a arte',foto:x(1),lado:x(2)}}
+ return{fundo:l('fundo'),foto:l('foto'),lado:l('lado')}}
 function texto(){
- let dia='____';const d=$('data').value;
+ let dia='____';const d=$('data').value,c=val('cat'),k=campos();
  if(d&&d>=hojeISO()){const [a,m,j]=d.split('-').map(Number);dia=new Date(a,m-1,j).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'})}
- return ['☕ *PEDIDO DE CANECA PERSONALIZADA*','',...(DIRETO?['*Nome:* '+($('nome').value.trim()||'____')]:[]),'*Cor da caneca:* '+l('caneca'),'*Fundo da arte:* '+l('fundo'),'*Lado 1:* '+l('foto'),'*Lado 2:* '+l('lado'),'*Quantidade:* '+(qtd()||'____'),'*Para o dia:* '+dia+', '+(val('turno').toLowerCase()||'____')].join('\n')+(usaFoto()&&!DIRETO?'\n\n📸 Vou mandar as fotos aqui na conversa.':'')}
+ const L=['☕ *PEDIDO DE CANECA PERSONALIZADA*','','*Para o dia:* '+dia+', '+(val('turno').toLowerCase()||'____'),'*Categoria:* '+(NOME[c]||'____')];
+ if(c)L.push('*Cor da caneca:* '+l('caneca'));
+ if(c==='foto')L.push('*Fundo da arte:* '+k.fundo);
+ if(c==='foto'||(c==='arte'&&val('arte')))L.push('*Lado 1:* '+k.foto,'*Lado 2:* '+k.lado);
+ if(c==='arte'&&$('obs').value.trim())L.push('*Observação:* '+$('obs').value.trim());
+ L.push('*Quantidade:* '+(qtd()||'____'),'*Nome:* '+($('nome').value.trim()||'____'));
+ return L.join('\n')}
 
 /* ---------- desenho ---------- */
 const pessoa='<path d="M-32 46Q-32 13 0 13T32 46Z" fill="#e6217f"/><path d="M-20 -8Q-24 -34 0 -34T20 -8Q24 14 14 18H-14Q-24 14 -20 -8Z" fill="#3b2016"/><path d="M-6 6H6V18Q0 23 -6 18Z" fill="#b9764b"/><ellipse cy="-7" rx="15" ry="18" fill="#d6976a"/><path d="M-15 -9Q-12 -26 4 -25T15 -9Q4 -12 0 -19Q-4 -11 -15 -9Z" fill="#3b2016"/><circle cx="-6" cy="-5" r="1.8"/><circle cx="6" cy="-5" r="1.8"/><path d="M-6 2Q0 8 6 2" fill="none" stroke="#7c2a2a" stroke-width="2" stroke-linecap="round"/>';
@@ -189,7 +221,7 @@ function foto(quem,modo){
  if(modo==='inteira')return `<g transform="translate(75 135) scale(1.18)">${cena}</g>`;
  return `<g transform="translate(75 135) scale(.92)">${cena}<rect x="-44" y="-46" width="88" height="92" rx="3" fill="none" stroke="#c88a1c" stroke-width="12"/><rect x="-44" y="-46" width="88" height="92" rx="3" fill="none" stroke="#ffd66b" stroke-width="7"/></g>`}
 const flor=(x,y,c)=>`<g transform="translate(${x} ${y})" fill="${c}">${[0,72,144,216,288].map(a=>`<ellipse cy="-8" rx="6" ry="8" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="#ffd84a"/></g>`;
-function fundo(){const v=val('fundo');
+function fundo(){const v=val('cat')==='foto'?val('fundo'):'';
  if(v==='cor'){const c=CORES_FUNDO.find(c=>c[0]===val('c-fundo-cor'));return `<rect width="150" height="230" fill="${c?c[1]:'#e4dcef'}"/>`}
  if(v==='outro'){const t=$('x-fundo-outro').value.toLowerCase();
   if(/flor|rosa|jardim/.test(t))return '<rect width="150" height="230" fill="#ffe3ef"/>'+[[18,88],[60,82],[110,90],[140,120],[14,130],[136,166],[24,176],[70,192],[112,190]].map(([x,y],i)=>flor(x,y,['#e6217f','#a55be0','#ff8a5c'][i%3])).join('');
@@ -210,25 +242,37 @@ function caneca(x,dir,arte,cor,leg){
  <path d="M118 52V206Q138 202 150 196V44Z" fill="#2b0f4d" opacity=".12"/><path d="M10 56V196L20 199V58Z" fill="#fff" opacity=".45"/>
  <ellipse cx="75" cy="44" rx="75" ry="14" fill="#fff"/><ellipse cx="75" cy="45" rx="68" ry="10" fill="#d9cfe6"/>
  <text x="75" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">${leg}</text></g>`}
+/* arte do cliente no desenho */
+const mostra=k=>{const x=fotos.find(x=>x.lado===k);return x?x.f.type==='application/pdf'?vazio('PDF'):`<image href="${x.url}" x="4" y="66" width="142" height="140" preserveAspectRatio="xMidYMid meet"/>`:vazio('sua arte')};
 function desenhar(){
- const f=val('foto'),l=val('lado'),c=CORES_ALCA.find(c=>c[0]===val('c-caneca-alca'));
+ const cat=val('cat'),f=cat==='foto'?val('foto'):'',l=cat==='foto'?val('lado'):'',c=CORES_ALCA.find(c=>c[0]===val('c-caneca-alca'));
  const cor=val('caneca')==='alca'?(c?c[1]:'#b9a6d3'):'#f1ecf7';
  const a=!f?vazio('lado 1'):f==='sem'?'':f==='nome'?frase($('x-foto-nome').value.trim()||'Seu nome'):foto(pessoa,f)+legenda($('x-foto-'+f).value);
  const b=!l?vazio('lado 2'):l==='repetir'?(f?a:vazio('lado 2')):l==='outra'?foto(cao,['moldura','recorte'].includes(f)?f:'inteira')+legenda($('x-lado-outra').value):l==='nome'?frase($('x-lado-nome').value.trim()||'Seu nome'):l==='desenho'?'<path d="M75 176C20 140 34 98 58 100Q71 101 75 116Q79 101 92 100C116 98 130 140 75 176Z" fill="#e6217f" stroke="#fff" stroke-width="5"/>':'';
- $('desenho').innerHTML=caneca(40,true,a,cor,'Lado 1')+caneca(310,false,b,cor,'Lado 2')}
+ let A=a,B=b;
+ if(cat==='catalogo')A=B=vazio('catálogo');
+ if(cat==='arte'){const um=val('arte')==='um';A=um?$('la-1').checked?mostra('a'):'':vazio('sua arte');B=um?$('la-2').checked?mostra('b'):'':vazio('sua arte')}
+ $('desenho').innerHTML=caneca(40,true,A,cor,'Lado 1')+caneca(310,false,B,cor,'Lado 2')}
 
-/* para hoje só cabe 1 pedido por turno; a planilha diz se ainda tem vaga */
-function verTurnos(){const hoje=$('data').value===hojeISO(),T=DIRETO&&hoje&&vagas?vagas.turnos:{};
- for(const [i,t] of[['m','Manhã'],['t','Tarde']]){const r=$('turno-'+i),s=T[t]||'livre';r.disabled=s!=='livre';if(r.disabled)r.checked=false;
-  $('tt-'+i).textContent=s==='ocupado'?'Vaga de hoje preenchida':s==='encerrado'?'Encerrado por hoje':''}
- $('dica-dia').textContent=!DIRETO||!hoje?'':$('turno-m').disabled&&$('turno-t').disabled?'Não tem mais vaga para hoje. Escolha a partir de amanhã.':'Para hoje, só 1 pedido por turno. A partir de amanhã tem mais vagas.'}
+/* a planilha diz quais turnos têm vaga */
+function verTurnos(){const dia=$('data').value,T=vagas&&dia?vagas.dias:{};
+ for(const [i,t] of[['m','Manhã'],['t','Tarde']]){const r=$('turno-'+i),s=T[dia+'|'+t]||{e:'livre'};r.disabled=s.e!=='livre';if(r.disabled)r.checked=false;
+  $('tt-'+i).textContent=s.e==='ocupado'?'Vagas preenchidas':s.e==='encerrado'?'Encerrado':s.e==='fechado'?'Sem atendimento':s.r?s.r===1?'Resta 1 vaga':'Restam '+s.r+' vagas':t==='Manhã'?'Até meio-dia':'Depois do meio-dia'}
+ $('dica-dia').textContent=dia&&$('turno-m').disabled&&$('turno-t').disabled?'Não tem mais vaga nesse dia. Escolha outro dia.':''}
 async function buscarVagas(){if(!DIRETO)return;try{vagas=await post({tipo:'vagas'});if(vagas.hoje!==hojeISO())vagas=null}catch{vagas=null}if(!enviando)atualizar()}
+const KS=['1','2','c','d','a','b'];
 let tentou=false;
 function atualizar(){
  verTurnos();
+ for(const q in Q)$('q-'+q).hidden=!vale(q);
+ const cat=val('cat');$('q-obs').hidden=cat!=='arte';$('s-lados').hidden=val('arte')!=='um';
  for(const q in Q)for(const [v,,s] of Q[q])if(s){const id=q+'-'+v;$('s-'+id).hidden=val(q)!==v;if(s.cores)$('x-'+id).hidden=val('c-'+id)!=='Outra cor'}
  $('t-lado-repetir').textContent={nome:'Repetir o mesmo nome ou frase',sem:'Repetir o lado 1'}[val('foto')]||'Repetir a mesma foto';
- $('lembrete').hidden=DIRETO||!usaFoto();const G=grupos();$('q-arquivos').hidden=!DIRETO||!G.length;for(const n of'12'){const g=G.find(g=>g.lado===n);$('g-'+n).hidden=!g;if(g)$('gt-'+n).textContent=g.t}
+ const G=grupos();$('lembrete').hidden=true;$('q-arquivos').hidden=!G.length;$('breve').hidden=cat!=='catalogo';
+ for(const n of KS){const g=G.find(g=>g.lado===n);$('g-'+n).hidden=!g;if(g)$('gt-'+n).textContent=g.t}
+ $('arq-t').textContent={catalogo:'Arte do catálogo',arte:'Envie a sua arte'}[cat]||'Suas fotos';
+ $("arq-txt").textContent=cat==='catalogo'?'Por enquanto, tire uma foto da arte que você escolheu ou procure a imagem no celular.':cat==='arte'?'Aceita imagem ou PDF, até 15 MB cada. O arquivo vai no original.':'';
+ $('arq-l').textContent='O envio começa assim que você escolhe. Até 3 arquivos em cada parte.'+(cat==='foto'?' Se preferir, mande depois pelo WhatsApp da loja.':'');
  const t=texto(),f=faltas();
  $('resumo').innerHTML=esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
  $('zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
@@ -237,7 +281,7 @@ function atualizar(){
 $('data').min=hojeISO();
 /* o texto junto da foto continua se o cliente trocar o tipo de foto */
 const TF=['moldura','recorte','inteira'];for(const a of TF)$('x-foto-'+a).addEventListener('input',e=>{for(const b of TF)$('x-foto-'+b).value=e.target.value});
-$('data').addEventListener('change',()=>{if($('data').value===hojeISO())buscarVagas()});
+$('data').addEventListener('change',()=>{if($('data').value)buscarVagas()});
 $('form').addEventListener('input',()=>{pid=null;atualizar()});
 $('form').addEventListener('change',atualizar);
 $('form').addEventListener('submit',e=>e.preventDefault());
@@ -254,19 +298,19 @@ $('copiar').onclick=async()=>{if(!completo())return;const b=$('copiar');
 $('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;$('aviso').textContent='';document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));atualizar();scrollTo(0,0)};
 
 /* ---------- pedido direto para a planilha ---------- */
-function miniaturas(){for(const n of'12')$('m-'+n).innerHTML=fotos.map((f,i)=>f.lado===n?`<div><img src="${f.url}" alt="Foto escolhida"><button type="button" data-i="${i}" aria-label="Tirar esta foto">×</button><progress id="b-${f.cod}" max="100" aria-label="Envio da foto"></progress><span id="p-${f.cod}"></span></div>`:'').join('');fotos.forEach(andar)}
+function miniaturas(){for(const n of KS)$('m-'+n).innerHTML=fotos.map((f,i)=>f.lado===n?`<div>${f.f.type==='application/pdf'?`<b class="pdf">PDF</b><small class="nm">${esc(f.f.name)}</small>`:`<img src="${f.url}" alt="Imagem escolhida">`}<button type="button" data-i="${i}" aria-label="Tirar este arquivo">×</button><progress id="b-${f.cod}" max="100" aria-label="Envio da foto"></progress><span id="p-${f.cod}"></span></div>`:'').join('');fotos.forEach(andar)}
 /* porcentagem do que já chegou na loja */
 const pct=x=>x.previa||x.foi?100:Math.floor(100*(x.feitas||0)/((x.partes||1)+1));
 function andar(x){const s=$('p-'+x.cod),b=$('b-'+x.cod);if(!s)return;const p=pct(x);b.hidden=!x.subindo;b.value=p;s.className=p===100?'foi':'';
  s.textContent=p===100?'Enviada':!x.subindo?'Vai junto com o pedido':x.partes?'Enviando '+p+'%':'Na fila'}
-for(const n of'12')$('arq-'+n).addEventListener('change',e=>{const er=[];
+for(const id of[...KS.map(k=>'arq-'+k),'cam-c'])$(id).addEventListener('change',e=>{const er=[],n=id.slice(-1),orig='dab'.includes(n);
  for(const f of e.target.files){
-  if(!/^image\/(jpeg|png|webp|hei[cf])$/.test(f.type))er.push(f.name+' não é uma foto que a página aceita.');
+  if(!/^image\/(jpeg|png|webp|hei[cf])$/.test(f.type)&&!(orig&&f.type==='application/pdf'))er.push(f.name+' não é um tipo de arquivo que a página aceita.');
   else if(f.size>15*1024*1024)er.push(f.name+' passa de 15 MB. Mande essa pelo WhatsApp.');
-  else if(fotos.filter(x=>x.lado===n).length>=3){er.push('O limite é de 3 fotos em cada lado.');break}
-  else{const x={f,lado:n,url:URL.createObjectURL(f),foi:false,cod:novoId()};fotos.push(x);adiantar(x)}}
- e.target.value='';pid=null;$('erro-foto').textContent=er.join(' ');miniaturas()});
-$('q-arquivos').onclick=e=>{const b=e.target.closest('button');if(!b||enviando)return;const [x]=fotos.splice(b.dataset.i,1);URL.revokeObjectURL(x.url);x.fora=true;if(x.previa)post({tipo:'descartar',id:x.cod}).catch(()=>{});pid=null;miniaturas()};
+  else if(fotos.filter(x=>x.lado===n).length>=3){er.push('O limite é de 3 arquivos em cada parte.');break}
+  else{const x={f,orig,lado:n,url:URL.createObjectURL(f),foi:false,cod:novoId()};fotos.push(x);adiantar(x)}}
+ e.target.value='';pid=null;$('erro-foto').textContent=er.join(' ');miniaturas();atualizar()});
+$('q-arquivos').onclick=e=>{const b=e.target.closest('button');if(!b||enviando)return;const [x]=fotos.splice(b.dataset.i,1);URL.revokeObjectURL(x.url);x.fora=true;if(x.previa)post({tipo:'descartar',id:x.cod}).catch(()=>{});pid=null;miniaturas();atualizar()};
 /* deixa a foto leve para subir rápido: 2400 pontos é o dobro do que um lado da caneca usa na impressão */
 async function reduzir(f){const u=URL.createObjectURL(f);try{const m=new Image();m.src=u;await m.decode();
   const w=m.naturalWidth,h=m.naturalHeight,k=Math.min(1,2400/Math.max(w,h));if(k===1&&f.size<9e5)return f;
@@ -282,35 +326,38 @@ async function emPartes(x){const d=await base64(x.leve),T=190000,N=Math.ceil(d.l
 /* a foto já vai subindo enquanto o cliente preenche o resto, duas por vez */
 let vagasFila=2;const espera=[];
 function adiantar(x){if(!DIRETO)return;x.subindo=true;x.sobe=(async()=>{if(vagasFila>0)vagasFila--;else await new Promise(r=>espera.push(r));
- try{x.leve=await reduzir(x.f);if(!x.fora&&x.leve.size<5*1024*1024){await emPartes(x);x.previa=true;if(x.fora)post({tipo:'descartar',id:x.cod}).catch(()=>{})}}catch{}
+ try{x.leve=x.orig?x.f:await reduzir(x.f);if(!x.fora&&x.leve.size<10*1024*1024){await emPartes(x);x.previa=true;if(x.fora)post({tipo:'descartar',id:x.cod}).catch(()=>{})}}catch{}
  finally{x.subindo=false;const p=espera.shift();p?p():vagasFila++;andar(x)}})()}
-async function post(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),120000);
- try{const r=await fetch(PLANILHA,{method:'POST',body:JSON.stringify(o),signal:c.signal}),j=await r.json();if(!j.ok)throw Error(j.erro);return j}finally{clearTimeout(t)}}
+async function post(o,extra){const c=new AbortController(),t=setTimeout(()=>c.abort(),120000);
+ try{const r=await fetch(PLANILHA,{method:'POST',body:JSON.stringify(o),signal:c.signal,...extra}),j=await r.json();if(!j.ok)throw Error(j.erro);return j}finally{clearTimeout(t)}}
 const base64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
 const novoId=()=>{const b=crypto.getRandomValues(new Uint8Array(16)),h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')};
 $('enviar').onclick=async()=>{if(enviando||!completo())return;
- const b=$('enviar'),campos=[...$('form').querySelectorAll('input,button')];
- enviando=true;campos.forEach(c=>c.disabled=true);$('aviso').textContent='';b.textContent='Enviando pedido...';
+ const b=$('enviar'),tudo=[...$('form').querySelectorAll('input,button,textarea')];
+ enviando=true;tudo.forEach(c=>c.disabled=true);$('aviso').textContent='';b.textContent='Enviando pedido...';
  if(!pid){pid=novoId();fotos.forEach(f=>f.foi=false)}
- let falhou=0,recusado=false;
+ let recusado=false;
  try{
-  const r=await post({tipo:'pedido',id:pid,nome:$('nome').value.trim(),whatsapp:fone(),caneca:l('caneca'),fundo:l('fundo'),foto:l('foto'),lado:l('lado'),quantidade:qtd(),dia:$('data').value,turno:val('turno')});
   const G=grupos(),fila=G.flatMap(g=>fotos.filter(f=>f.lado===g.lado).map((f,i)=>({f,n:i+1,lado:g.envio}))),semFoto=G.filter(g=>!g.livre&&!fotos.some(f=>f.lado===g.lado));
-  const total=()=>{b.textContent=`Enviando ${fila.length===1?'foto':'fotos'}: ${Math.floor(fila.reduce((s,{f})=>s+pct(f),0)/fila.length)}%`};
-  if(fila.some(({f})=>f.subindo)){total();for(const {f} of fila)f.aoAndar=total;await Promise.all(fila.map(({f})=>f.sobe.then(total)))}
-  const prontas=fila.filter(x=>x.f.previa&&!x.f.foi);
-  if(prontas.length){b.textContent='Finalizando...';try{const j=await post({tipo:'juntar',id:pid,fotos:prontas.map(x=>({previa:x.f.cod,lado:x.lado,n:x.n}))});for(const x of prontas)if(j.feitas.includes(x.f.cod))x.f.foi=true}catch{}}
-  for(const [i,{f,n,lado}] of fila.entries()){if(!f.foi)b.textContent=`Enviando foto ${i+1} de ${fila.length}...`;
-   for(let t=0;t<2&&!f.foi;t++)try{const a=f.leve||f.f;await post({tipo:'foto',id:pid,lado,n,mime:a.type,dados:await base64(a)});f.foi=true}catch{}
-   if(!f.foi)falhou++}
-  const n=Number(r.numero);
-  $('ok-t').textContent='Pedido nº '+n+' recebido!';
-  $('ok-p').textContent=falhou?`O pedido chegou, mas ${falhou===1?'1 foto não foi':falhou+' fotos não foram'}. Toque no botão abaixo e mande pelo WhatsApp.`:semFoto.length?'Falta só mandar: '+semFoto.map(g=>g.t.toLowerCase()).join(' e ')+'. Toque no botão abaixo e mande pelo WhatsApp, se puder como documento.':'A loja vai falar com você pelo WhatsApp que você informou.';
+  const total=()=>{b.textContent=`Enviando ${fila.length===1?'arquivo':'arquivos'}: ${Math.floor(fila.reduce((s,{f})=>s+pct(f),0)/fila.length)}%`};
+  if(fila.some(({f})=>f.subindo)){total();for(const {f} of fila)f.aoAndar=total;await Promise.all(fila.map(({f})=>f.sobe.then(total)));b.textContent='Enviando pedido...'}
+  const prontas=fila.filter(x=>x.f.previa&&!x.f.foi),id=pid;
+  const r=await post({tipo:'pedido',id,categoria:NOME[val('cat')],nome:$('nome').value.trim(),whatsapp:fone(),caneca:l('caneca'),...campos(),obs:val('cat')==='arte'?$('obs').value.trim():'',quantidade:qtd(),dia:$('data').value,turno:val('turno'),fotos:prontas.map(x=>({previa:x.f.cod,lado:x.lado,n:x.n}))});
+  for(const x of prontas)x.f.foi=true;
+  /* arquivo que não subiu antes: manda agora, inteiro */
+  const inteira=async({f,n,lado})=>{for(let t=0;t<2;t++)try{const a=f.leve||f.f;await post({tipo:'foto',id,lado,n,mime:a.type,dados:await base64(a)});f.foi=true;return true}catch{}return false};
+  let falhou=0;const resto=fila.filter(x=>!x.f.foi);
+  for(const [i,x] of resto.entries()){b.textContent=`Enviando arquivo ${i+1} de ${resto.length}...`;if(!await inteira(x))falhou++}
+  const n=Number(r.numero),avisa=k=>{$('ok-p').textContent=k?`O pedido chegou, mas ${k===1?'1 arquivo não foi':k+' arquivos não foram'}. Toque no botão abaixo e mande pelo WhatsApp.`:semFoto.length?'Falta só mandar: '+semFoto.map(g=>g.t.toLowerCase()).join(' e ')+'. Toque no botão abaixo e mande pelo WhatsApp, se puder como documento.':'A loja vai falar com você pelo WhatsApp que você informou.'};
+  $('ok-t').textContent='Pedido nº '+n+' recebido!';avisa(falhou);
   $('ok-zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent('Oi! Fiz o pedido de caneca nº '+n+' pelo site. Nome: '+$('nome').value.trim());
-  $('form').hidden=true;$('ok').hidden=false;$('ok').focus({preventScroll:true});scrollTo(0,0)
- }catch(e){if(e.message==='TURNO'||e.message==='DATA'){recusado=true;$('aviso').textContent='A vaga desse turno de hoje acabou de ser preenchida. Escolha outro turno ou outro dia.'}
+  $('form').hidden=true;$('ok').hidden=false;$('ok').focus({preventScroll:true});scrollTo(0,0);
+  /* o resto acontece sem o cliente esperar */
+  (async()=>{let c=null;for(let t=0;t<2&&!c;t++)try{c=await post({tipo:'concluir',id},{keepalive:true})}catch{}
+   if(!c||!c.feitas)return;let k=falhou;for(const x of prontas)if(!c.feitas.includes(x.f.cod)&&!await inteira(x))k++;if(k!==falhou&&$('ok-t').textContent.includes('nº '+n+' '))avisa(k)})();
+ }catch(e){if(e.message==='TURNO'||e.message==='DATA'){recusado=true;$('aviso').textContent='A última vaga desse turno acabou de ser preenchida. Escolha outro turno ou outro dia.'}
   else{$('aviso').textContent='Não deu para confirmar o envio. Confira a internet e tente de novo, ou mande o pedido pelo WhatsApp, nos botões acima.';$('zap').hidden=false}}
- enviando=false;campos.forEach(c=>c.disabled=false);b.textContent='Enviar pedido';verTurnos();
+ enviando=false;tudo.forEach(c=>c.disabled=false);b.textContent='Enviar pedido';verTurnos();
  if(recusado){pid=null;for(const i of'mt')$('turno-'+i).checked=false;await buscarVagas();$('q-data').scrollIntoView()}};
 $('ok-novo').onclick=()=>{$('ok').hidden=true;$('form').hidden=false;$('zap').hidden=true;$('limpar').click();buscarVagas()};
 if(DIRETO){for(const i of['q-nome','q-fone','enviar'])$(i).hidden=false;for(const i of['zap','copiar','nota'])$(i).hidden=true}

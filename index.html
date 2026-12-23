@@ -63,14 +63,16 @@ legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:1
 .zap.btn{width:100%;border:0;cursor:pointer}.zap.btn:disabled{opacity:.7;cursor:wait}
 .anexar{display:flex;align-items:center;justify-content:center;min-height:60px;border:2px dashed var(--roxo);border-radius:14px;color:var(--roxo);font-weight:800;cursor:pointer;text-align:center;padding:10px}
 .anexar:has(:focus-visible){outline:3px solid var(--rosa)}.anexar input{position:absolute;opacity:0;width:1px;height:1px}
-#minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
-#minis div{position:relative;font-size:14px;text-align:center}#minis img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--claro)}
-#minis button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;border-radius:0 12px 0 12px;background:var(--escuro);color:#fff;font-size:22px;cursor:pointer}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
+.minis div{position:relative;font-size:14px;text-align:center}.minis img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--claro)}
+.minis button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;border-radius:0 12px 0 12px;background:var(--escuro);color:#fff;font-size:22px;cursor:pointer}
+.grupo{margin-bottom:18px}.grupo>p{font-weight:700;margin-bottom:6px}
 .dica{font-size:15px;margin-top:8px}
 #ok{background:#fff;border-radius:26px 26px 0 0;padding:32px max(16px,4vw) 48px}#ok h2{font-size:28px;line-height:1.2;margin-bottom:8px}
 .nota{font-size:15px;margin-top:12px}
-footer{background:var(--escuro);color:#fff;padding:24px 16px;text-align:center;font-size:15px}
-footer b{display:block;font:400 24px/1.4 Pacifico,cursive}
+footer{background:#fff;border-top:6px solid var(--rosa);padding:24px 16px;text-align:center;font-size:15px}
+footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
+#turnos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#turnos .op{margin:0}#turnos small{display:block;font-size:14px;font-weight:500}.op:has(:disabled){opacity:.6;cursor:not-allowed}
 @media(min-width:860px){
  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;max-width:1240px;margin:auto}
  .palco{padding:40px 24px}.palco svg{height:auto}
@@ -79,19 +81,20 @@ footer b{display:block;font:400 24px/1.4 Pacifico,cursive}
 <form id="form" novalidate>
   <fieldset id="q-caneca"><legend>Cor da caneca</legend></fieldset>
   <fieldset id="q-fundo"><legend>Fundo da arte</legend></fieldset>
-  <fieldset id="q-foto"><legend>Como vai a foto</legend></fieldset>
-  <fieldset id="q-lado"><legend>Outro lado da caneca</legend></fieldset>
+  <fieldset id="q-foto"><legend>Lado 1: como vai a foto</legend></fieldset>
+  <fieldset id="q-lado"><legend>Lado 2: o outro lado da caneca</legend></fieldset>
   <fieldset id="q-qtd"><legend>Quantidade</legend>
     <div class="qtd"><button type="button" id="menos" aria-label="Diminuir">−</button>
     <input class="txt" id="qtd" type="number" inputmode="numeric" min="1" value="1" aria-label="Quantidade de canecas">
     <button type="button" id="mais" aria-label="Aumentar">+</button></div></fieldset>
   <fieldset id="q-data"><legend>Para que dia precisa?</legend>
-    <input class="txt" id="data" type="date" aria-label="Data em que precisa da caneca"></fieldset>
+    <input class="txt" id="data" type="date" aria-label="Data em que precisa da caneca">
+    <div id="turnos" role="radiogroup" aria-label="Turno"><label class="op"><input type="radio" name="turno" id="turno-m" value="Manhã"><span>Manhã<small id="tt-m"></small></span></label><label class="op"><input type="radio" name="turno" id="turno-t" value="Tarde"><span>Tarde<small id="tt-t"></small></span></label></div>
+    <p class="dica" id="dica-dia" role="status"></p></fieldset>
   <fieldset id="q-arquivos" hidden><legend>Suas fotos</legend>
-    <label class="anexar">Escolher fotos<input type="file" id="arquivos" accept="image/*" multiple></label>
-    <div id="minis"></div>
-    <p class="dica" id="dica-lados" hidden>A foto 1 vai de um lado e a foto 2 do outro.</p>
-    <p class="dica">Até 6 fotos. Se preferir, mande depois pelo WhatsApp da loja.</p>
+    <div class="grupo" id="g-1" hidden><p id="gt-1"></p><label class="anexar">Escolher foto<input type="file" id="arq-1" data-lado="1" accept="image/*" multiple></label><div class="minis" id="m-1"></div></div>
+    <div class="grupo" id="g-2" hidden><p id="gt-2"></p><label class="anexar">Escolher foto<input type="file" id="arq-2" data-lado="2" accept="image/*" multiple></label><div class="minis" id="m-2"></div></div>
+    <p class="dica">Até 3 fotos em cada lado. Se preferir, mande depois pelo WhatsApp da loja.</p>
     <p class="dica" id="erro-foto" role="alert" style="color:#b3124f;font-weight:700"></p></fieldset>
   <fieldset id="q-nome" hidden><legend>Seu nome</legend>
     <input class="txt" id="nome" type="text" maxlength="80" autocomplete="name" aria-label="Seu nome"></fieldset>
@@ -115,7 +118,7 @@ footer b{display:block;font:400 24px/1.4 Pacifico,cursive}
   <div class="mais"><button type="button" id="ok-novo">Montar outra caneca</button></div>
 </section>
 </main>
-<footer><b>Bambolê</b>Embalagens &amp; Festas</footer>
+<footer><img alt="Bambolê" width="300" height="92" src="data:image/webp;base64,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">Embalagens &amp; Festas</footer>
 
 <script>
 {
@@ -151,21 +154,28 @@ const qtd=()=>{const n=+$('qtd').value;return Number.isInteger(n)&&n>0?n:0};
 function faltas(){const f=[];
  for(const q in Q){const v=val(q);if(!v||det(q,v)==='')f.push('q-'+q)}
  if(!qtd())f.push('q-qtd');
- if(!$('data').value||$('data').value<hojeISO())f.push('q-data');
+ if(!$('data').value||$('data').value<hojeISO()||!val('turno'))f.push('q-data');
  if(DIRETO){if(!$('nome').value.trim())f.push('q-nome');if(!/^\d{10,11}$/.test(fone()))f.push('q-fone')}
  return f}
 const DIRETO=!!PLANILHA;
 let fotos=[],pid=null,enviando=false;
 const fone=()=>{const d=$('fone').value.replace(/\D/g,'');return d.length>11&&d.startsWith('55')?d.slice(2):d};
+let vagas=null;
 const usaFoto=()=>['moldura','recorte','inteira'].includes(val('foto'))||val('lado')==='outra';
 
+/* quais fotos pedir e de que lado cada uma vai */
+function grupos(){const g=[],f=val('foto'),o=val('lado');
+ if(f&&f!=='sem')g.push(o==='repetir'?{lado:'1',envio:'12',t:'Foto dos dois lados'}:{lado:'1',envio:'1',t:'Foto do lado 1'});
+ if(o==='outra')g.push({lado:'2',envio:'2',t:'Foto do lado 2'});
+ if(o==='desenho')g.push({lado:'2',envio:'2',t:'Desenho ou logo do lado 2, se tiver',livre:true});
+ return g}
 const l=(q)=>{const v=val(q);if(!v)return '____';const d=det(q,v);
   let t=v==='outro'?'':$('t-'+q+'-'+v).textContent;
   if(d===null)return t;const e=d||'____';return t?t+': '+e:e};
 function texto(){
  let dia='____';const d=$('data').value;
  if(d&&d>=hojeISO()){const [a,m,j]=d.split('-').map(Number);dia=new Date(a,m-1,j).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'})}
- return ['☕ *PEDIDO DE CANECA PERSONALIZADA*','',...(DIRETO?['*Nome:* '+($('nome').value.trim()||'____')]:[]),'*Cor da caneca:* '+l('caneca'),'*Fundo da arte:* '+l('fundo'),'*Foto:* '+l('foto'),'*Outro lado:* '+l('lado'),'*Quantidade:* '+(qtd()||'____'),'*Para o dia:* '+dia].join('\n')+(usaFoto()&&!DIRETO?'\n\n📸 Vou mandar as fotos aqui na conversa.':'')}
+ return ['☕ *PEDIDO DE CANECA PERSONALIZADA*','',...(DIRETO?['*Nome:* '+($('nome').value.trim()||'____')]:[]),'*Cor da caneca:* '+l('caneca'),'*Fundo da arte:* '+l('fundo'),'*Foto:* '+l('foto'),'*Outro lado:* '+l('lado'),'*Quantidade:* '+(qtd()||'____'),'*Para o dia:* '+dia+', '+(val('turno').toLowerCase()||'____')].join('\n')+(usaFoto()&&!DIRETO?'\n\n📸 Vou mandar as fotos aqui na conversa.':'')}
 
 /* ---------- desenho ---------- */
 const pessoa='<path d="M-32 46Q-32 13 0 13T32 46Z" fill="#e6217f"/><path d="M-20 -8Q-24 -34 0 -34T20 -8Q24 14 14 18H-14Q-24 14 -20 -8Z" fill="#3b2016"/><path d="M-6 6H6V18Q0 23 -6 18Z" fill="#b9764b"/><ellipse cy="-7" rx="15" ry="18" fill="#d6976a"/><path d="M-15 -9Q-12 -26 4 -25T15 -9Q4 -12 0 -19Q-4 -11 -15 -9Z" fill="#3b2016"/><circle cx="-6" cy="-5" r="1.8"/><circle cx="6" cy="-5" r="1.8"/><path d="M-6 2Q0 8 6 2" fill="none" stroke="#7c2a2a" stroke-width="2" stroke-linecap="round"/>';
@@ -200,20 +210,28 @@ function desenhar(){
  const f=val('foto'),l=val('lado'),c=CORES_ALCA.find(c=>c[0]===val('c-caneca-alca'));
  const cor=val('caneca')==='alca'?(c?c[1]:'#b9a6d3'):'#f1ecf7';
  const a=!f?vazio('sua foto'):f==='sem'?'':foto(pessoa,f);
- const b=!l?vazio('outro lado'):l==='repetir'?(f?a:vazio('sua foto')):l==='outra'?foto(cao,f&&f!=='sem'?f:'inteira'):l==='nome'?frase($('x-lado-nome').value.trim()||'Seu nome'):l==='desenho'?'<path d="M75 176C20 140 34 98 58 100Q71 101 75 116Q79 101 92 100C116 98 130 140 75 176Z" fill="#e6217f" stroke="#fff" stroke-width="5"/>':'';
- $('desenho').innerHTML=caneca(40,true,a,cor,'Um lado')+caneca(310,false,b,cor,'Outro lado')}
+ const b=!l?vazio('lado 2'):l==='repetir'?(f?a:vazio('sua foto')):l==='outra'?foto(cao,f&&f!=='sem'?f:'inteira'):l==='nome'?frase($('x-lado-nome').value.trim()||'Seu nome'):l==='desenho'?'<path d="M75 176C20 140 34 98 58 100Q71 101 75 116Q79 101 92 100C116 98 130 140 75 176Z" fill="#e6217f" stroke="#fff" stroke-width="5"/>':'';
+ $('desenho').innerHTML=caneca(40,true,a,cor,'Lado 1')+caneca(310,false,b,cor,'Lado 2')}
 
+/* para hoje só cabe 1 pedido por turno; a planilha diz se ainda tem vaga */
+function verTurnos(){const hoje=$('data').value===hojeISO(),T=DIRETO&&hoje&&vagas?vagas.turnos:{};
+ for(const [i,t] of[['m','Manhã'],['t','Tarde']]){const r=$('turno-'+i),s=T[t]||'livre';r.disabled=s!=='livre';if(r.disabled)r.checked=false;
+  $('tt-'+i).textContent=s==='ocupado'?'Vaga de hoje preenchida':s==='encerrado'?'Encerrado por hoje':''}
+ $('dica-dia').textContent=!DIRETO||!hoje?'':$('turno-m').disabled&&$('turno-t').disabled?'Não tem mais vaga para hoje. Escolha a partir de amanhã.':'Para hoje, só 1 pedido por turno. A partir de amanhã tem mais vagas.'}
+async function buscarVagas(){if(!DIRETO)return;try{vagas=await post({tipo:'vagas'});if(vagas.hoje!==hojeISO())vagas=null}catch{vagas=null}if(!enviando)atualizar()}
 let tentou=false;
 function atualizar(){
+ verTurnos();
  for(const q in Q)for(const [v,,s] of Q[q])if(s){const id=q+'-'+v;$('s-'+id).hidden=val(q)!==v;if(s.cores)$('x-'+id).hidden=val('c-'+id)!=='Outra cor'}
  $('t-lado-repetir').textContent=val('foto')==='sem'?'Repetir a mesma arte':'Repetir a mesma foto';
- $('lembrete').hidden=DIRETO||!usaFoto();$('q-arquivos').hidden=!DIRETO||!usaFoto();$('dica-lados').hidden=val('lado')!=='outra'||val('foto')==='sem';
+ $('lembrete').hidden=DIRETO||!usaFoto();const G=grupos();$('q-arquivos').hidden=!DIRETO||!G.length;for(const n of'12'){const g=G.find(g=>g.lado===n);$('g-'+n).hidden=!g;if(g)$('gt-'+n).textContent=g.t}
  const t=texto(),f=faltas();
  $('resumo').innerHTML=esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
  $('zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
  if(tentou){document.querySelectorAll('fieldset').forEach(e=>e.classList.toggle('falta',f.includes(e.id)));if(!f.length)$('aviso').textContent=''}
  desenhar()}
 $('data').min=hojeISO();
+$('data').addEventListener('change',()=>{if($('data').value===hojeISO())buscarVagas()});
 $('form').addEventListener('input',()=>{pid=null;atualizar()});
 $('form').addEventListener('change',atualizar);
 $('form').addEventListener('submit',e=>e.preventDefault());
@@ -230,15 +248,15 @@ $('copiar').onclick=async()=>{if(!completo())return;const b=$('copiar');
 $('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;$('aviso').textContent='';document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));atualizar();scrollTo(0,0)};
 
 /* ---------- pedido direto para a planilha ---------- */
-function miniaturas(){$('minis').innerHTML=fotos.map((f,i)=>`<div><img src="${f.url}" alt="Foto ${i+1}"><button type="button" data-i="${i}" aria-label="Tirar foto ${i+1}">×</button>Foto ${i+1}</div>`).join('')}
-$('arquivos').addEventListener('change',e=>{const er=[];
+function miniaturas(){for(const n of'12')$('m-'+n).innerHTML=fotos.map((f,i)=>f.lado===n?`<div><img src="${f.url}" alt="Foto escolhida"><button type="button" data-i="${i}" aria-label="Tirar esta foto">×</button></div>`:'').join('')}
+for(const n of'12')$('arq-'+n).addEventListener('change',e=>{const er=[];
  for(const f of e.target.files){
   if(!/^image\/(jpeg|png|webp|hei[cf])$/.test(f.type))er.push(f.name+' não é uma foto que a página aceita.');
   else if(f.size>15*1024*1024)er.push(f.name+' passa de 15 MB. Mande essa pelo WhatsApp.');
-  else if(fotos.length>=6){er.push('O limite é de 6 fotos.');break}
-  else fotos.push({f,url:URL.createObjectURL(f),foi:false})}
+  else if(fotos.filter(x=>x.lado===n).length>=3){er.push('O limite é de 3 fotos em cada lado.');break}
+  else fotos.push({f,lado:n,url:URL.createObjectURL(f),foi:false})}
  e.target.value='';pid=null;$('erro-foto').textContent=er.join(' ');miniaturas()});
-$('minis').onclick=e=>{const b=e.target.closest('button');if(!b||enviando)return;URL.revokeObjectURL(fotos[b.dataset.i].url);fotos.splice(b.dataset.i,1);pid=null;miniaturas()};
+$('q-arquivos').onclick=e=>{const b=e.target.closest('button');if(!b||enviando)return;URL.revokeObjectURL(fotos[b.dataset.i].url);fotos.splice(b.dataset.i,1);pid=null;miniaturas()};
 async function post(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),120000);
  try{const r=await fetch(PLANILHA,{method:'POST',body:JSON.stringify(o),signal:c.signal}),j=await r.json();if(!j.ok)throw Error(j.erro);return j}finally{clearTimeout(t)}}
 const base64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
@@ -247,23 +265,25 @@ $('enviar').onclick=async()=>{if(enviando||!completo())return;
  const b=$('enviar'),campos=[...$('form').querySelectorAll('input,button')];
  enviando=true;campos.forEach(c=>c.disabled=true);$('aviso').textContent='';b.textContent='Enviando pedido...';
  if(!pid){pid=novoId();fotos.forEach(f=>f.foi=false)}
- let falhou=0;
+ let falhou=0,recusado=false;
  try{
-  const r=await post({tipo:'pedido',id:pid,nome:$('nome').value.trim(),whatsapp:fone(),caneca:l('caneca'),fundo:l('fundo'),foto:l('foto'),lado:l('lado'),quantidade:qtd(),dia:$('data').value});
-  const fila=usaFoto()?fotos:[];
-  for(const [i,f] of fila.entries()){b.textContent=`Enviando foto ${i+1} de ${fila.length}...`;
-   for(let t=0;t<2&&!f.foi;t++)try{await post({tipo:'foto',id:pid,n:i+1,mime:f.f.type,dados:await base64(f.f)});f.foi=true}catch{}
+  const r=await post({tipo:'pedido',id:pid,nome:$('nome').value.trim(),whatsapp:fone(),caneca:l('caneca'),fundo:l('fundo'),foto:l('foto'),lado:l('lado'),quantidade:qtd(),dia:$('data').value,turno:val('turno')});
+  const G=grupos(),fila=G.flatMap(g=>fotos.filter(f=>f.lado===g.lado).map((f,i)=>({f,n:i+1,lado:g.envio}))),semFoto=G.filter(g=>!g.livre&&!fotos.some(f=>f.lado===g.lado));
+  for(const [i,{f,n,lado}] of fila.entries()){b.textContent=`Enviando foto ${i+1} de ${fila.length}...`;
+   for(let t=0;t<2&&!f.foi;t++)try{await post({tipo:'foto',id:pid,lado,n,mime:f.f.type,dados:await base64(f.f)});f.foi=true}catch{}
    if(!f.foi)falhou++}
   const n=Number(r.numero);
   $('ok-t').textContent='Pedido nº '+n+' recebido!';
-  $('ok-p').textContent=falhou?`O pedido chegou, mas ${falhou===1?'1 foto não foi':falhou+' fotos não foram'}. Toque no botão abaixo e mande pelo WhatsApp.`:usaFoto()&&!fotos.length?'Falta só mandar as fotos. Toque no botão abaixo e mande pelo WhatsApp, se puder como documento.':'A loja vai falar com você pelo WhatsApp que você informou.';
+  $('ok-p').textContent=falhou?`O pedido chegou, mas ${falhou===1?'1 foto não foi':falhou+' fotos não foram'}. Toque no botão abaixo e mande pelo WhatsApp.`:semFoto.length?'Falta só mandar: '+semFoto.map(g=>g.t.toLowerCase()).join(' e ')+'. Toque no botão abaixo e mande pelo WhatsApp, se puder como documento.':'A loja vai falar com você pelo WhatsApp que você informou.';
   $('ok-zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent('Oi! Fiz o pedido de caneca nº '+n+' pelo site. Nome: '+$('nome').value.trim());
   $('form').hidden=true;$('ok').hidden=false;$('ok').focus({preventScroll:true});scrollTo(0,0)
- }catch{$('aviso').textContent='Não deu para confirmar o envio. Confira a internet e tente de novo, ou mande o pedido pelo WhatsApp, nos botões acima.';$('zap').hidden=false}
- enviando=false;campos.forEach(c=>c.disabled=false);b.textContent='Enviar pedido'};
-$('ok-novo').onclick=()=>{$('ok').hidden=true;$('form').hidden=false;$('zap').hidden=true;$('limpar').click()};
+ }catch(e){if(e.message==='TURNO'||e.message==='DATA'){recusado=true;$('aviso').textContent='A vaga desse turno de hoje acabou de ser preenchida. Escolha outro turno ou outro dia.'}
+  else{$('aviso').textContent='Não deu para confirmar o envio. Confira a internet e tente de novo, ou mande o pedido pelo WhatsApp, nos botões acima.';$('zap').hidden=false}}
+ enviando=false;campos.forEach(c=>c.disabled=false);b.textContent='Enviar pedido';verTurnos();
+ if(recusado){pid=null;for(const i of'mt')$('turno-'+i).checked=false;await buscarVagas();$('q-data').scrollIntoView()}};
+$('ok-novo').onclick=()=>{$('ok').hidden=true;$('form').hidden=false;$('zap').hidden=true;$('limpar').click();buscarVagas()};
 if(DIRETO){for(const i of['q-nome','q-fone','enviar'])$(i).hidden=false;for(const i of['zap','copiar','nota'])$(i).hidden=true}
-atualizar();
+atualizar();buscarVagas();
 }
 </script>
 </body></html>

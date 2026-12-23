@@ -68,6 +68,12 @@ legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:1
 .minis div{position:relative;font-size:14px;text-align:center}.minis img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--claro)}
 .minis button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;border-radius:0 12px 0 12px;background:var(--escuro);color:#fff;font-size:22px;cursor:pointer}
 .op small{display:block;font-size:14px;font-weight:500}
+#q-cat .op{position:relative;min-height:84px;margin-bottom:12px;padding:14px 52px 14px 16px;gap:16px;border:0;border-radius:42px 16px 42px 16px;color:#fff;font-size:19px;font-weight:800;line-height:1.25;background:#cf1a6f}
+#q-cat .op:nth-of-type(2){background:#1d5aa8}#q-cat .op:nth-of-type(3){background:#00745a}
+#q-cat .op input{position:absolute;opacity:0;width:1px;height:1px}#q-cat svg{flex:none;width:36px;height:36px;margin-left:8px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#q-cat .op span{display:flex;align-items:center;gap:14px}#q-cat .op b{display:block}
+#q-cat .op:has(:checked){font-weight:800;box-shadow:0 0 0 3px #fff,0 0 0 7px #ffd01f}#q-cat .op:has(:checked)::after{content:"✓";position:absolute;right:18px;width:30px;height:30px;border-radius:50%;background:#ffd01f;color:var(--tinta);display:grid;place-content:center}
+#q-cat .op:has(:focus-visible){outline:3px solid var(--tinta);outline-offset:8px}
 .breve{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;margin-bottom:12px;border:2px solid var(--linha);border-radius:14px;background:#f1eef5;color:#5f5370}.breve span{flex:none;padding:3px 12px;border-radius:99px;background:#ffe45c;color:var(--tinta);font-weight:800;font-size:14px}
 .pega{display:flex;gap:8px;flex-wrap:wrap}.pega .anexar{position:relative;flex:1 1 130px}
 .pdf{display:grid;place-content:center;aspect-ratio:1;border-radius:12px;background:var(--claro);color:var(--roxo);font-size:24px}.nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
@@ -100,6 +106,7 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
     <div class="breve" id="breve"><b>Escolher no catálogo do site</b><span>Em breve</span></div>
     <p class="dica" id="arq-txt"></p>
     <div id="grupos"></div>
+    <label class="op" id="dep-op"><input type="checkbox" id="depois"><span>Vou enviar a arte depois<small>Você manda pelo WhatsApp da loja</small></span></label>
     <p class="dica" id="arq-l"></p>
     <p class="dica" id="erro-foto" role="alert" style="color:#b3124f;font-weight:700"></p></fieldset>
   <fieldset id="q-obs"><legend>Observação, se quiser</legend>
@@ -149,7 +156,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* texto opcional que vai junto da foto */
 const JUNTO={p:'Nome ou frase junto da foto, se quiser',ph:'Ex.: Feliz aniversário, Ana',livre:true};
 const Q={
- cat:[['foto','Caneca com foto<small>Você manda a foto e escolhe fundo, moldura e frase</small>'],['catalogo','Caneca com arte de catálogo<small>Uma arte pronta da loja</small>'],['arte','Arte do cliente<small>Você já tem a arte pronta, em imagem ou PDF</small>']],
+ cat:[['foto','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg><b>Caneca com foto<small>Você manda a foto e escolhe fundo, moldura e frase</small></b>'],['catalogo','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><b>Caneca com arte de catálogo<small>Uma arte pronta da loja</small></b>'],['arte','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 18v-7M9 14l3-3 3 3"/></svg><b>Arte do cliente<small>Você já tem a arte pronta, em imagem ou PDF</small></b>']],
  arte:[['dois','Um arquivo só, já com os dois lados prontos'],['um','Um arquivo para cada lado']],
  caneca:[['branca','Toda branca'],['alca','Branca com alça colorida',{cores:CORES_ALCA,p:'Qual cor?'}]],
  fundo:[['branco','Branco, sem fundo'],['cor','Cor lisa',{cores:CORES_FUNDO,p:'Qual cor?'}],['outro','Outro (praia, flores, céu...)',{p:'Qual?',ph:'Ex.: praia, flores, céu'}]],
@@ -178,7 +185,7 @@ function faltas(){const f=[];
  if(!$('data').value||$('data').value<hojeISO()||!val('turno'))f.push('q-data');
  for(const q in Q)if(vale(q)){const v=val(q);if(!v||(det(q,v)===''&&!opc(q,v)[2].livre))f.push('q-'+q)}
  if(vale('arte')&&val('arte')==='um'&&!$('la-1').checked&&!$('la-2').checked)f.push('q-arte');
- if(grupos().some(g=>g.obriga&&!fotos.some(x=>x.lado===g.lado)))f.push('q-arquivos');
+ if(!$('depois').checked&&grupos().some(g=>g.obriga&&!fotos.some(x=>x.lado===g.lado)))f.push('q-arquivos');
  if(!qtd())f.push('q-qtd');
  if(!$('nome').value.trim())f.push('q-nome');if(!/^\d{10,11}$/.test(fone()))f.push('q-fone');
  return f}
@@ -201,8 +208,8 @@ const l=(q)=>{const v=val(q);if(!v)return '____';const d=det(q,v);
   if(d===null)return t;if(opc(q,v)[2].livre)return d?t+', com a frase: '+d:t;const e=d||'____';return t?t+': '+e:e};
 /* o que vai para a planilha em cada categoria */
 function campos(){const c=val('cat');
- if(c==='catalogo')return{fundo:'Conforme a arte',foto:'Arte do catálogo, ver foto anexa',lado:'Conforme a arte'};
- if(c==='arte'){const d=val('arte')==='dois',x=n=>d?'Arte pronta com os dois lados':$('la-'+n).checked?'Arte do cliente anexada':'Nada nesse lado';return{fundo:'Conforme a arte',foto:x(1),lado:x(2)}}
+ if(c==='catalogo')return{fundo:'Conforme a arte',foto:'Arte do catálogo',lado:'Conforme a arte'};
+ if(c==='arte'){const d=val('arte')==='dois',x=n=>d?'Arte pronta com os dois lados':$('la-'+n).checked?'Arte do cliente':'Nada nesse lado';return{fundo:'Conforme a arte',foto:x(1),lado:x(2)}}
  return{fundo:l('fundo'),foto:l('foto'),lado:l('lado')}}
 function texto(){
  let dia='____';const d=$('data').value,c=val('cat'),k=campos();
@@ -271,7 +278,7 @@ function atualizar(){
  const cat=val('cat');$('q-obs').hidden=cat!=='arte';$('s-lados').hidden=val('arte')!=='um';
  for(const q in Q)for(const [v,,s] of Q[q])if(s){const id=q+'-'+v;$('s-'+id).hidden=val(q)!==v;if(s.cores)$('x-'+id).hidden=val('c-'+id)!=='Outra cor'}
  $('t-lado-repetir').textContent={nome:'Repetir o mesmo nome ou frase',sem:'Repetir o lado 1'}[val('foto')]||'Repetir a mesma foto';
- const G=grupos();$('lembrete').hidden=true;$('q-arquivos').hidden=!G.length;$('breve').hidden=cat!=='catalogo';
+ const G=grupos();$('lembrete').hidden=true;$('q-arquivos').hidden=!G.length;$('breve').hidden=cat!=='catalogo';$('dep-op').hidden=!G.some(g=>g.obriga&&!fotos.some(x=>x.lado===g.lado));
  for(const n of KS){const g=G.find(g=>g.lado===n);$('g-'+n).hidden=!g;if(g)$('gt-'+n).textContent=g.t}
  $('arq-t').textContent={catalogo:'Arte do catálogo',arte:'Envie a sua arte'}[cat]||'Suas fotos';
  $("arq-txt").textContent=cat==='catalogo'?'Por enquanto, tire uma foto da arte que você escolheu ou procure a imagem no celular.':cat==='arte'?'Aceita imagem ou PDF, até 15 MB cada. O arquivo vai no original.':'';
@@ -338,7 +345,7 @@ const novoId=()=>{const b=crypto.getRandomValues(new Uint8Array(16)),h=[...b].ma
 $('enviar').onclick=()=>{if(enviando||!completo())return;
  const L=texto().split('\n').map(x=>/^\*(.+?):\* (.*)$/.exec(x)).filter(Boolean).map(m=>[m[1],m[2]]),n=grupos().reduce((s,g)=>s+fotos.filter(f=>f.lado===g.lado).length,0);
  const a=L.findIndex(x=>x[0]==='Lado 1');if(a>=0&&L[a][1]===L[a+1][1])L.splice(a,2,['Lados 1 e 2',L[a][1]]);
- if(grupos().length)L.push(['Fotos e artes',n?n+(n===1?' arquivo anexado':' arquivos anexados'):'Nenhuma ainda. Você pode mandar pelo WhatsApp']);
+ if(grupos().length)L.push(['Fotos e artes',n?n+(n===1?' arquivo anexado':' arquivos anexados'):'Você vai enviar depois, pelo WhatsApp']);
  L.push(['Seu WhatsApp',$('fone').value.trim()]);
  $('resumo').innerHTML=L.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');$('conf').showModal();$('conf').scrollTop=0};
 $('conf-x').onclick=()=>$('conf').close();

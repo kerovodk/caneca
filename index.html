@@ -110,7 +110,7 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
     <p class="dica" id="arq-l"></p>
     <p class="dica" id="erro-foto" role="alert" style="color:#b3124f;font-weight:700"></p></fieldset>
   <fieldset id="q-obs"><legend>Observação, se quiser</legend>
-    <textarea class="txt" id="obs" rows="4" maxlength="500" placeholder="Ex.: centralizar o nome, usar a cor rosa da arte" aria-label="Observação"></textarea></fieldset>
+    <textarea class="txt" id="obs" rows="4" maxlength="500" placeholder="Ex.: centralizar o nome, deixar a foto mais clara" aria-label="Observação"></textarea></fieldset>
   <fieldset id="q-qtd"><legend>Quantidade</legend>
     <div class="qtd"><button type="button" id="menos" aria-label="Diminuir">−</button>
     <input class="txt" id="qtd" type="number" inputmode="numeric" min="1" value="1" aria-label="Quantidade de canecas">
@@ -158,8 +158,8 @@ const JUNTO={p:'Nome ou frase junto da foto, se quiser',ph:'Ex.: Feliz aniversá
 const Q={
  cat:[['foto','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg><b>Caneca com foto<small>Você manda a foto e escolhe fundo, moldura e frase</small></b>'],['catalogo','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><b>Caneca com arte de catálogo<small>Uma arte pronta da loja</small></b>'],['arte','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 18v-7M9 14l3-3 3 3"/></svg><b>Arte do cliente<small>Você já tem a arte pronta, em imagem ou PDF</small></b>']],
  arte:[['dois','Um arquivo só, já com os dois lados prontos'],['um','Um arquivo para cada lado']],
- caneca:[['branca','Toda branca'],['alca','Branca com alça colorida',{cores:CORES_ALCA,p:'Qual cor?'}]],
- fundo:[['branco','Branco, sem fundo'],['cor','Cor lisa',{cores:CORES_FUNDO,p:'Qual cor?'}],['outro','Outro (praia, flores, céu...)',{p:'Qual?',ph:'Ex.: praia, flores, céu'}]],
+ caneca:[['branca','Toda branca'],['alca','Branca com alça e interior coloridos',{cores:CORES_ALCA,p:'Qual cor?'}],['preta','Preta 100%'],['cromada','Cromada'],['magica','Mágica']],
+ fundo:[['branco','Sem fundo, fica a cor da caneca'],['cor','Cor lisa',{cores:CORES_FUNDO,p:'Qual cor?'}],['outro','Outro (praia, flores, céu...)',{p:'Qual?',ph:'Ex.: praia, flores, céu'}]],
  foto:[['moldura','Foto em moldura',JUNTO],['recorte','Foto recortada, só a pessoa, sem o fundo',JUNTO],['inteira','Foto inteira, sem moldura',JUNTO],['nome','Só nome ou frase, sem foto',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['sem','Nada nesse lado']],
  lado:[['repetir','Repetir a mesma foto'],['outra','Colocar outra foto',JUNTO],['nome','Colocar nome ou frase',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['desenho','Colocar desenho ou logo',{p:'Qual?',ph:'Ex.: coração, logo da empresa'}],['fundo','Deixar só o fundo']]};
 /* perguntas de cada categoria */
@@ -218,7 +218,7 @@ function texto(){
  if(c)L.push('*Cor da caneca:* '+l('caneca'));
  if(c==='foto')L.push('*Fundo da arte:* '+k.fundo);
  if(c==='foto'||(c==='arte'&&val('arte')))L.push('*Lado 1:* '+k.foto,'*Lado 2:* '+k.lado);
- if(c==='arte'&&$('obs').value.trim())L.push('*Observação:* '+$('obs').value.trim());
+ if($('obs').value.trim())L.push('*Observação:* '+$('obs').value.trim());
  L.push('*Quantidade:* '+(qtd()||'____'),'*Nome:* '+($('nome').value.trim()||'____'));
  return L.join('\n')}
 
@@ -238,19 +238,28 @@ function fundo(){const v=val('cat')==='foto'?val('fundo'):'';
   if(/praia|mar\b|areia/.test(t))return '<rect width="150" height="230" fill="#9fe0f7"/><circle cx="118" cy="92" r="14" fill="#ffd84a"/><rect y="128" width="150" height="100" fill="#22a3bf"/><path d="M0 164Q40 150 80 164T150 160V230H0Z" fill="#f6dca0"/>';
   return '<rect width="150" height="230" fill="#8fd0f5"/><g fill="#fff"><path d="M6 104q2-14 16-12q8-12 20-2q14-2 14 14Z"/><path d="M92 92q2-12 14-10q8-10 18-1q12-1 12 11Z"/><path d="M84 184q2-14 16-12q8-12 20-2q14-2 14 14Z"/></g>'}
  return ''}
-const vazio=t=>`<rect x="22" y="94" width="106" height="82" rx="8" fill="none" stroke="#a58cc4" stroke-width="2.5" stroke-dasharray="7 6"/><text x="75" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="#6b4a95" font-family="Nunito,sans-serif">${t}</text>`;
+/* fundo escuro no desenho pede letra clara */
+const escura=()=>['preta','magica'].includes(val('caneca'))&&!fundo();
+const vazio=t=>`<rect x="22" y="94" width="106" height="82" rx="8" fill="none" stroke="${escura()?'#d9c9ee':'#a58cc4'}" stroke-width="2.5" stroke-dasharray="7 6"/><text x="75" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="${escura()?'#fff':'#6b4a95'}" font-family="Nunito,sans-serif">${t}</text>`;
 function frase(t){const ps=t.split(/\s+/),L=[''];for(const p of ps){const u=L[L.length-1];if(u&&(u+' '+p).length>11)L.push(p);else L[L.length-1]=(u+' '+p).trim()}
  const l=L.slice(0,4);if(L.length>4)l[3]+='…';const m=Math.max(...l.map(s=>s.length)),f=Math.min(30,190/m,96/l.length/1.15);
  return l.map((s,i)=>`<text x="75" y="${138+(i-(l.length-1)/2)*f*1.25+f*.3}" text-anchor="middle" font-size="${f}" font-family="Pacifico,cursive" fill="#2b0f4d" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(s)}</text>`).join('')}
 const legenda=t=>{t=t.trim();if(!t)return '';if(t.length>22)t=t.slice(0,21)+'…';return `<text x="75" y="190" text-anchor="middle" font-size="${Math.min(19,230/t.length)}" font-family="Pacifico,cursive" fill="#2b0f4d" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(t)}</text>`};
+/* cor do corpo, da alça, da borda e de dentro de cada caneca */
+function tipo(cor,k){const v=val('caneca');
+ if(v==='alca')return{corpo:'#fff',alca:cor,borda:'#fff',dentro:cor};
+ if(v==='preta')return{corpo:'#24222b',alca:'#24222b',borda:'#3b3845',dentro:'#0f0e13'};
+ if(v==='magica')return{corpo:'#24222b',alca:'#24222b',borda:'#3b3845',dentro:'#f4f1f8',magica:1};
+ if(v==='cromada')return{corpo:`url(#cr${k})`,alca:'#aeb4be',borda:'#e9ecf1',dentro:'#8a909b'};
+ return{corpo:'#fff',alca:cor,borda:'#fff',dentro:'#d9cfe6'}}
 function caneca(x,dir,arte,cor,leg){
- const h=dir?'M146 82C206 70 206 182 146 170':'M4 82C-56 70 -56 182 4 170',k=dir?'a':'b';
- return `<g transform="translate(${x} -8)"><ellipse cx="75" cy="213" rx="96" ry="9" fill="#2b0f4d" opacity=".45"/>
- <path d="${h}" fill="none" stroke="#2b0f4d" stroke-opacity=".25" stroke-width="21"/><path d="${h}" fill="none" stroke="${cor}" stroke-width="17"/>
- <path d="M0 44V196Q75 222 150 196V44Z" fill="#fff"/>
- <clipPath id="k${k}"><path d="M0 60Q75 86 150 60V190Q75 216 0 190Z"/></clipPath><g clip-path="url(#k${k})">${fundo()}${arte}</g>
- <path d="M118 52V206Q138 202 150 196V44Z" fill="#2b0f4d" opacity=".12"/><path d="M10 56V196L20 199V58Z" fill="#fff" opacity=".45"/>
- <ellipse cx="75" cy="44" rx="75" ry="14" fill="#fff"/><ellipse cx="75" cy="45" rx="68" ry="10" fill="#d9cfe6"/>
+ const h=dir?'M146 82C206 70 206 182 146 170':'M4 82C-56 70 -56 182 4 170',k=dir?'a':'b',T=tipo(cor,k);
+ return `<g transform="translate(${x} -8)"><defs><linearGradient id="cr${k}"><stop stop-color="#8d939e"/><stop offset=".18" stop-color="#f7f9fc"/><stop offset=".36" stop-color="#aab0ba"/><stop offset=".62" stop-color="#e6e9ee"/><stop offset=".84" stop-color="#9aa0ab"/><stop offset="1" stop-color="#d2d6dd"/></linearGradient><linearGradient id="mg${k}" x2="0" y2="1"><stop stop-color="#24222b"/><stop offset=".45" stop-color="#24222b" stop-opacity="0"/></linearGradient></defs><ellipse cx="75" cy="213" rx="96" ry="9" fill="#2b0f4d" opacity=".45"/>
+ <path d="${h}" fill="none" stroke="#2b0f4d" stroke-opacity=".25" stroke-width="21"/><path d="${h}" fill="none" stroke="${T.alca}" stroke-width="17"/>
+ <path d="M0 44V196Q75 222 150 196V44Z" fill="${T.corpo}"/>
+ <clipPath id="k${k}"><path d="M0 60Q75 86 150 60V190Q75 216 0 190Z"/></clipPath><g clip-path="url(#k${k})">${fundo()}${arte}${T.magica?`<path d="M0 50H150V216H0Z" fill="url(#mg${k})"/>`:''}</g>
+ <path d="M118 52V206Q138 202 150 196V44Z" fill="#2b0f4d" opacity=".12"/><path d="M10 56V196L20 199V58Z" fill="#fff" opacity="${T.corpo==='#24222b'?.16:.45}"/>
+ <ellipse cx="75" cy="44" rx="75" ry="14" fill="${T.borda}"/><ellipse cx="75" cy="45" rx="68" ry="10" fill="${T.dentro}"/><path d="M7 45A68 10 0 0 1 143 45A68 7 0 0 0 7 45Z" fill="#000" opacity=".22"/>
  <text x="75" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">${leg}</text></g>`}
 /* arte do cliente no desenho */
 const mostra=k=>{const x=fotos.find(x=>x.lado===k);return x?x.f.type==='application/pdf'?vazio('PDF'):`<image href="${x.url}" x="4" y="66" width="142" height="140" preserveAspectRatio="xMidYMid meet"/>`:vazio('sua arte')};
@@ -275,7 +284,7 @@ let tentou=false;
 function atualizar(){
  verTurnos();
  for(const q in Q)$('q-'+q).hidden=!vale(q);
- const cat=val('cat');$('q-obs').hidden=cat!=='arte';$('s-lados').hidden=val('arte')!=='um';
+ const cat=val('cat');$('q-obs').hidden=!cat;$('s-lados').hidden=val('arte')!=='um';
  for(const q in Q)for(const [v,,s] of Q[q])if(s){const id=q+'-'+v;$('s-'+id).hidden=val(q)!==v;if(s.cores)$('x-'+id).hidden=val('c-'+id)!=='Outra cor'}
  $('t-lado-repetir').textContent={nome:'Repetir o mesmo nome ou frase',sem:'Repetir o lado 1'}[val('foto')]||'Repetir a mesma foto';
  const G=grupos();$('lembrete').hidden=true;$('q-arquivos').hidden=!G.length;$('breve').hidden=cat!=='catalogo';$('dep-op').hidden=!G.some(g=>g.obriga&&!fotos.some(x=>x.lado===g.lado));
@@ -360,7 +369,7 @@ async function mandar(){if(enviando||!completo())return;
   const total=()=>{b.textContent=`Enviando ${fila.length===1?'arquivo':'arquivos'}: ${Math.floor(fila.reduce((s,{f})=>s+pct(f),0)/fila.length)}%`};
   if(fila.some(({f})=>f.subindo)){total();for(const {f} of fila)f.aoAndar=total;await Promise.all(fila.map(({f})=>f.sobe.then(total)));b.textContent='Enviando pedido...'}
   const prontas=fila.filter(x=>x.f.previa&&!x.f.foi),id=pid;
-  const r=await post({tipo:'pedido',id,categoria:NOME[val('cat')],nome:$('nome').value.trim(),whatsapp:fone(),caneca:l('caneca'),...campos(),obs:val('cat')==='arte'?$('obs').value.trim():'',quantidade:qtd(),dia:$('data').value,turno:val('turno'),fotos:prontas.map(x=>({previa:x.f.cod,lado:x.lado,n:x.n}))});
+  const r=await post({tipo:'pedido',id,categoria:NOME[val('cat')],nome:$('nome').value.trim(),whatsapp:fone(),caneca:l('caneca'),...campos(),obs:$('obs').value.trim(),quantidade:qtd(),dia:$('data').value,turno:val('turno'),fotos:prontas.map(x=>({previa:x.f.cod,lado:x.lado,n:x.n}))});
   for(const x of prontas)x.f.foi=true;
   /* arquivo que não subiu antes: manda agora, inteiro */
   const inteira=async({f,n,lado})=>{for(let t=0;t<2;t++)try{const a=f.leve||f.f;await post({tipo:'foto',id,lado,n,mime:a.type,dados:await base64(a)});f.foi=true;return true}catch{}return false};

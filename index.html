@@ -70,7 +70,12 @@ legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:1
 .op small{display:block;font-size:14px;font-weight:500}
 #q-cat .op{position:relative;min-height:84px;margin-bottom:12px;padding:14px 52px 14px 16px;gap:16px;border:0;border-radius:42px 16px 42px 16px;color:#fff;font-size:19px;font-weight:800;line-height:1.25;background:#cf1a6f}
 #q-cat .op:nth-of-type(2){background:#1d5aa8}#q-cat .op:nth-of-type(3){background:#00745a}#q-cat .op:nth-of-type(4){background:#a84300}#q-cat .op:nth-of-type(5){background:#6a3fb5}
-.pos .cor{padding:6px 16px}.pos>p{font-weight:700;margin:6px 0}
+.pos .cor{padding:6px 16px}.pos>p{font-weight:700;margin:12px 0 6px}
+.abre{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;padding:8px 14px;border:2px solid var(--roxo);border-radius:12px;background:#fff;color:var(--tinta);text-align:left;cursor:pointer}.abre::after{content:"▾";color:var(--roxo);font-size:22px}.abre[aria-expanded=true]::after{content:"▴"}
+.abre span,.lf span{font-size:26px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.abre span.nao{font-size:17px;font-weight:700}
+.lf{max-height:300px;overflow-y:auto;overscroll-behavior:contain;margin-top:6px;border:2px solid var(--linha);border-radius:12px;background:#fff}
+.lf label{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px;border-bottom:1px solid var(--linha);cursor:pointer}.lf input{position:absolute;opacity:0;width:1px;height:1px}.lf small{flex:none;width:22px;font-size:14px;color:#66547f}
+.lf label:has(:checked){background:var(--claro);box-shadow:inset 5px 0 var(--roxo)}.lf label:has(:focus-visible){outline:3px solid var(--rosa);outline-offset:-3px}
 #q-cat .op input{position:absolute;opacity:0;width:1px;height:1px}#q-cat svg{flex:none;width:36px;height:36px;margin-left:8px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #q-cat .op span{display:flex;align-items:center;gap:14px}#q-cat .op b{display:block}
 #q-cat .op:has(:checked){font-weight:800;box-shadow:0 0 0 3px #fff,0 0 0 7px #ffd01f}#q-cat .op:has(:checked)::after{content:"✓";position:absolute;right:18px;width:30px;height:30px;border-radius:50%;background:#ffd01f;color:var(--tinta);display:grid;place-content:center}
@@ -101,11 +106,9 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
   <fieldset id="q-peca"><legend id="peca-t">De quem é a peça?</legend></fieldset>
   <fieldset id="q-grav"><legend>Onde vai a gravação?</legend></fieldset>
   <fieldset id="q-frente"><legend>O que vai na frente?</legend></fieldset>
-  <fieldset id="q-verso"><legend>O que vai no verso?</legend></fieldset>
-  <fieldset id="q-volta"><legend>Como está a arte da volta toda?</legend></fieldset>
-  <fieldset id="q-letra"><legend>Letra da gravação, se já escolheu</legend>
-    <input class="txt" id="letra" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Ex.: 12" aria-label="Número da letra no catálogo da loja">
-    <p class="dica">É o número do catálogo de letras da loja. Se não souber, deixe em branco e a loja combina com você.</p></fieldset>
+  <fieldset id="q-verso"><legend>O que vai atrás?</legend></fieldset>
+  <fieldset id="q-tema"><legend>Qual tema você quer no 360°?</legend>
+    <input class="txt" id="tema" type="text" maxlength="120" autocomplete="off" placeholder="Ex.: pescaria, time do coração, flores" aria-label="Tema do 360 graus"></fieldset>
   <fieldset id="q-caneca"><legend>Cor da caneca</legend></fieldset>
   <fieldset id="q-fundo"><legend>Fundo da arte</legend></fieldset>
   <fieldset id="q-foto"><legend>Lado 1: foto, nome ou frase</legend></fieldset>
@@ -158,31 +161,30 @@ const PLANILHA='https://script.google.com/macros/s/AKfycbz7g6D2xtUroOZ3hsHZh0muY
 /* WhatsApp da loja e cores disponíveis */
 const ZAP='5544991478917';
 const CORES_ALCA=[['Vermelha','#d9202a'],['Rosa','#f56fae'],['Laranja','#f47b20'],['Lilás','#b18ae0'],['Azul escuro','#1b2f7a'],['Verde','#1c9a4b'],['Marrom','#6b4226'],['Cinza','#8d9096'],['Preta','#1d1b22']];
-/* cores de copo e garrafa para gravação a laser */
-const CORES_PECA=[['Preta','#24222b'],['Branca','#f4f2f7'],['Inox','#c3c8d0'],['Azul','#1f4f9c'],['Verde','#1f6b4a'],['Vermelha','#c01f2c'],['Rosa','#e77fae'],['Lilás','#a48bd0']];
+/* fontes da gravação: todas do Google Fonts. O número é a posição na lista; fonte nova entra no fim. */
+const FONTES=['Pacifico','Great Vibes','Dancing Script','Lobster','Satisfy','Sacramento','Allura','Alex Brush','Parisienne','Kaushan Script','Caveat','Yellowtail','Courgette','Cookie','Playball','Amatic SC','Montserrat','Oswald','Bebas Neue','Anton','Poppins','Playfair Display','Cinzel','Abril Fatface','Special Elite','Righteous','Bangers','Fredoka','Black Ops One','Press Start 2P'];
 const CORES_FUNDO=[['Rosa','#f9a3cb'],['Vermelho','#d9202a'],['Amarelo','#ffd84a'],['Verde','#5cc27a'],['Azul-claro','#8fd0f5'],['Azul-escuro','#1d3f91'],['Lilás','#bb9be8'],['Preto','#1d1b22']];
 /* =============================================================== */
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* texto opcional que vai junto da foto */
 const JUNTO={p:'Nome ou frase junto da foto, se quiser',ph:'Ex.: Feliz aniversário, Ana',livre:true};
-const DIZ={p:'O que vai escrito?',ph:'Escreva exatamente como quer'},GRAVA=[['nome','Nome ou frase',DIZ],['foto','Foto gravada',JUNTO],['logo','Logo ou desenho',{p:'Nome ou frase junto, se quiser',ph:'Ex.: nome da empresa',livre:true}]];
+const GRAVA=[['nome','Nome ou frase',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['logo','Logotipo ou imagem']];
 const Q={
  cat:[['foto','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg><b>Caneca com foto<small>Você manda a foto e escolhe fundo, moldura e frase</small></b>'],['catalogo','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><b>Caneca com arte de catálogo<small>Uma arte pronta da loja</small></b>'],['arte','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 18v-7M9 14l3-3 3 3"/></svg><b>Arte do cliente<small>Você já tem a arte pronta, em imagem ou PDF</small></b>'],['copo','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M6 6l1.5 14.5h9L18 6M4.5 3.5h15V6h-15z"/></svg><b>Copo térmico<small>Gravação a laser, tipo Stanley</small></b>'],['garrafa','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5h4V6h-4zM10 6c-2.5 1-3 2.5-3 5v10.5h10V11c0-2.5-.5-4-3-5"/></svg><b>Garrafa<small>Gravação a laser</small></b>']],
- peca:[['loja','Comprar na loja',{cores:CORES_PECA,p:'Qual cor?'}],['minha','Vou levar a minha',{cores:CORES_PECA,p:'Qual é a cor dela?'}]],
- grav:[['frente','Só na frente'],['verso','Frente e verso'],['volta','360°, na volta toda']],
- frente:GRAVA,
- verso:[['repetir','Repetir o que vai na frente'],...GRAVA],
- volta:[['tenho','Já tenho a arte pronta'],['criar','Quero que a loja crie a arte',{p:'Conte a sua ideia',ph:'Ex.: tema de pescaria, com o nome João'}]],
+ peca:[['loja','Comprar na loja'],['minha','Vou levar a minha']],
+ grav:[['frente','Frente'],['tras','Trás'],['ambos','Ambos, frente e trás'],['volta','360°, na volta toda']],
+ frente:GRAVA,verso:GRAVA,
  arte:[['dois','Um arquivo só, já com os dois lados prontos'],['um','Um arquivo para cada lado']],
  caneca:[['branca','Toda branca'],['alca','Branca com alça e interior coloridos',{cores:CORES_ALCA,p:'Qual cor?'}],['preta','Preta 100%'],['cromada','Cromada'],['magica','Mágica']],
  fundo:[['branco','Sem fundo, fica a cor da caneca'],['cor','Cor lisa',{cores:CORES_FUNDO,p:'Qual cor?'}],['outro','Outro (praia, flores, céu...)',{p:'Qual?',ph:'Ex.: praia, flores, céu'}]],
  foto:[['moldura','Foto em moldura',JUNTO],['recorte','Foto recortada, só a pessoa, sem o fundo',JUNTO],['inteira','Foto inteira, sem moldura',JUNTO],['nome','Só nome ou frase, sem foto',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['sem','Nada nesse lado']],
  lado:[['repetir','Repetir a mesma foto'],['outra','Colocar outra foto',JUNTO],['nome','Colocar nome ou frase',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['desenho','Colocar desenho ou logo',{p:'Qual?',ph:'Ex.: coração, logo da empresa'}],['fundo','Deixar só o fundo']]};
 /* perguntas de cada categoria */
-const PERG={foto:['caneca','fundo','foto','lado'],catalogo:['caneca'],arte:['caneca','arte'],copo:['peca','grav','frente','verso','volta'],garrafa:['peca','grav','frente','verso','volta']},NOME={copo:'Gravação em copo',garrafa:'Gravação em garrafa',foto:'Caneca com foto',catalogo:'Arte de catálogo',arte:'Arte do cliente'};
+const PERG={foto:['caneca','fundo','foto','lado'],catalogo:['caneca'],arte:['caneca','arte'],copo:['peca','grav','frente','verso'],garrafa:['peca','grav','frente','verso']},NOME={copo:'Gravação em copo',garrafa:'Gravação em garrafa',foto:'Caneca com foto',catalogo:'Arte de catálogo',arte:'Arte do cliente'};
 const laser=()=>['copo','garrafa'].includes(val('cat'));
-const vale=q=>q==='cat'||((PERG[val('cat')]||[]).includes(q)&&(q==='frente'?['frente','verso'].includes(val('grav')):!['verso','volta'].includes(q)||val('grav')===q));
+const LADOS={frente:['frente','ambos'],verso:['tras','ambos']};
+const vale=q=>q==='cat'||((PERG[val('cat')]||[]).includes(q)&&(!LADOS[q]||LADOS[q].includes(val('grav'))));
 for(const q in Q)$('q-'+q).insertAdjacentHTML('beforeend',Q[q].map(([v,t,s])=>{
  const id=q+'-'+v;
  return `<label class="op"><input type="radio" name="${q}" id="${id}" value="${v}"><span id="t-${id}">${t}</span></label>`+(s?`<div class="sub" id="s-${id}" hidden><p>${s.p}</p>`+
@@ -191,9 +193,18 @@ for(const q in Q)$('q-'+q).insertAdjacentHTML('beforeend',Q[q].map(([v,t,s])=>{
 
 $('s-lados')||$('q-arte').insertAdjacentHTML('beforeend','<div class="sub" id="s-lados" hidden><p>Em quais lados vai arte?</p><label class="op"><input type="checkbox" id="la-1" checked><span>Lado 1</span></label><label class="op"><input type="checkbox" id="la-2" checked><span>Lado 2</span></label></div>');
 $('q-peca').insertAdjacentHTML('beforeend','<input class="txt" id="modelo" type="text" maxlength="60" autocomplete="off" placeholder="Tamanho ou modelo, se souber" aria-label="Tamanho ou modelo, se souber">');
-/* altura da gravação em cada lado */
-for(const [q,k] of[['frente','f'],['verso','v']])$('q-'+q).insertAdjacentHTML('beforeend','<div class="pos"><p>Em que altura?</p><div class="cores">'+['Em cima','No meio','Embaixo'].map(t=>`<label class="cor"><input type="radio" name="pos-${k}" value="${t}"${t==='No meio'?' checked':''}>${t}</label>`).join('')+'</div></div>');
-$('grupos').innerHTML=['1','2','c','d','a','b','f','v','g'].map(k=>`<div class="grupo" id="g-${k}" hidden><p id="gt-${k}"></p><div class="pega">${k==='c'?'<label class="anexar">Tirar foto<input type="file" id="cam-c" accept="image/*" capture="environment"></label>':''}<label class="anexar">${k==='c'?'Procurar no celular':'dabg'.includes(k)?'Escolher arte':'fv'.includes(k)?'Escolher arquivo':'Escolher foto'}<input type="file" id="arq-${k}" accept="image/*${'dabfvg'.includes(k)?',application/pdf':''}" multiple></label></div><div class="minis" id="m-${k}"></div></div>`).join('');
+/* nome gravado: posição e fonte, em cada lado */
+for(const q of['frente','verso'])$('s-'+q+'-nome').insertAdjacentHTML('beforeend',`<div class="pos"><p>Como fica o nome?</p><div class="cores">${['Horizontal','Vertical'].map((t,i)=>`<label class="cor"><input type="radio" name="pos-${q}" value="${t}"${i?'':' checked'}>${t}</label>`).join('')}</div><p>Fonte da letra</p><button type="button" class="abre" id="ab-${q}" aria-expanded="false" aria-controls="lf-${q}"><span></span></button><div class="lf" id="lf-${q}" role="radiogroup" aria-label="Fonte da letra" hidden>${FONTES.map((f,i)=>`<label><input type="radio" name="fonte-${q}" value="${i+1}" aria-label="Fonte ${i+1}, ${f}"><small>${i+1}</small><span style="font-family:'${f}',cursive"></span></label>`).join('')}</div></div>`);
+const escrito=q=>$('x-'+q+'-nome').value.trim(),fonte=q=>FONTES[val('fonte-'+q)-1];
+function abrir(q,v){$('lf-'+q).hidden=!v;$('ab-'+q).setAttribute('aria-expanded',v)}
+for(const q of['frente','verso']){$('ab-'+q).onclick=()=>{const v=$('lf-'+q).hidden;abrir(q,v);if(v)$('lf-'+q).querySelector(':checked')?.closest('label').scrollIntoView({block:'nearest'})};
+ $('lf-'+q).addEventListener('click',e=>{if(e.target.tagName!=='INPUT'&&e.target.closest('label'))setTimeout(()=>abrir(q,false))})}
+/* as fontes só são baixadas quando alguém escolhe copo ou garrafa */
+function fontes(){if($('gf'))return;document.head.insertAdjacentHTML('beforeend','<link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?'+FONTES.map(f=>'family='+f.replace(/ /g,'+')).join('&')+'&display=swap">')}
+const pedidas={};function carregarFonte(f){if(pedidas[f])return;pedidas[f]=1;const t=()=>document.fonts.load(`40px "${f}"`).then(()=>desenhar()).catch(()=>{}),g=$('gf');t();if(g)g.addEventListener('load',t)}
+function verFontes(){if(!laser())return;fontes();for(const q of['frente','verso']){const t=escrito(q)||'Seu nome',f=fonte(q),b=$('ab-'+q).firstChild;for(const e of $('lf-'+q).querySelectorAll('span'))e.textContent=t;
+ b.textContent=f?t:'Escolher a fonte';b.className=f?'':'nao';b.style.fontFamily=f?`'${f}',cursive`:'';if(f)carregarFonte(f)}}
+$('grupos').innerHTML=['1','2','c','d','a','b','f','v'].map(k=>`<div class="grupo" id="g-${k}" hidden><p id="gt-${k}"></p><div class="pega">${k==='c'?'<label class="anexar">Tirar foto<input type="file" id="cam-c" accept="image/*" capture="environment"></label>':''}<label class="anexar">${k==='c'?'Procurar no celular':'dab'.includes(k)?'Escolher arte':'fv'.includes(k)?'Escolher arquivo':'Escolher foto'}<input type="file" id="arq-${k}" accept="image/*${'dabfv'.includes(k)?',application/pdf':''}" multiple></label></div><div class="minis" id="m-${k}"></div></div>`).join('');
 const val=n=>document.querySelector(`input[name="${n}"]:checked`)?.value||'';
 const opc=(q,v)=>Q[q].find(o=>o[0]===v);
 /* detalhe escrito ou cor escolhida em uma opção */
@@ -204,7 +215,8 @@ const qtd=()=>{const n=+$('qtd').value;return Number.isInteger(n)&&n>0?n:0};
 
 function faltas(){const f=[];
  if(!$('data').value||$('data').value<hojeISO()||!val('turno'))f.push('q-data');
- for(const q in Q)if(vale(q)){const v=val(q);if(!v||(det(q,v)===''&&!opc(q,v)[2].livre))f.push('q-'+q)}
+ for(const q in Q)if(vale(q)){const v=val(q);if(!v||(det(q,v)===''&&!opc(q,v)[2].livre))f.push('q-'+q);else if(LADOS[q]&&v==='nome'&&!fonte(q))f.push('q-'+q)}
+ if(laser()&&val('grav')==='volta'&&!$('tema').value.trim())f.push('q-tema');
  if(vale('arte')&&val('arte')==='um'&&!$('la-1').checked&&!$('la-2').checked)f.push('q-arte');
  if(!$('depois').checked&&grupos().some(g=>g.obriga&&!fotos.some(x=>x.lado===g.lado)))f.push('q-arquivos');
  if(!qtd())f.push('q-qtd');
@@ -219,10 +231,7 @@ function grupos(){const g=[],c=val('cat'),f=val('foto'),o=val('lado');
  if(c==='catalogo')g.push({lado:'c',envio:'c',t:'Foto da arte que você escolheu',obriga:1});
  if(c==='arte'&&val('arte')==='dois')g.push({lado:'d',envio:'12',t:'Arte com os dois lados',obriga:1});
  if(c==='arte'&&val('arte')==='um'){if($('la-1').checked)g.push({lado:'a',envio:'1',t:'Arte do lado 1',obriga:1});if($('la-2').checked)g.push({lado:'b',envio:'2',t:'Arte do lado 2',obriga:1})}
- if(laser()){const s=val('grav'),a=val('frente'),b=s==='verso'?val('verso'):'',x={foto:'Foto',logo:'Logo ou desenho'};
-  if(s==='volta'&&val('volta'))g.push(val('volta')==='tenho'?{lado:'g',envio:'3',t:'Arte da volta toda',obriga:1}:{lado:'g',envio:'3',t:'Imagens de referência, se tiver',livre:true});
-  if(['frente','verso'].includes(s)&&x[a])g.push({lado:'f',envio:b==='repetir'?'fv':'f',t:x[a]+(b==='repetir'?' da frente e do verso':' da frente'),obriga:1});
-  if(x[b])g.push({lado:'v',envio:'v',t:x[b]+' do verso',obriga:1})}
+ if(laser())for(const [q,k,t] of[['frente','f','da frente'],['verso','v','de trás']])if(vale(q)&&val(q)==='logo')g.push({lado:k,envio:k,t:'Logotipo ou imagem '+t,obriga:1});
  if(c!=='foto')return g;
  if(['moldura','recorte','inteira'].includes(f))g.push(o==='repetir'?{lado:'1',envio:'12',t:'Foto dos dois lados'}:{lado:'1',envio:'1',t:'Foto do lado 1'});
  if(o==='outra')g.push({lado:'2',envio:'2',t:'Foto do lado 2'});
@@ -232,13 +241,12 @@ const l=(q)=>{const v=val(q);if(!v)return '____';const d=det(q,v);
   let t=v==='outro'?'':$('t-'+q+'-'+v).textContent;
   if(d===null)return t;if(opc(q,v)[2].livre)return d?t+', com a frase: '+d:t;const e=d||'____';return t?t+': '+e:e};
 /* o que vai para a planilha em cada categoria */
-const letra=()=>vale('frente')&&['frente','verso'].some(q=>vale(q)&&val(q)&&det(q,val(q)));
 function campos(){const c=val('cat');
- if(laser()){const v=val('peca'),m=$('modelo').value.trim(),s=val('grav'),n=$('letra').value.trim(),alt=q=>l(q)+' ('+val('pos-'+q[0]).toLowerCase()+')';
-  return{caneca:(c==='copo'?'Copo térmico':'Garrafa')+(v?', cor '+(det('peca',v)||'____').toLowerCase()+(v==='loja'?', comprar na loja':', peça do cliente'):', ____')+(m?', '+m:''),
-   fundo:'Gravação a laser: '+(s?$('t-grav-'+s).textContent.toLowerCase():'____')+(letra()&&n?', letra nº '+n:''),
-   foto:s==='volta'?'Volta toda: '+(val('volta')==='tenho'?'arte do cliente':val('volta')?'a loja cria a arte, ideia: '+(det('volta','criar')||'____'):'____'):alt('frente'),
-   lado:s==='volta'?'Volta toda':s==='verso'?alt('verso'):'Nada nesse lado'}}
+ if(laser()){const v=val('peca'),m=$('modelo').value.trim(),s=val('grav'),volta=s==='volta';
+  const x=q=>!vale(q)?'Nada nesse lado':l(q)+(val(q)==='nome'?' ('+val('pos-'+q).toLowerCase()+', fonte '+(fonte(q)?val('fonte-'+q)+' '+fonte(q):'____')+')':'');
+  return{caneca:(c==='copo'?'Copo térmico':'Garrafa')+(v==='loja'?', comprar na loja':v?', peça do cliente':', ____')+(m?', '+m:''),
+   fundo:'Gravação a laser: '+(s?$('t-grav-'+s).textContent.toLowerCase():'____'),
+   foto:volta?'Volta toda, tema: '+($('tema').value.trim()||'____'):x('frente'),lado:volta?'Volta toda':x('verso')}}
  if(c==='catalogo')return{fundo:'Conforme a arte',foto:'Arte do catálogo',lado:'Conforme a arte'};
  if(c==='arte'){const d=val('arte')==='dois',x=n=>d?'Arte pronta com os dois lados':$('la-'+n).checked?'Arte do cliente':'Nada nesse lado';return{fundo:'Conforme a arte',foto:x(1),lado:x(2)}}
  return{fundo:l('fundo'),foto:l('foto'),lado:l('lado')}}
@@ -246,7 +254,7 @@ function texto(){
  let dia='____';const d=$('data').value,c=val('cat'),k=campos();
  if(d&&d>=hojeISO()){const [a,m,j]=d.split('-').map(Number);dia=new Date(a,m-1,j).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'})}
  const L=[laser()?'*PEDIDO DE GRAVAÇÃO A LASER*':'☕ *PEDIDO DE CANECA PERSONALIZADA*','','*Para o dia:* '+dia+', '+(val('turno').toLowerCase()||'____'),'*Categoria:* '+(NOME[c]||'____')];
- if(laser()){L.push('*Peça:* '+k.caneca,'*Gravação:* '+k.fundo.replace('Gravação a laser: ',''));if(val('grav')==='volta')L.push('*Arte:* '+k.foto);else{L.push('*Frente:* '+k.foto);if(val('grav')==='verso')L.push('*Verso:* '+k.lado)}}
+ if(laser()){L.push('*Peça:* '+k.caneca,'*Gravação:* '+k.fundo.replace('Gravação a laser: ',''));if(val('grav')==='volta')L.push('*Tema:* '+k.foto.replace('Volta toda, tema: ',''));else{if(vale('frente'))L.push('*Frente:* '+k.foto);if(vale('verso'))L.push('*Trás:* '+k.lado)}}
  else if(c)L.push('*Cor da caneca:* '+l('caneca'));
  if(c==='foto')L.push('*Fundo da arte:* '+k.fundo);
  if(c==='foto'||(c==='arte'&&val('arte')))L.push('*Lado 1:* '+k.foto,'*Lado 2:* '+k.lado);
@@ -271,16 +279,12 @@ function fundo(){const v=val('cat')==='foto'?val('fundo'):'';
   return '<rect width="150" height="230" fill="#8fd0f5"/><g fill="#fff"><path d="M6 104q2-14 16-12q8-12 20-2q14-2 14 14Z"/><path d="M92 92q2-12 14-10q8-10 18-1q12-1 12 11Z"/><path d="M84 184q2-14 16-12q8-12 20-2q14-2 14 14Z"/></g>'}
  return ''}
 /* fundo escuro no desenho pede letra clara */
-/* traço da gravação: o laser tira a tinta e aparece o metal */
-const corPeca=()=>{const n=val('c-peca-'+val('peca'));return (CORES_PECA.find(c=>c[0]===n)||[0,'#4a3f5c'])[1]};
-const metal=()=>['#f4f2f7','#c3c8d0'].includes(corPeca())?'#5b616b':'#e6e9ee';
-const letraSvg=()=>laser()?`fill="${metal()}"`:'fill="#2b0f4d" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"';
 const escura=()=>['preta','magica'].includes(val('caneca'))&&!fundo();
-const vazio=t=>`<rect x="22" y="94" width="106" height="82" rx="8" fill="none" stroke="${laser()?metal():escura()?'#d9c9ee':'#a58cc4'}" stroke-width="2.5" stroke-dasharray="7 6"/><text x="75" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="${laser()?metal():escura()?'#fff':'#6b4a95'}" font-family="Nunito,sans-serif">${t}</text>`;
+const vazio=t=>`<rect x="22" y="94" width="106" height="82" rx="8" fill="none" stroke="${laser()?'#dfe3e8':escura()?'#d9c9ee':'#a58cc4'}" stroke-width="2.5" stroke-dasharray="7 6"/><text x="75" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="${laser()?'#dfe3e8':escura()?'#fff':'#6b4a95'}" font-family="Nunito,sans-serif">${t}</text>`;
 function frase(t){const ps=t.split(/\s+/),L=[''];for(const p of ps){const u=L[L.length-1];if(u&&(u+' '+p).length>11)L.push(p);else L[L.length-1]=(u+' '+p).trim()}
  const l=L.slice(0,4);if(L.length>4)l[3]+='…';const m=Math.max(...l.map(s=>s.length)),f=Math.min(30,190/m,96/l.length/1.15);
- return l.map((s,i)=>`<text x="75" y="${138+(i-(l.length-1)/2)*f*1.25+f*.3}" text-anchor="middle" font-size="${f}" font-family="Pacifico,cursive" ${letraSvg()}>${esc(s)}</text>`).join('')}
-const legenda=t=>{t=t.trim();if(!t)return '';if(t.length>22)t=t.slice(0,21)+'…';return `<text x="75" y="190" text-anchor="middle" font-size="${Math.min(19,230/t.length)}" font-family="Pacifico,cursive" ${letraSvg()}>${esc(t)}</text>`};
+ return l.map((s,i)=>`<text x="75" y="${138+(i-(l.length-1)/2)*f*1.25+f*.3}" text-anchor="middle" font-size="${f}" font-family="Pacifico,cursive" fill="#2b0f4d" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(s)}</text>`).join('')}
+const legenda=t=>{t=t.trim();if(!t)return '';if(t.length>22)t=t.slice(0,21)+'…';return `<text x="75" y="190" text-anchor="middle" font-size="${Math.min(19,230/t.length)}" font-family="Pacifico,cursive" fill="#2b0f4d" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(t)}</text>`};
 /* cor do corpo, da alça, da borda e de dentro de cada caneca */
 function tipo(cor,k){const v=val('caneca');
  if(v==='alca')return{corpo:'#fff',alca:cor,borda:'#fff',dentro:cor};
@@ -298,25 +302,32 @@ function caneca(x,dir,arte,cor,leg){
  <ellipse cx="75" cy="44" rx="75" ry="14" fill="${T.borda}"/><ellipse cx="75" cy="45" rx="68" ry="10" fill="${T.dentro}"/><path d="M7 45A68 10 0 0 1 143 45A68 7 0 0 0 7 45Z" fill="#000" opacity=".22"/>
  <text x="75" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">${leg}</text></g>`}
 /* arte do cliente no desenho */
-const mostra=(k,t='sua arte')=>{const x=fotos.find(x=>x.lado===k);return x?x.f.type==='application/pdf'?vazio('PDF'):`<image href="${x.url}" x="4" y="66" width="142" height="140" preserveAspectRatio="xMidYMid meet"/>`:vazio(t)};
-/* copo ou garrafa com a gravação */
+const mostra=k=>{const x=fotos.find(x=>x.lado===k);return x?x.f.type==='application/pdf'?vazio('PDF'):`<image href="${x.url}" x="4" y="66" width="142" height="140" preserveAspectRatio="xMidYMid meet"/>`:vazio('sua arte')};
+/* copo ou garrafa com a gravação: sempre preto, e o laser deixa aparecer o inox */
 const FORMA={copo:'M22 44L36 198Q37 206 45 206H105Q113 206 114 198L128 44Z',garrafa:'M58 40Q30 46 30 74V196Q30 206 40 206H110Q120 206 120 196V74Q120 46 92 40Z'};
-function peca(x,k,arte,toda,leg){const c=val('cat'),cor=corPeca(),y=toda?0:{'Em cima':94,'No meio':126,'Embaixo':156}[val('pos-'+k)]+(c==='garrafa'?5:0),z=arte.startsWith('<text')?.82:.68;
- return `<g transform="translate(${x} -8)"><defs><filter id="cz${k}"><feColorMatrix type="saturate" values="0"/></filter><clipPath id="p${k}"><path d="${FORMA[c]}"/></clipPath></defs><ellipse cx="75" cy="211" rx="62" ry="8" fill="#2b0f4d" opacity=".45"/>
+function peca(x,k,arte,leg){const c=val('cat');
+ return `<g transform="translate(${x} -8)"><defs><linearGradient id="pr${k}" x2="1" y2="1"><stop stop-color="#f7f9fb"/><stop offset=".45" stop-color="#b9bfc8"/><stop offset=".6" stop-color="#eef1f4"/><stop offset="1" stop-color="#c4c9d1"/></linearGradient><clipPath id="p${k}"><path d="${FORMA[c]}"/></clipPath></defs><ellipse cx="75" cy="211" rx="62" ry="8" fill="#2b0f4d" opacity=".45"/>
  ${c==='copo'?'<rect x="17" y="26" width="116" height="14" rx="6" fill="#2f2b38"/><rect x="62" y="21" width="34" height="7" rx="3" fill="#4b4557"/><rect x="21" y="39" width="108" height="8" rx="3" fill="#d5d9df"/>':'<rect x="54" y="12" width="42" height="22" rx="6" fill="#2f2b38"/><rect x="58" y="33" width="34" height="9" fill="#d5d9df"/>'}
- <path d="${FORMA[c]}" fill="${cor}"/><g clip-path="url(#p${k})"><rect y="199" width="150" height="10" fill="#c3c8d0"/><g filter="url(#cz${k})">${toda?arte:`<g transform="translate(${75-75*z} ${y-135*z}) scale(${z})">${arte}</g>`}</g>
- <rect x="${c==='copo'?102:104}" y="36" width="30" height="172" fill="#1a0a30" opacity=".16"/><rect x="${c==='copo'?33:36}" y="50" width="8" height="150" fill="#fff" opacity=".22"/></g>
+ <path d="${FORMA[c]}" fill="#24222b"/><g clip-path="url(#p${k})"><rect x="${c==='copo'?33:36}" y="50" width="6" height="150" fill="#fff" opacity=".14"/><rect y="199" width="150" height="10" fill="#c3c8d0"/>${arte}</g>
  <text x="75" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">${leg}</text></g>`}
-function gravado(q,k){const v=val(q),t=v?$('x-'+q+'-'+v)?.value||'':'';
- if(!v)return vazio(q);if(v==='nome')return frase(t.trim()||'Seu nome');
- return (v==='foto'?fotos.some(x=>x.lado===k)?mostra(k):foto(pessoa,'inteira'):mostra(k,'seu logo'))+(t.trim()?`<g transform="translate(0 32)">${legenda(t)}</g>`:'')}
-function desenharLaser(){const s=val('grav');
- if(s==='volta'){const a=fotos.find(x=>x.lado==='g'&&x.f.type!=='application/pdf'),m=metal();
-  const folha=[0,1,2,3,4].map(i=>[0,1,2,3].map(j=>`<g transform="translate(${18+j*38+(i%2)*19} ${66+i*32}) rotate(${(i+j)%2?35:-35})"><path d="M0 -13Q11 0 0 13Q-11 0 0 -13Z" fill="none" stroke="${m}" stroke-width="2.4"/><path d="M0 -9V16" stroke="${m}" stroke-width="2"/></g>`).join('')).join('');
-  const d=o=>a?`<image href="${a.url}" x="${20-o}" y="44" width="220" height="156" preserveAspectRatio="xMidYMid slice"/>`:folha;
-  return peca(40,'f',d(0),1,'Frente')+peca(310,'v',d(110),1,'Verso')}
- const f=s?gravado('frente','f'):vazio('frente');
- return peca(40,'f',f,0,'Frente')+peca(310,'v',s==='verso'?val('verso')==='repetir'?f:gravado('verso','v'):'',0,'Verso')}
+/* escreve com a fonte escolhida, no maior tamanho que cabe */
+const medir=document.createElement('canvas').getContext('2d');
+function prata(t,fam,k,W,H,max,vert){const L=[''];for(const p of t.split(/\s+/)){const u=L[L.length-1];if(u&&(u+' '+p).length>max)L.push(p);else L[L.length-1]=(u+' '+p).trim()}
+ medir.font=`100px "${fam}",cursive`;const m=Math.max(...L.map(s=>medir.measureText(s).width)),f=Math.min(44,100*W/m,H/L.length/1.2);
+ return `<g${vert?' transform="rotate(-90 75 124)"':''}>${L.map((s,i)=>`<text x="75" y="${124+(i-(L.length-1)/2)*f*1.2+f*.32}" text-anchor="middle" font-size="${f}" font-family="'${fam}',cursive" fill="url(#pr${k})">${esc(s)}</text>`).join('')}</g>`}
+const moldura=t=>`<rect x="38" y="90" width="74" height="68" rx="7" fill="none" stroke="#dfe3e8" stroke-width="2" stroke-dasharray="6 5"/><text x="75" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dfe3e8" font-family="Nunito,sans-serif">${t}</text>`;
+function gravado(q,k){if(!vale(q))return '';const v=val(q),x=fotos.find(x=>x.lado===k);if(!v)return moldura(q==='frente'?'frente':'trás');
+ if(v==='logo')return x?x.prata?`<image href="${x.prata}" x="36" y="80" width="78" height="92" preserveAspectRatio="xMidYMid meet"/>`:moldura(x.f.type==='application/pdf'?'PDF':'imagem'):moldura('sua imagem');
+ const t=escrito(q)||'Seu nome',f=fonte(q)||'Pacifico';return val('pos-'+q)==='Vertical'?prata(t,f,k,136,56,20,true):prata(t,f,k,80,100,11)}
+/* deixa a imagem prateada: em fundo claro ou transparente grava o desenho, em fundo escuro grava as partes claras */
+async function pratear(x){if(x.f.type==='application/pdf')return;try{const m=new Image();m.src=x.url;await m.decode();const k=Math.min(1,360/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});
+  const w=c.width=Math.max(1,Math.round(m.naturalWidth*k)),h=c.height=Math.max(1,Math.round(m.naturalHeight*k));g.drawImage(m,0,0,w,h);const I=g.getImageData(0,0,w,h),d=I.data,luz=i=>(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;
+  const cantos=[0,w-1,(h-1)*w,h*w-1].map(i=>i*4),vaza=cantos.some(i=>d[i+3]<128),claro=cantos.reduce((s,i)=>s+luz(i),0)/4>.6;let soma=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>128){soma+=luz(i);n++}
+  const escuro=soma/(n||1)<.5;for(let i=0;i<d.length;i+=4){const z=luz(i),a=vaza?Math.max(.4,escuro?1-z:z):claro?1-z:z;d[i+3]*=a;d[i]=226;d[i+1]=230;d[i+2]=235}
+  g.putImageData(I,0,0);x.prata=c.toDataURL();desenhar()}catch{}}
+function desenharLaser(){if(val('grav')!=='volta')return peca(40,'f',gravado('frente','f'),'Frente')+peca(310,'v',gravado('verso','v'),'Trás');
+ const folha=[60,86,172,196].map((y,i)=>[0,1,2,3,4].map(j=>`<g transform="translate(${8+j*32+(i%2)*14} ${y}) rotate(${(i+j)%2?35:-35}) scale(.8)" fill="none" stroke="#dfe3e8" stroke-width="2.4"><path d="M0 -13Q11 0 0 13Q-11 0 0 -13ZM0 -9V16"/></g>`).join('')).join(''),t=$('tema').value.trim()||'seu tema';
+ return peca(40,'f',folha+prata(t,'Pacifico','f',76,62,11),'Frente')+peca(310,'v',folha+prata(t,'Pacifico','v',76,62,11),'Trás')}
 function desenhar(){
  if(laser()){$('desenho').innerHTML=desenharLaser();return}
  const cat=val('cat'),f=cat==='foto'?val('foto'):'',l=cat==='foto'?val('lado'):'',c=CORES_ALCA.find(c=>c[0]===val('c-caneca-alca'));
@@ -334,18 +345,18 @@ function verTurnos(){const dia=$('data').value,T=vagas&&dia?vagas.dias:{};
   $('tt-'+i).textContent=s.e==='ocupado'?'Vagas preenchidas':s.e==='encerrado'?'Encerrado':s.e==='fechado'?'Sem atendimento':s.r?s.r===1?'Resta 1 vaga':'Restam '+s.r+' vagas':t==='Manhã'?'Até meio-dia':'Depois do meio-dia'}
  $('dica-dia').textContent=dia&&$('turno-m').disabled&&$('turno-t').disabled?'Não tem mais vaga nesse dia. Escolha outro dia.':''}
 async function buscarVagas(){if(!DIRETO)return;try{vagas=await post({tipo:'vagas'});if(vagas.hoje!==hojeISO())vagas=null}catch{vagas=null}if(!enviando)atualizar()}
-const KS=['1','2','c','d','a','b','f','v','g'];
+const KS=['1','2','c','d','a','b','f','v'];
 let tentou=false;
 function atualizar(){
  verTurnos();
  for(const q in Q)$('q-'+q).hidden=!vale(q);
- const cat=val('cat');$('q-obs').hidden=!cat;$('q-letra').hidden=!letra();$('obs').placeholder=laser()?'Ex.: marca do copo, gravar o nome maior':'Ex.: centralizar o nome, deixar a foto mais clara';$('s-lados').hidden=val('arte')!=='um';
+ const cat=val('cat');$('q-obs').hidden=!cat;$('q-tema').hidden=!laser()||val('grav')!=='volta';verFontes();$('obs').placeholder=laser()?'Ex.: marca do copo, gravar o nome maior':'Ex.: centralizar o nome, deixar a foto mais clara';$('s-lados').hidden=val('arte')!=='um';
  for(const q in Q)for(const [v,,s] of Q[q])if(s){const id=q+'-'+v;$('s-'+id).hidden=val(q)!==v;if(s.cores)$('x-'+id).hidden=val('c-'+id)!=='Outra cor'}
  $('t-lado-repetir').textContent={nome:'Repetir o mesmo nome ou frase',sem:'Repetir o lado 1'}[val('foto')]||'Repetir a mesma foto';
  const G=grupos();$('lembrete').hidden=true;$('q-arquivos').hidden=!G.length;$('breve').hidden=cat!=='catalogo';$('dep-op').hidden=!G.some(g=>g.obriga&&!fotos.some(x=>x.lado===g.lado));
  for(const n of KS){const g=G.find(g=>g.lado===n);$('g-'+n).hidden=!g;if(g)$('gt-'+n).textContent=g.t}
  $('arq-t').textContent={catalogo:'Arte do catálogo',arte:'Envie a sua arte',copo:'Arquivos da gravação',garrafa:'Arquivos da gravação'}[cat]||'Suas fotos';
- $("arq-txt").textContent=cat==='catalogo'?'Por enquanto, tire uma foto da arte que você escolheu ou procure a imagem no celular.':cat==='arte'?'Aceita imagem ou PDF, até 15 MB cada. O arquivo vai no original.':laser()?'Aceita imagem ou PDF, até 15 MB cada. Foto nítida e de perto grava melhor.':'';
+ $("arq-txt").textContent=cat==='catalogo'?'Por enquanto, tire uma foto da arte que você escolheu ou procure a imagem no celular.':cat==='arte'?'Aceita imagem ou PDF, até 15 MB cada. O arquivo vai no original.':laser()?'Aceita imagem ou PDF, até 15 MB cada. A gravação sai prateada, sem cor.':'';
  $('arq-l').textContent='O envio começa assim que você escolhe. Até 3 arquivos em cada parte.'+(cat==='foto'?' Se preferir, mande depois pelo WhatsApp da loja.':'');
  const t=texto(),f=faltas();
  $('zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
@@ -368,7 +379,7 @@ $('copiar').onclick=async()=>{if(!completo())return;const b=$('copiar');
  try{await navigator.clipboard.writeText(texto());b.textContent='Pedido copiado'}
  catch{const r=getSelection();r.selectAllChildren($('resumo'));b.textContent='Selecionado: toque em copiar'}
  setTimeout(()=>b.textContent='Copiar pedido',2500)};
-$('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;$('aviso').textContent='';document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));atualizar();scrollTo(0,0)};
+$('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();for(const q of['frente','verso'])abrir(q,false);$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;$('aviso').textContent='';document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));atualizar();scrollTo(0,0)};
 
 /* ---------- pedido direto para a planilha ---------- */
 function miniaturas(){for(const n of KS)$('m-'+n).innerHTML=fotos.map((f,i)=>f.lado===n?`<div>${f.f.type==='application/pdf'?`<b class="pdf">PDF</b><small class="nm">${esc(f.f.name)}</small>`:`<img src="${f.url}" alt="Imagem escolhida">`}<button type="button" data-i="${i}" aria-label="Tirar este arquivo">×</button><progress id="b-${f.cod}" max="100" aria-label="Envio da foto"></progress><span id="p-${f.cod}"></span></div>`:'').join('');fotos.forEach(andar)}
@@ -376,12 +387,12 @@ function miniaturas(){for(const n of KS)$('m-'+n).innerHTML=fotos.map((f,i)=>f.l
 const pct=x=>x.previa||x.foi?100:Math.floor(100*(x.feitas||0)/((x.partes||1)+1));
 function andar(x){const s=$('p-'+x.cod),b=$('b-'+x.cod);if(!s)return;const p=pct(x);b.hidden=!x.subindo;b.value=p;s.className=p===100?'foi':'';
  s.textContent=p===100?'Enviada':!x.subindo?'Vai junto com o pedido':x.partes?'Enviando '+p+'%':'Na fila'}
-for(const id of[...KS.map(k=>'arq-'+k),'cam-c'])$(id).addEventListener('change',e=>{const er=[],n=id.slice(-1),orig='dabg'.includes(n)||(n==='f'&&val('frente')==='logo')||(n==='v'&&val('verso')==='logo');
+for(const id of[...KS.map(k=>'arq-'+k),'cam-c'])$(id).addEventListener('change',e=>{const er=[],n=id.slice(-1),orig='dabfv'.includes(n);
  for(const f of e.target.files){
   if(!/^image\/(jpeg|png|webp|hei[cf])$/.test(f.type)&&!(orig&&f.type==='application/pdf'))er.push(f.name+' não é um tipo de arquivo que a página aceita.');
   else if(f.size>15*1024*1024)er.push(f.name+' passa de 15 MB. Mande essa pelo WhatsApp.');
   else if(fotos.filter(x=>x.lado===n).length>=3){er.push('O limite é de 3 arquivos em cada parte.');break}
-  else{const x={f,orig,lado:n,url:URL.createObjectURL(f),foi:false,cod:novoId()};fotos.push(x);adiantar(x)}}
+  else{const x={f,orig,lado:n,url:URL.createObjectURL(f),foi:false,cod:novoId()};fotos.push(x);adiantar(x);if('fv'.includes(n))pratear(x)}}
  e.target.value='';pid=null;$('erro-foto').textContent=er.join(' ');miniaturas();atualizar()});
 $('q-arquivos').onclick=e=>{const b=e.target.closest('button');if(!b||enviando)return;const [x]=fotos.splice(b.dataset.i,1);URL.revokeObjectURL(x.url);x.fora=true;if(x.previa)post({tipo:'descartar',id:x.cod}).catch(()=>{});pid=null;miniaturas();atualizar()};
 /* deixa a foto leve para subir rápido: 2400 pontos é o dobro do que um lado da caneca usa na impressão */

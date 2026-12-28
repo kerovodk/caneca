@@ -21,7 +21,10 @@ h1{font:400 clamp(34px,9vw,52px)/1.2 Pacifico,cursive}
 header p{max-width:34em;margin:6px auto 0}
 .palco{position:sticky;top:0;z-index:2;background:var(--roxo);padding:6px 16px 10px;text-align:center}
 .palco svg{display:block;width:100%;height:clamp(150px,27vh,230px);margin:auto}
-.palco small{color:#fff;font-size:14px}
+.palco small{color:#fff;font-size:14px}#desenho{cursor:zoom-in}#desenho *{pointer-events:none}
+#zoom{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--roxo);overflow:hidden}#zoom svg{display:block;width:100%;height:100%}
+#z-x{position:absolute;top:14px;right:14px;width:60px;height:60px;border:3px solid #fff;border-radius:50%;background:#d9202a;color:#fff;font-size:34px;font-weight:800;line-height:1;cursor:pointer}
+#z-l{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px}#z-l button{min-height:50px;padding:8px 24px;border:2px solid #fff;border-radius:99px;background:var(--escuro);color:#fff;font-weight:800;cursor:pointer}#z-l button[aria-pressed=true]{background:#ffd01f;border-color:var(--escuro);color:var(--tinta)}
 </style>
 <header>
   <h1>Monte seu pedido</h1>
@@ -29,8 +32,8 @@ header p{max-width:34em;margin:6px auto 0}
 </header>
 <main>
 <section class="palco" aria-label="Desenho da peça">
-  <svg id="desenho" viewBox="0 0 500 240" role="img" aria-label="Os dois lados da peça com as opções escolhidas"></svg>
-  <small>Desenho só para dar uma ideia da arte.</small>
+  <svg id="desenho" viewBox="0 0 500 240" role="button" tabindex="0" aria-label="Desenho dos dois lados da peça. Toque para ver em tela cheia."></svg>
+  <small>Toque no desenho para ver grande. É só uma ideia da arte.</small>
 </section>
 
 <style>
@@ -141,6 +144,7 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
     <p class="nota" id="nota">Se o WhatsApp não abrir, copie o pedido e mande para (44) 99147-8917.</p>
   </section>
 </form>
+<dialog id="zoom" aria-label="Desenho em tela cheia"><svg id="z-s" role="img" aria-label="Desenho ampliado"></svg><div id="z-l"></div><button type="button" id="z-x" aria-label="Fechar">×</button></dialog>
 <dialog id="conf" aria-labelledby="conf-t"><h2 id="conf-t">Está tudo certo?</h2>
   <dl id="resumo"></dl>
   <button type="button" class="zap btn" id="conf-ok">Confirmar pedido</button>
@@ -352,6 +356,16 @@ function desenhar(){
  if(cat==='catalogo')A=B=vazio('catálogo');
  if(cat==='arte'){const um=val('arte')==='um';A=um?$('la-1').checked?mostra('a'):'':vazio('sua arte');B=um?$('la-2').checked?mostra('b'):'':vazio('sua arte')}
  $('desenho').innerHTML=caneca(40,true,A,cor,'Lado 1')+caneca(310,false,B,cor,'Lado 2')}
+
+/* desenho em tela cheia, chegando perto do nome ou da imagem do lado tocado */
+const cheio=g=>!!g.querySelector('g[clip-path] :is(text,image)')&&!g.querySelector('g[clip-path] rect[stroke-dasharray]');
+function ampliar(i){const z=$('z-s');z.innerHTML=$('desenho').innerHTML;z.setAttribute('viewBox','0 0 500 240');if(!$('zoom').open)$('zoom').showModal();
+ const g=z.children[i],A=(cheio(g)?[...g.querySelectorAll('g[clip-path] :is(text,image)')]:[g]).map(e=>e.getBoundingClientRect()),M=z.getScreenCTM(),x=Math.min(...A.map(r=>r.left)),y=Math.min(...A.map(r=>r.top)),w=(Math.max(...A.map(r=>r.right))-x)/M.a,h=(Math.max(...A.map(r=>r.bottom))-y)/M.d;
+ const W=Math.max(60,w*1.2),H=Math.max(60,h*1.3);z.setAttribute('viewBox',[(x-M.e)/M.a+w/2-W/2,(y-M.f)/M.d+h/2-H/2,W,H].join(' '));
+ $('z-l').innerHTML=[...z.children].map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===i}">${c.lastElementChild.textContent}</button>`).join('')}
+$('desenho').onclick=e=>{const C=[...$('desenho').children],r=$('desenho').getBoundingClientRect(),i=e.clientX>r.left+r.width/2?1:0;ampliar(!cheio(C[i])&&cheio(C[1-i])?1-i:i)};
+$('desenho').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ampliar(cheio($('desenho').children[0])||!cheio($('desenho').children[1])?0:1)}};
+$('z-l').onclick=e=>{const b=e.target.closest('button');if(b)ampliar(+b.dataset.k)};$('z-x').onclick=()=>$('zoom').close();
 
 /* a planilha diz quais turnos têm vaga */
 function verTurnos(){const dia=$('data').value,T=vagas&&dia?vagas.dias:{};

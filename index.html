@@ -30,6 +30,7 @@ header p{max-width:34em;margin:6px auto 0}
 <header>
   <h1>Monte seu pedido</h1>
   <p>Caneca, copo térmico ou garrafa. Toque nas opções, veja como fica e envie.</p>
+  <div id="modo" role="group" aria-label="Como você quer fazer o pedido"><button type="button" id="mo-p" aria-pressed="false">Passo a passo</button><button type="button" id="mo-t" aria-pressed="true">Tudo em uma tela</button></div>
 </header>
 <main>
 <section class="palco" aria-label="Desenho da peça">
@@ -76,6 +77,19 @@ legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:1
 #q-cat .op:nth-of-type(2){background:#1d5aa8}#q-cat .op:nth-of-type(3){background:#00745a}#q-cat .op:nth-of-type(4){background:#a84300}#q-cat .op:nth-of-type(5){background:#6a3fb5}
 .cartao{margin-top:12px;padding:12px 14px 16px;border:2px solid var(--linha);border-radius:14px;scroll-margin-top:calc(clamp(150px,27vh,230px) + 56px)}.cartao.falta{border-color:#b3124f}.ct{display:flex;justify-content:space-between;align-items:center;font-size:18px}.ct button{min-height:44px;padding:4px 14px;border:0;background:none;color:#b3124f;font-weight:800;text-decoration:underline;cursor:pointer}.cartao .anexar{position:relative;margin-top:6px}.mais button:disabled{opacity:.45;cursor:not-allowed}.ar .abre+.abre{margin-top:8px}
 #aviso ul{list-style:none;margin:8px 0 0;padding:0}#aviso li button{display:block;width:100%;min-height:46px;margin-top:6px;padding:8px 14px;border:2px solid #b3124f;border-radius:12px;background:#fff0f5;color:#b3124f;font-weight:700;text-align:left;cursor:pointer}#aviso li button::after{content:" ›"}
+#modo{display:inline-flex;gap:4px;margin:12px auto 4px;padding:4px;border-radius:99px;background:var(--escuro)}#modo button{min-height:44px;padding:6px 18px;border:0;border-radius:99px;background:none;color:#fff;font-weight:800;cursor:pointer}#modo button[aria-pressed=true]{background:#ffd01f;color:var(--tinta)}
+#topo-p,#nav,#pm{display:none}
+/* passo a passo: uma pergunta por tela */
+.tela header{padding-top:12px}.tela header p{display:none}.tela h1{font-size:30px}.tela #topo-p{display:block;margin-bottom:16px}.tela form{padding-top:18px;padding-bottom:130px}
+@media(max-width:859px){.tela main{display:flex;flex-direction:column;min-height:100dvh}.primeira main{min-height:calc(100dvh - 122px)}.tela form,.tela #ok{flex:1}}
+.tela #form>fieldset:not(.agora),.tela .fim:not(.agora),.tela legend,.tela.sempeca .palco{display:none!important}
+.tela:not(.primeira) header,.tela .palco small,.tela footer{display:none}.tela .palco svg{height:clamp(112px,21dvh,180px)}.tela.sempeca form{margin-top:12px}.lf{scroll-margin-bottom:110px}
+#mo-s{float:right;min-height:44px;margin:-6px 0 -12px;padding:4px 0 4px 12px;border:0;background:none;color:var(--roxo);font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer}.primeira #mo-s{display:none}
+#barra{height:8px;border-radius:9px;background:var(--claro);overflow:hidden}#barra i{display:block;height:100%;border-radius:9px;background:var(--rosa);transition:width .25s}#conta{display:block;margin-top:6px;color:#66547f}#pt{font-size:26px;font-weight:800;line-height:1.2;margin-top:6px;outline:none;clear:both}#ps:empty{display:none}
+.tela #pm:not(:empty){display:block;padding:12px 14px;border:2px solid #b3124f;border-radius:12px;background:#fff0f5;color:#b3124f;font-weight:700}
+.tela #nav{position:fixed;z-index:3;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;max-width:720px;margin:auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--linha)}
+#nav button{min-height:58px;padding:4px 6px;border:2px solid var(--roxo);border-radius:16px;background:#fff;color:var(--roxo);font-weight:800;cursor:pointer}#nav #n-ok{border-color:var(--verde);background:var(--verde);color:#fff;font-size:22px}#nav button:disabled{opacity:.4;cursor:not-allowed}#nav.ultima{grid-template-columns:1fr}
+.tela [data-p=oque] .sub .pos,.tela [data-p=oque]>:is([id^=ex-],[id^=ad-],[id^=loc-]),.tela [data-p=letra]>:is(.op,.dica,[id^=ex-],[id^=ad-],[id^=loc-]),.tela [data-p=letra] .sub>:is(p,input),.tela [data-p=mais]>:is(.op,.dica,.sub,[id^=loc-]),.tela [data-p=lugar]>:is(.op,.dica,.sub,[id^=ex-],[id^=ad-]),.tela [data-p=lugar] .pos>p,.tela [data-p=letra] .pos>p:first-child{display:none!important}.tela [data-p=letra] .sub{padding:0;margin:0}
 .pos .cor{padding:6px 16px}.pos>p{font-weight:700;margin:12px 0 6px}
 .abre{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;padding:8px 14px;border:2px solid var(--roxo);border-radius:12px;background:#fff;color:var(--tinta);text-align:left;cursor:pointer}.abre::after{content:"▾";color:var(--roxo);font-size:22px}.abre[aria-expanded=true]::after{content:"▴"}
 .abre span,.lf span{font-size:26px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.abre span.nao{font-size:17px;font-weight:700}
@@ -107,6 +121,7 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
  form{border-radius:26px 26px 0 0;margin-top:20px}fieldset{scroll-margin-top:24px}}
 </style>
 <form id="form" novalidate>
+  <div id="topo-p"><div id="barra"><i></i></div><button type="button" id="mo-s">Ver tudo em uma tela</button><small id="conta"></small><h2 id="pt" tabindex="-1"></h2><p class="dica" id="ps"></p></div>
   <fieldset id="q-data"><legend>Para que dia precisa?</legend>
     <input class="txt" id="data" type="date" aria-label="Data em que precisa do pedido">
     <div id="turnos" role="radiogroup" aria-label="Turno"><label class="op"><input type="radio" name="turno" id="turno-m" value="Manhã"><span>Manhã<small id="tt-m"></small></span></label><label class="op"><input type="radio" name="turno" id="turno-t" value="Tarde"><span>Tarde<small id="tt-t"></small></span></label></div>
@@ -148,6 +163,8 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
     <div class="mais"><button type="button" id="copiar">Copiar pedido</button><button type="button" id="limpar">Montar outro pedido</button></div>
     <p class="nota" id="nota">Se o WhatsApp não abrir, copie o pedido e mande para (44) 99147-8917.</p>
   </section>
+  <p id="pm" role="alert"></p>
+  <nav id="nav" aria-label="Telas do pedido"><button type="button" id="n-v">‹ Voltar</button><button type="button" id="n-ok">OK</button><button type="button" id="n-a">Avançar ›</button></nav>
 </form>
 <dialog id="zoom" aria-label="Desenho em tela cheia"><div id="z-d"><svg id="z-s" role="img" aria-label="Desenho ampliado"></svg><div id="z-l"></div><button type="button" id="z-x" aria-label="Fechar">×</button></div></dialog>
 <dialog id="lug" aria-label="Escolher o lugar da gravação"><p>Arraste a gravação até o lugar que você quer.</p><svg id="lu-s" viewBox="5 0 140 212" tabindex="0" role="img" aria-label="Arraste para escolher o lugar. No teclado, use as setas."></svg><button type="button" id="lu-g"></button><button type="button" id="lu-ok" autofocus>Pronto, é aqui</button><button type="button" id="lu-x" aria-label="Fechar">×</button></dialog>
@@ -250,7 +267,7 @@ function tirar(k){const q=ladoDe(k);for(let i;(i=fotos.findIndex(f=>f.lado===k))
 function onde(k){const o=loc(ladoDe(k));if(o!=='Outro')return deitado(k)?'centralizado':o.toLowerCase();const [x,y,w,h]=CAIXA[val('cat')],p=lugar[k]||{x:75,y:124};return `marcado no desenho: ${Math.round((p.x-x)/w*100)}% da esquerda, ${Math.round((p.y-y)/h*100)}% do topo`}
 const escrito=q=>$('x-'+q+'-nome').value.trim(),fonte=q=>FONTES[val('fonte-'+q)-1];
 function abrir(q,v){$('lf-'+q).hidden=!v;$('ab-'+q).setAttribute('aria-expanded',v)}
-function ligarNome(q){$('ab-'+q).onclick=()=>{const v=$('lf-'+q).hidden;abrir(q,v);if(v)$('lf-'+q).querySelector(':checked')?.closest('label').scrollIntoView({block:'nearest'})};
+function ligarNome(q){$('ab-'+q).onclick=()=>{const v=$('lf-'+q).hidden;abrir(q,v);if(v&&emTelas)$('lf-'+q).scrollIntoView({block:'nearest'});if(v)$('lf-'+q).querySelector(':checked')?.closest('label').scrollIntoView({block:'nearest'})};
  $('lf-'+q).addEventListener('click',e=>{if(e.target.tagName!=='INPUT'&&e.target.closest('label'))setTimeout(()=>abrir(q,false))})}
 for(const q of['frente','verso'])ligarNome(q);
 /* as fontes só são baixadas quando alguém escolhe copo ou garrafa */
@@ -269,10 +286,10 @@ const qtd=()=>{const n=+$('qtd').value;return Number.isInteger(n)&&n>0?n:0};
 
 /* o que falta preencher: onde fica na página e como dizer */
 const FALTA={cat:'O que você quer personalizar',caneca:'Cor da caneca',fundo:'Fundo da arte',foto:'O que vai no lado 1',lado:'O que vai no lado 2',arte:'Como está a sua arte',grav:'Onde vai a gravação',frente:'O que vai na frente',verso:'O que vai atrás'};
-function faltas(){const f=[],L=(id,t)=>f.push({id,t}),d=$('data').value,G=grupos();
+function faltas(){const f=[],L=(id,t,p='')=>f.push({id,t,p}),d=$('data').value,G=grupos();
  if(!d||d<hojeISO())L('q-data','O dia');if(!val('turno'))L('q-data','O turno, manhã ou tarde');
  for(const q in Q)if(vale(q)){const v=val(q),s=v&&opc(q,v)[2];if(!v)L('q-'+q,FALTA[q]);else if(det(q,v)===''&&!s.livre)L('q-'+q,FALTA[q]+': '+(LADOS[q]?'escreva o nome ou a frase':s.p.replace(/[?:]$/,'').toLowerCase()));
-  if(v&&LADOS[q]){if(v==='nome'&&!fonte(q))L('q-'+q,FALTA[q]+': escolha a fonte da letra');
+  if(v&&LADOS[q]){if(v==='nome'&&!fonte(q))L('q-'+q,FALTA[q]+': escolha a fonte da letra','letra');
    extra[q].forEach((e,i)=>{const n=`${q==='frente'?'Frente':'Trás'}, ${e.tipo==='nome'?'nome':'imagem'} ${i+2}: `;if(e.tipo==='nome'){if(!escrito(e.k))L('ca-'+e.k,n+'escreva o nome ou a frase');if(!fonte(e.k))L('ca-'+e.k,n+'escolha a fonte da letra')}})}}
  if(laser()&&val('grav')==='volta'&&!$('tema').value.trim())L('q-tema','O tema do 360°');
  if(vale('arte')&&val('arte')==='um'&&!$('la-1').checked&&!$('la-2').checked)L('q-arte','Em quais lados vai arte');
@@ -280,9 +297,9 @@ function faltas(){const f=[],L=(id,t)=>f.push({id,t}),d=$('data').value,G=grupos
  if(!qtd())L('q-qtd','Quantidade');
  if(!$('nome').value.trim())L('q-nome','Seu nome');if(!/^\d{10,11}$/.test(fone()))L('q-fone','Seu WhatsApp, com DDD');
  return f}
-function dizerFaltas(f){const h=`<b>Ainda não dá para enviar. Falta preencher:</b><ul>${f.map(x=>`<li><button type="button" data-ir="${x.id}">${esc(x.t)}</button></li>`).join('')}</ul>`;if($('aviso').dataset.h!==h){$('aviso').dataset.h=h;$('aviso').innerHTML=h}}
+function dizerFaltas(f){const h=`<b>Ainda não dá para enviar. Falta preencher:</b><ul>${f.map(x=>`<li><button type="button" data-ir="${x.id}" data-p="${x.p}">${esc(x.t)}</button></li>`).join('')}</ul>`;if($('aviso').dataset.h!==h){$('aviso').dataset.h=h;$('aviso').innerHTML=h}}
 const calar=()=>{$('aviso').textContent='';$('aviso').dataset.h=''};
-$('aviso').onclick=e=>{const b=e.target.closest('[data-ir]');if(b){$(b.dataset.ir).scrollIntoView();$(b.dataset.ir).querySelector('input:not([type=file])')?.focus({preventScroll:true})}};
+$('aviso').onclick=e=>{const b=e.target.closest('[data-ir]');if(b&&emTelas)irPara(b.dataset.ir,b.dataset.p);else if(b){$(b.dataset.ir).scrollIntoView();$(b.dataset.ir).querySelector('input:not([type=file])')?.focus({preventScroll:true})}};
 const DIRETO=!!PLANILHA;
 let fotos=[],pid=null,enviando=false;
 const fone=()=>{const d=$('fone').value.replace(/\D/g,'');return d.length>11&&d.startsWith('55')?d.slice(2):d};
@@ -452,7 +469,31 @@ function atualizar(){
  const t=texto(),f=faltas();
  $('zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
  if(tentou){document.querySelectorAll('fieldset').forEach(e=>e.classList.toggle('falta',f.some(x=>x.id===e.id)));document.querySelectorAll('.cartao').forEach(e=>e.classList.toggle('falta',f.some(x=>x.id===e.id)));f.length?dizerFaltas(f):calar()}
- desenhar()}
+ desenhar();if(emTelas)mostrarTela()}
+/* ---------- passo a passo ---------- */
+let emTelas=false,aqui='q-data',nTela=0;
+const nomeTela=t=>t.p?t.id+'|'+t.p:t.id;
+/* as telas saem das perguntas que valem para o que já foi escolhido */
+function telas(){const T=[];for(const f of $('form').querySelectorAll(':scope>fieldset')){if(f.hidden)continue;const q=f.id.slice(2),t=f.querySelector('legend').textContent,n=q==='frente'?'na frente':'atrás';
+  T.push({id:f.id,p:LADOS[q]?'oque':'',t});
+  if(LADOS[q]&&val(q)){if(val(q)==='nome')T.push({id:f.id,p:'letra',t:'Como fica o nome '+n+'?'});T.push({id:f.id,p:'mais',t:'Quer gravar mais alguma coisa '+n+'?',s:'Se for só isso, toque em OK.'},{id:f.id,p:'lugar',t:'Onde vai gravar '+n+'?'})}}
+ T.push({id:'fim',p:'',t:'Pronto para enviar?',s:'Toque em Enviar pedido para conferir tudo antes de confirmar.'});return T}
+const faltaNa=t=>faltas().filter(x=>x.id.startsWith('ca-')?t.p==='mais'&&t.id==='q-'+ladoDe(x.id.slice(3)):x.id===t.id&&(x.p||(LADOS[t.id.slice(2)]?'oque':''))===t.p);
+function mostrarTela(){const T=telas();let i=T.findIndex(t=>nomeTela(t)===aqui);if(i<0){i=Math.min(nTela,T.length-1);aqui=nomeTela(T[i])}nTela=i;const t=T[i],fim=t.id==='fim';
+ for(const f of $('form').querySelectorAll(':scope>fieldset')){f.classList.toggle('agora',f.id===t.id);if(f.id===t.id&&t.p)f.dataset.p=t.p;else delete f.dataset.p}
+ $('form').querySelector('.fim').classList.toggle('agora',fim);document.body.classList.toggle('sempeca',!val('cat')||['q-data','q-cat'].includes(t.id)||(t.p==='lugar'&&loc(t.id.slice(2))==='Outro'));document.body.classList.toggle('primeira',!i);
+ $('pt').textContent=t.t;$('ps').textContent=t.s||'';$('conta').textContent=`Tela ${i+1} de ${T.length}`;$('barra').firstChild.style.width=100*(i+1)/T.length+'%';
+ if($('pm').textContent&&!faltaNa(t).length)$('pm').textContent='';
+ $('n-v').disabled=!i||enviando;$('n-ok').hidden=$('n-a').hidden=fim;$('nav').classList.toggle('ultima',fim)}
+function abrirTela(k){aqui=k;$('pm').textContent='';if(k==='fim'&&faltas().length)tentou=true;atualizar();scrollTo(0,0);$('pt').focus({preventScroll:true})}
+/* OK confere a tela; Avançar deixa para depois, menos nas perguntas que decidem as próximas telas */
+function andarTela(d,confere){const T=telas(),t=T[nTela],f=d>0?faltaNa(t):[];if(f.length&&(confere||['q-cat','q-grav','q-arte'].includes(t.id))){$('pm').textContent='Falta: '+f.map(x=>x.t.toLowerCase()).join('; ')+'.';$('pm').scrollIntoView({block:'center'});return}
+ const p=T[nTela+d];if(p)abrirTela(nomeTela(p))}
+function irPara(id,p){if(id.startsWith('ca-')){p='mais';id='q-'+ladoDe(id.slice(3))}abrirTela(id+(LADOS[id.slice(2)]?'|'+(p||'oque'):''))}
+function mudarModo(p){emTelas=p;$('mo-p').setAttribute('aria-pressed',p);$('mo-t').setAttribute('aria-pressed',!p);document.body.classList.toggle('tela',p);if(p)abrirTela('q-data');else{document.body.classList.remove('sempeca','primeira');for(const f of $('form').querySelectorAll(':scope>fieldset'))delete f.dataset.p;atualizar();scrollTo(0,0)}}
+$('mo-p').onclick=()=>{if(!emTelas&&!enviando)mudarModo(true)};$('mo-t').onclick=$('mo-s').onclick=()=>{if(emTelas&&!enviando)mudarModo(false)};
+$('n-ok').onclick=()=>andarTela(1,true);$('n-a').onclick=()=>andarTela(1);$('n-v').onclick=()=>andarTela(-1);
+$('form').addEventListener('keydown',e=>{if(emTelas&&e.key==='Enter'&&e.target.matches('input.txt')){e.preventDefault();andarTela(1,true)}});
 $('data').min=hojeISO();
 /* o texto junto da foto continua se o cliente trocar o tipo de foto */
 const TF=['moldura','recorte','inteira'];for(const a of TF)$('x-foto-'+a).addEventListener('input',e=>{for(const b of TF)$('x-foto-'+b).value=e.target.value});
@@ -469,7 +510,7 @@ $('copiar').onclick=async()=>{if(!completo())return;const b=$('copiar');
  try{await navigator.clipboard.writeText(texto());b.textContent='Pedido copiado'}
  catch{const r=getSelection();r.selectAllChildren($('resumo'));b.textContent='Selecionado: toque em copiar'}
  setTimeout(()=>b.textContent='Copiar pedido',2500)};
-$('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();for(const q of['frente','verso']){abrir(q,false);for(const e of[...extra[q]])tirar(e.k);delete lugar[q];delete gira[q];delete mexeu[q];ativo[q]=q}$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;calar();document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));atualizar();scrollTo(0,0)};
+$('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();for(const q of['frente','verso']){abrir(q,false);for(const e of[...extra[q]])tirar(e.k);delete lugar[q];delete gira[q];delete mexeu[q];ativo[q]=q}$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;calar();document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));aqui='q-data';atualizar();scrollTo(0,0)};
 
 /* ---------- pedido direto para a planilha ---------- */
 function miniaturas(){for(const n of[...KS,...todas().filter(k=>$('m-'+k))])$('m-'+n).innerHTML=fotos.map((f,i)=>f.lado===n?`<div>${f.f.type==='application/pdf'?`<b class="pdf">PDF</b><small class="nm">${esc(f.f.name)}</small>`:`<img src="${f.url}" alt="Imagem escolhida">`}<button type="button" data-i="${i}" aria-label="Tirar este arquivo">×</button><progress id="b-${f.cod}" max="100" aria-label="Envio da foto"></progress><span id="p-${f.cod}"></span></div>`:'').join('');fotos.forEach(andar)}
@@ -543,10 +584,10 @@ async function mandar(){if(enviando||!completo())return;
  }catch(e){if(e.message==='TURNO'||e.message==='DATA'){recusado=true;$('aviso').textContent='A última vaga desse turno acabou de ser preenchida. Escolha outro turno ou outro dia.'}
   else{$('aviso').textContent='Não deu para confirmar o envio. Confira a internet e tente de novo, ou mande o pedido pelo WhatsApp, nos botões acima.';$('zap').hidden=false}}
  enviando=false;tudo.forEach(c=>c.disabled=false);b.textContent='Enviar pedido';verTurnos();
- if(recusado){pid=null;for(const i of'mt')$('turno-'+i).checked=false;await buscarVagas();$('q-data').scrollIntoView()}}
+ if(recusado){pid=null;for(const i of'mt')$('turno-'+i).checked=false;await buscarVagas();if(emTelas)irPara('q-data');else $('q-data').scrollIntoView()}if(emTelas)mostrarTela()}
 $('ok-novo').onclick=()=>{$('ok').hidden=true;$('form').hidden=false;$('zap').hidden=true;$('limpar').click();buscarVagas()};
 if(DIRETO){for(const i of['q-nome','q-fone','enviar'])$(i).hidden=false;for(const i of['zap','copiar','nota'])$(i).hidden=true}
-atualizar();buscarVagas();
+atualizar();buscarVagas();if(location.hash==='#passo')mudarModo(true);
 }
 </script>
 </body></html>

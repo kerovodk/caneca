@@ -23,6 +23,7 @@ header p{max-width:34em;margin:6px auto 0}
 .palco svg{display:block;width:100%;height:clamp(150px,27vh,230px);margin:auto}
 .palco small{color:#fff;font-size:14px}#desenho{cursor:zoom-in}#desenho *{pointer-events:none}
 #zoom{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--roxo);overflow:hidden}#zoom svg{display:block;width:100%;height:100%}
+#z-d{position:absolute;inset:0}#z-d.gira{inset:auto;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(var(--giro))}#z-d.deitado svg{height:calc(100% - 84px)}#z-l button.girar{background:#fff;color:var(--roxo)}
 #z-x,#lu-x{position:absolute;top:14px;right:14px;width:60px;height:60px;border:3px solid #fff;border-radius:50%;background:#d9202a;color:#fff;font-size:34px;font-weight:800;line-height:1;cursor:pointer}
 #z-l{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px}#z-l button{min-height:50px;padding:8px 24px;border:2px solid #fff;border-radius:99px;background:var(--escuro);color:#fff;font-weight:800;cursor:pointer}#z-l button[aria-pressed=true]{background:#ffd01f;border-color:var(--escuro);color:var(--tinta)}
 </style>
@@ -146,7 +147,7 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
     <p class="nota" id="nota">Se o WhatsApp não abrir, copie o pedido e mande para (44) 99147-8917.</p>
   </section>
 </form>
-<dialog id="zoom" aria-label="Desenho em tela cheia"><svg id="z-s" role="img" aria-label="Desenho ampliado"></svg><div id="z-l"></div><button type="button" id="z-x" aria-label="Fechar">×</button></dialog>
+<dialog id="zoom" aria-label="Desenho em tela cheia"><div id="z-d"><svg id="z-s" role="img" aria-label="Desenho ampliado"></svg><div id="z-l"></div><button type="button" id="z-x" aria-label="Fechar">×</button></div></dialog>
 <dialog id="lug" aria-label="Escolher o lugar da gravação"><p>Arraste a gravação até o lugar que você quer.</p><svg id="lu-s" viewBox="5 0 140 212" tabindex="0" role="img" aria-label="Arraste para escolher o lugar. No teclado, use as setas."></svg><button type="button" id="lu-ok" autofocus>Pronto, é aqui</button><button type="button" id="lu-x" aria-label="Fechar">×</button></dialog>
 <dialog id="conf" aria-labelledby="conf-t"><h2 id="conf-t">Está tudo certo?</h2>
   <dl id="resumo"></dl>
@@ -371,13 +372,20 @@ function desenhar(){
 
 /* desenho em tela cheia, chegando perto do nome ou da imagem do lado tocado */
 const cheio=g=>!!g.querySelector('g[clip-path] :is(text,image)')&&!g.querySelector('g[clip-path] rect[stroke-dasharray]');
-function ampliar(i){const z=$('z-s');z.innerHTML=$('desenho').innerHTML;z.setAttribute('viewBox','0 0 500 240');if(!$('zoom').open)$('zoom').showModal();
+/* giro: 0, 90 ou -90. Serve para quando o celular está com a rotação travada */
+let giro=0,ladoZ=0;const largo=()=>innerWidth>innerHeight;
+function girar(g){giro=largo()?0:g;const d=$('z-d');d.style.setProperty('--giro',giro+'deg');d.classList.toggle('gira',!!giro);d.classList.toggle('deitado',!!giro||innerHeight<520)}
+function ampliar(i){ladoZ=i;const era=giro;girar(0);const z=$('z-s');z.innerHTML=$('desenho').innerHTML;z.setAttribute('viewBox','0 0 500 240');if(!$('zoom').open){$('zoom').showModal();virou=desde=0;addEventListener('devicemotion',sensor)}
  const g=z.children[i],A=(cheio(g)?[...g.querySelectorAll('g[clip-path] :is(text,image)')]:[g]).map(e=>e.getBoundingClientRect()),M=z.getScreenCTM(),x=Math.min(...A.map(r=>r.left)),y=Math.min(...A.map(r=>r.top)),w=(Math.max(...A.map(r=>r.right))-x)/M.a,h=(Math.max(...A.map(r=>r.bottom))-y)/M.d;
  const W=Math.max(60,w*1.2),H=Math.max(60,h*1.3);z.setAttribute('viewBox',[(x-M.e)/M.a+w/2-W/2,(y-M.f)/M.d+h/2-H/2,W,H].join(' '));
- $('z-l').innerHTML=[...z.children].map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===i}">${c.lastElementChild.textContent}</button>`).join('')}
+ $('z-l').innerHTML=[...z.children].map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===i}">${c.lastElementChild.textContent}</button>`).join('')+(largo()?'':'<button type="button" class="girar">⟳ Girar</button>');girar(era)}
 $('desenho').onclick=e=>{const C=[...$('desenho').children],r=$('desenho').getBoundingClientRect(),i=e.clientX>r.left+r.width/2?1:0;ampliar(!cheio(C[i])&&cheio(C[1-i])?1-i:i)};
 $('desenho').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ampliar(cheio($('desenho').children[0])||!cheio($('desenho').children[1])?0:1)}};
-$('z-l').onclick=e=>{const b=e.target.closest('button');if(b)ampliar(+b.dataset.k)};$('z-x').onclick=()=>$('zoom').close();
+$('z-l').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.className)girar(giro?0:90);else ampliar(+b.dataset.k)};
+addEventListener('resize',()=>{if($('zoom').open)ampliar(ladoZ)});
+/* onde o navegador deixa ler o sensor, o desenho gira sozinho ao virar o celular */
+let virou=0,desde=0;function sensor(e){const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;const g=Math.abs(a.x)>6.5&&Math.abs(a.y)<4.5?(a.x>0)!==/iPhone|iPad/.test(navigator.userAgent)?90:-90:Math.abs(a.y)>7?0:null;if(g===null)return;if(g!==virou){virou=g;desde=Date.now();return}if(desde&&Date.now()-desde>600){desde=0;if(!largo()&&giro!==g)girar(g)}}
+$('zoom').addEventListener('close',()=>{girar(0);removeEventListener('devicemotion',sensor)});$('z-x').onclick=()=>$('zoom').close();
 
 /* a planilha diz quais turnos têm vaga */
 function verTurnos(){const dia=$('data').value,T=vagas&&dia?vagas.dias:{};

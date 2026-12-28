@@ -88,7 +88,7 @@ legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:1
 .tela:not(.primeira) header,.tela .palco small,.tela footer{display:none}.tela .palco svg{height:clamp(112px,21dvh,180px)}.tela.sempeca form{margin-top:12px}.lf{scroll-margin-bottom:110px}
 #mo-s{float:right;min-height:44px;margin:-6px 0 -12px;padding:4px 0 4px 12px;border:0;background:none;color:var(--roxo);font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer}.primeira #mo-s{display:none}
 #barra{height:8px;border-radius:9px;background:var(--claro);overflow:hidden}#barra i{display:block;height:100%;border-radius:9px;background:var(--rosa);transition:width .25s}#conta{display:block;margin-top:6px;color:#66547f}#pt{font-size:26px;font-weight:800;line-height:1.2;margin-top:6px;outline:none;clear:both}#ps:empty{display:none}
-.tela #pm:not(:empty){display:block;padding:12px 14px;border:2px solid #b3124f;border-radius:12px;background:#fff0f5;color:#b3124f;font-weight:700}
+.tela #pm:not(:empty){display:block;margin-top:10px;padding:12px 14px;border:2px solid #b3124f;border-radius:12px;background:#fff0f5;color:#b3124f;font-weight:700}
 .tela #nav{position:fixed;z-index:3;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;max-width:720px;margin:auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--linha)}
 #nav button{min-height:58px;padding:4px 6px;border:2px solid var(--roxo);border-radius:16px;background:#fff;color:var(--roxo);font-weight:800;cursor:pointer}#nav #n-ok{border-color:var(--verde);background:var(--verde);color:#fff;font-size:22px}#nav button:disabled{opacity:.4;cursor:not-allowed}#nav.ultima{grid-template-columns:1fr}
 .tela [data-p=oque] .sub .pos,.tela [data-p=oque]>:is([id^=ex-],[id^=ad-],[id^=loc-]),.tela [data-p=letra]>:is(.op,.dica,[id^=ex-],[id^=ad-],[id^=loc-]),.tela [data-p=letra] .sub>:is(p,input),.tela [data-p=mais]>:is(.op,.dica,.sub,[id^=loc-]),.tela [data-p=lugar]>:is(.op,.dica,.sub,[id^=ex-],[id^=ad-]),.tela [data-p=lugar] .pos>p,.tela [data-p=letra] .pos>p:first-child{display:none!important}.tela [data-p=letra] .sub{padding:0;margin:0}
@@ -123,7 +123,7 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
  form{border-radius:26px 26px 0 0;margin-top:20px}fieldset{scroll-margin-top:24px}}
 </style>
 <form id="form" novalidate>
-  <div id="topo-p"><div id="barra"><i></i></div><button type="button" id="mo-s">Ver tudo em uma tela</button><small id="conta"></small><h2 id="pt" tabindex="-1"></h2><p class="dica" id="ps"></p></div>
+  <div id="topo-p"><div id="barra"><i></i></div><button type="button" id="mo-s">Ver tudo em uma tela</button><small id="conta"></small><h2 id="pt" tabindex="-1"></h2><p class="dica" id="ps"></p><p id="pm" role="alert"></p></div>
   <fieldset id="q-data"><legend>Para que dia precisa?</legend>
     <input class="txt" id="data" type="date" aria-label="Data em que precisa do pedido">
     <div id="turnos" role="radiogroup" aria-label="Turno"><label class="op"><input type="radio" name="turno" id="turno-m" value="Manhã"><span>Manhã<small id="tt-m"></small></span></label><label class="op"><input type="radio" name="turno" id="turno-t" value="Tarde"><span>Tarde<small id="tt-t"></small></span></label></div>
@@ -165,7 +165,6 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
     <div class="mais"><button type="button" id="copiar">Copiar pedido</button><button type="button" id="limpar">Montar outro pedido</button></div>
     <p class="nota" id="nota">Se o WhatsApp não abrir, copie o pedido e mande para (44) 99147-8917.</p>
   </section>
-  <p id="pm" role="alert"></p>
   <nav id="nav" aria-label="Telas do pedido"><button type="button" id="n-v">‹ Voltar</button><button type="button" id="n-ok">OK</button><button type="button" id="n-a">Avançar ›</button></nav>
 </form>
 <dialog id="zoom" aria-label="Desenho em tela cheia"><div id="z-d"><svg id="z-s" role="img" aria-label="Desenho ampliado"></svg><div id="z-l"></div><button type="button" id="z-x" aria-label="Fechar">×</button></div></dialog>
@@ -289,7 +288,8 @@ const qtd=()=>{const n=+$('qtd').value;return Number.isInteger(n)&&n>0?n:0};
 /* o que falta preencher: onde fica na página e como dizer */
 const FALTA={cat:'O que você quer personalizar',caneca:'Cor da caneca',fundo:'Fundo da arte',foto:'O que vai no lado 1',lado:'O que vai no lado 2',arte:'Como está a sua arte',grav:'Onde vai a gravação',frente:'O que vai na frente',verso:'O que vai atrás'};
 function faltas(){const f=[],L=(id,t,p='')=>f.push({id,t,p}),d=$('data').value,G=grupos();
- if(!d||d<hojeISO())L('q-data','O dia');if(!val('turno'))L('q-data','O turno, manhã ou tarde');
+ if(!d||d<hojeISO())L('q-data','O dia');else if(semVaga())L('q-data','Outro dia, porque '+(d===hojeISO()?'hoje':'esse dia')+' não tem mais horário');
+ if(!val('turno')&&!(d&&semVaga()))L('q-data','O turno, manhã ou tarde');
  for(const q in Q)if(vale(q)){const v=val(q),s=v&&opc(q,v)[2];if(!v)L('q-'+q,FALTA[q]);else if(det(q,v)===''&&!s.livre)L('q-'+q,FALTA[q]+': '+(LADOS[q]?'escreva o nome ou a frase':s.p.replace(/[?:]$/,'').toLowerCase()));
   if(v&&LADOS[q]){if(v==='nome'&&!fonte(q))L('q-'+q,FALTA[q]+': escolha a fonte da letra','letra');
    extra[q].forEach((e,i)=>{const n=`${q==='frente'?'Frente':'Trás'}, ${e.tipo==='nome'?'nome':'imagem'} ${i+2}: `;if(e.tipo==='nome'){if(!escrito(e.k))L('ca-'+e.k,n+'escreva o nome ou a frase');if(!fonte(e.k))L('ca-'+e.k,n+'escolha a fonte da letra')}})}}
@@ -297,8 +297,9 @@ function faltas(){const f=[],L=(id,t,p='')=>f.push({id,t,p}),d=$('data').value,G
  if(vale('arte')&&val('arte')==='um'&&!$('la-1').checked&&!$('la-2').checked)L('q-arte','Em quais lados vai arte');
  if(!$('depois').checked)for(const g of G)if(g.obriga&&!fotos.some(x=>x.lado===g.lado))L(KS.includes(g.lado)?'q-arquivos':'ca-'+g.lado,'Arquivo: '+g.t.toLowerCase());
  if(!qtd())L('q-qtd','Quantidade');
- if(!$('nome').value.trim())L('q-nome','Seu nome');if(!/^\d{10,11}$/.test(fone()))L('q-fone','Seu WhatsApp, com DDD');
+ if(!$('nome').value.trim())L('q-nome','Seu nome');if(!/^\d{10,11}$/.test(fone()))L('q-fone',fone()?'Seu WhatsApp completo, com DDD e todos os números':'Seu WhatsApp, com DDD');
  return f}
+const semVaga=()=>$('turno-m').disabled&&$('turno-t').disabled;
 function dizerFaltas(f){const h=`<b>Ainda não dá para enviar. Falta preencher:</b><ul>${f.map(x=>`<li><button type="button" data-ir="${x.id}" data-p="${x.p}">${esc(x.t)}</button></li>`).join('')}</ul>`;if($('aviso').dataset.h!==h){$('aviso').dataset.h=h;$('aviso').innerHTML=h}}
 const calar=()=>{$('aviso').textContent='';$('aviso').dataset.h=''};
 $('aviso').onclick=e=>{const b=e.target.closest('[data-ir]');if(b&&emTelas)irPara(b.dataset.ir,b.dataset.p);else if(b){$(b.dataset.ir).scrollIntoView();$(b.dataset.ir).querySelector('input:not([type=file])')?.focus({preventScroll:true})}};
@@ -454,7 +455,8 @@ function verTurnos(){const dia=$('data').value,T=vagas&&dia?vagas.dias:{};
  for(const [i,t] of[['m','Manhã'],['t','Tarde']]){const r=$('turno-'+i),s=T[dia+'|'+t]||{e:'livre'};r.disabled=s.e!=='livre';if(r.disabled)r.checked=false;
   $('tt-'+i).textContent=s.e==='ocupado'?'Vagas preenchidas':s.e==='encerrado'?'Encerrado':s.e==='fechado'?'Sem atendimento':s.r?s.r===1?'Resta 1 vaga':'Restam '+s.r+' vagas':t==='Manhã'?'Até meio-dia':'Depois do meio-dia'}
  $('dica-dia').textContent=dia&&$('turno-m').disabled&&$('turno-t').disabled?'Não tem mais vaga nesse dia. Escolha outro dia.':''}
-async function buscarVagas(){if(!DIRETO)return;try{vagas=await post({tipo:'vagas'});if(vagas.hoje!==hojeISO())vagas=null}catch{vagas=null}if(!enviando)atualizar()}
+async function buscarVagas(){if(!DIRETO)return;try{vagas=await post({tipo:'vagas'});if(vagas.hoje!==hojeISO())vagas=null;else{const h=vagas.hoje,a=new Date(h+'T12:00');a.setDate(a.getDate()+1);/* hoje sem horário nem aparece no calendário */
+ const cheio=['Manhã','Tarde'].every(t=>(vagas.dias[h+'|'+t]||{e:'livre'}).e!=='livre');$('data').min=cheio?a.getFullYear()+'-'+String(a.getMonth()+1).padStart(2,'0')+'-'+String(a.getDate()).padStart(2,'0'):h}}catch{vagas=null}if(!enviando)atualizar()}
 const KS=['1','2','c','d','a','b','f','v'];
 let tentou=false;
 function atualizar(){
@@ -474,22 +476,27 @@ function atualizar(){
  desenhar();if(emTelas)mostrarTela()}
 /* ---------- passo a passo ---------- */
 let emTelas=false,aqui='q-data',nTela=0;
+/* o que fazer em cada tela */
+const COMO={data:'Toque no campo e escolha o dia. Depois toque em Manhã ou Tarde.',cat:'Toque em uma das opções.',grav:'Toque no lugar em que você quer a gravação.',tema:'Escreva o tema que você quer.',caneca:'Toque no tipo de caneca. Se aparecerem cores, toque em uma também.',fundo:'Toque no que vai atrás da foto. Se aparecerem cores, toque em uma também.',foto:'Toque no que vai nesse lado. Se quiser nome ou frase, escreva no campo.',lado:'Toque no que vai do outro lado. Se quiser nome ou frase, escreva no campo.',arte:'Toque em como estão os seus arquivos.',obs:'Escreva algo que a loja precisa saber. Se não tiver nada, toque em OK.',qtd:'Use os botões − e + para escolher quantas peças.',nome:'Escreva o seu nome.',fone:'Escreva com o DDD, por exemplo 44 90000-0000.',
+ oque:'Toque em nome ou em imagem. Se for nome, escreva do jeito que você quer.',letra:'Escolha se o nome fica deitado ou em pé. Depois toque em “Escolher a fonte” e na letra que você gostar.',mais:'Toque em um botão para adicionar. Se for só isso, toque em OK.'};
+function como(t){const q=t.id.slice(2);if(t.p==='lugar')return varios(q)?'':'Toque no lugar que você quer. Em “Outro”, você arrasta com o dedo.';
+ if(q==='arquivos')return val('cat')==='foto'?'Toque em “Escolher foto”. Se preferir mandar depois pelo WhatsApp, toque em OK.':'Toque no botão tracejado e escolha o arquivo. Se não tiver agora, marque “Vou enviar a arte depois”.';return t.s||COMO[t.p||q]||''}
 const nomeTela=t=>t.p?t.id+'|'+t.p:t.id;
 /* as telas saem das perguntas que valem para o que já foi escolhido */
 function telas(){const T=[];for(const f of $('form').querySelectorAll(':scope>fieldset')){if(f.hidden)continue;const q=f.id.slice(2),t=f.querySelector('legend').textContent,n=q==='frente'?'na frente':'atrás';
   T.push({id:f.id,p:LADOS[q]?'oque':'',t});
-  if(LADOS[q]&&val(q)){if(val(q)==='nome')T.push({id:f.id,p:'letra',t:'Como fica o nome '+n+'?'});T.push({id:f.id,p:'mais',t:'Quer gravar mais alguma coisa '+n+'?',s:'Se for só isso, toque em OK.'},{id:f.id,p:'lugar',t:'Onde vai gravar '+n+'?'})}}
+  if(LADOS[q]&&val(q)){if(val(q)==='nome')T.push({id:f.id,p:'letra',t:'Como fica o nome '+n+'?'});T.push({id:f.id,p:'mais',t:'Quer gravar mais alguma coisa '+n+'?'},{id:f.id,p:'lugar',t:'Onde vai gravar '+n+'?'})}}
  T.push({id:'fim',p:'',t:'Pronto para enviar?',s:'Toque em Enviar pedido para conferir tudo antes de confirmar.'});return T}
 const faltaNa=t=>faltas().filter(x=>x.id.startsWith('ca-')?t.p==='mais'&&t.id==='q-'+ladoDe(x.id.slice(3)):x.id===t.id&&(x.p||(LADOS[t.id.slice(2)]?'oque':''))===t.p);
 function mostrarTela(){const T=telas();let i=T.findIndex(t=>nomeTela(t)===aqui);if(i<0){i=Math.min(nTela,T.length-1);aqui=nomeTela(T[i])}nTela=i;const t=T[i],fim=t.id==='fim';
  for(const f of $('form').querySelectorAll(':scope>fieldset')){f.classList.toggle('agora',f.id===t.id);if(f.id===t.id&&t.p)f.dataset.p=t.p;else delete f.dataset.p}
  $('form').querySelector('.fim').classList.toggle('agora',fim);document.body.classList.toggle('sempeca',!val('cat')||['q-data','q-cat'].includes(t.id)||(t.p==='lugar'&&loc(t.id.slice(2))==='Outro'));document.body.classList.toggle('primeira',!i);
- $('pt').textContent=t.t;$('ps').textContent=t.s||'';$('conta').textContent=`Tela ${i+1} de ${T.length}`;$('barra').firstChild.style.width=100*(i+1)/T.length+'%';
+ $('pt').textContent=t.t;$('ps').textContent=como(t);$('conta').textContent=`Tela ${i+1} de ${T.length}`;$('barra').firstChild.style.width=100*(i+1)/T.length+'%';
  if($('pm').textContent&&!faltaNa(t).length)$('pm').textContent='';
  $('n-v').disabled=!i||enviando;$('n-ok').hidden=$('n-a').hidden=fim;$('nav').classList.toggle('ultima',fim)}
 function abrirTela(k){aqui=k;$('pm').textContent='';if(k==='fim'&&faltas().length)tentou=true;atualizar();scrollTo(0,0);$('pt').focus({preventScroll:true})}
 /* OK confere a tela; Avançar deixa para depois, menos nas perguntas que decidem as próximas telas */
-function andarTela(d,confere){const T=telas(),t=T[nTela],f=d>0?faltaNa(t):[];if(f.length&&(confere||['q-cat','q-grav','q-arte'].includes(t.id))){$('pm').textContent='Falta: '+f.map(x=>x.t.toLowerCase()).join('; ')+'.';$('pm').scrollIntoView({block:'center'});return}
+function andarTela(d,confere){const T=telas(),t=T[nTela],f=d>0?faltaNa(t):[];if(f.length&&(confere||['q-cat','q-grav','q-arte'].includes(t.id))){$('pm').textContent='Falta: '+f.map(x=>x.t[0].toLowerCase()+x.t.slice(1)).join('; ')+'.';$('pm').scrollIntoView({block:'center'});return}
  const p=T[nTela+d];if(p)abrirTela(nomeTela(p))}
 function irPara(id,p){if(id.startsWith('ca-')){p='mais';id='q-'+ladoDe(id.slice(3))}abrirTela(id+(LADOS[id.slice(2)]?'|'+(p||'oque'):''))}
 function mudarModo(p){emTelas=p;$('mo-p').setAttribute('aria-pressed',p);$('mo-t').setAttribute('aria-pressed',!p);document.body.classList.toggle('tela',p);if(p)abrirTela('q-data');else{document.body.classList.remove('sempeca','primeira');for(const f of $('form').querySelectorAll(':scope>fieldset'))delete f.dataset.p;atualizar();scrollTo(0,0)}}

@@ -107,11 +107,13 @@ const lados=p=>[['Frente',p.foto],['Trás',p.lado]].map(([n,t])=>[n,t,lado(t)]);
 const fontesDe=p=>lados(p).filter(x=>x[2]?.fonte).map(([n,,r])=>n.toLowerCase()+' '+r.fonte).join(', ');
 const linhas=p=>lados(p).flatMap(([n,t,r])=>!r?[[n,t]]:[[n,r.fonte?r.nome:'Logotipo ou imagem'],...(r.fonte?[['Fonte '+(n==='Trás'?'de trás':'da frente'),r.n+' - '+r.fonte]]:[]),['Posição '+(n==='Trás'?'de trás':'da frente'),[r.pos,r.onde].filter(Boolean).join(', ')||'-']]);
 /* copo ou garrafa com a gravação: sempre preto, e o laser deixa aparecer o inox */
-const FORMA={copo:'M22 44L36 198Q37 206 45 206H105Q113 206 114 198L128 44Z',garrafa:'M58 40Q30 46 30 74V196Q30 206 40 206H110Q120 206 120 196V74Q120 46 92 40Z'},CAIXA={copo:[22,44,106,162],garrafa:[30,42,90,164]};
-function peca(c,x,k,arte,leg){
+const FORMA={copo:'M22 44L36 198Q37 206 45 206H105Q113 206 114 198L128 44Z',garrafa:'M58 40Q30 46 30 74V196Q30 206 40 206H110Q120 206 120 196V74Q120 46 92 40Z'},CAIXA={copo:[22,44,106,162],garrafa:[30,42,90,164]},TOPO={copo:[54,90],garrafa:[66,98]};
+/* símbolo genérico no lugar da marca que já vem na frente da peça */
+const marca=c=>`<g transform="translate(75 ${c==='copo'?70:80})"><circle r="13" fill="#24222b" stroke="#aab0ba" stroke-width="1.8"/><path d="M-8.5 5.5L-2.5-5.5L.8 .3L3-3L8.5 5.5Z" fill="#aab0ba"/></g>`;
+function peca(c,x,k,arte,leg,frente){
  return `<g transform="translate(${x} -8)"><defs><linearGradient id="pr${k}" x2="1" y2="1"><stop stop-color="#f7f9fb"/><stop offset=".45" stop-color="#b9bfc8"/><stop offset=".6" stop-color="#eef1f4"/><stop offset="1" stop-color="#c4c9d1"/></linearGradient><clipPath id="p${k}"><path d="${FORMA[c]}"/></clipPath></defs><ellipse cx="75" cy="211" rx="62" ry="8" fill="#2b0f4d" opacity=".45"/>
  ${c==='copo'?'<rect x="17" y="26" width="116" height="14" rx="6" fill="#2f2b38"/><rect x="62" y="21" width="34" height="7" rx="3" fill="#4b4557"/><rect x="21" y="39" width="108" height="8" rx="3" fill="#d5d9df"/>':'<rect x="54" y="12" width="42" height="22" rx="6" fill="#2f2b38"/><rect x="58" y="33" width="34" height="9" fill="#d5d9df"/>'}
- <path d="${FORMA[c]}" fill="#24222b"/><g clip-path="url(#p${k})"><rect x="${c==='copo'?33:36}" y="50" width="6" height="150" fill="#fff" opacity=".14"/><rect y="199" width="150" height="10" fill="#c3c8d0"/>${arte}</g>
+ <path d="${FORMA[c]}" fill="#24222b"/><g clip-path="url(#p${k})"><rect x="${c==='copo'?33:36}" y="50" width="6" height="150" fill="#fff" opacity=".14"/><rect y="199" width="150" height="10" fill="#c3c8d0"/>${arte}${frente?marca(c):''}</g>
  <text x="75" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">${leg}</text></g>`}
 /* cada gravação é um bloco com largura, altura e desenho em volta do ponto 0,0 */
 const medir=document.createElement('canvas').getContext('2d');
@@ -120,14 +122,14 @@ function prata(t,fam,k,W,H,max,vert){const L=[''];for(const p of t.split(/\s+/))
  return{w:vert?h:w,h:vert?w:h,s:(x,y)=>`<g transform="translate(${x} ${y})${vert?' rotate(-90)':''}">${L.map((s,i)=>`<text y="${(i-(L.length-1)/2)*f*1.2+f*.32}" text-anchor="middle" font-size="${f}" font-family="'${fam}',cursive" fill="url(#pr${k})">${esc(s)}</text>`).join('')}</g>`}}
 const moldura=(t,w=74,h=60)=>({w,h,s:(x,y)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" fill="none" stroke="#dfe3e8" stroke-width="2" stroke-dasharray="6 5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${Math.min(12.5,w/t.length*1.7)}" font-weight="700" fill="#dfe3e8" font-family="Nunito,sans-serif">${t}</text>`});
 /* tamanho máximo do nome em cada posição, e o ponto onde o bloco fica sem sair da peça */
-const cabe=(v,o)=>v?o==='Outro'?[96,40,20]:[120,56,20]:o==='Outro'?[58,50,11]:o==='No meio'?[80,100,11]:[80,54,11];
-function por(c,o,b,p){const a=(c==='copo'?54:66)+b.h/2,z=192-b.h/2,lim=(v,i,f)=>i>f?(i+f)/2:Math.min(f,Math.max(i,v)),fora=o==='Outro'&&p;
- const y=lim(fora?p.y:o==='Em cima'?0:o==='Embaixo'?999:124,a,z),d=Math.max(0,(c==='copo'?50-(y+b.h/2-44)*.09:42)-b.w/2);return{x:lim(fora?p.x:75,75-d,75+d),y}}
+const cabe=(v,o,fr)=>v?o==='Outro'?[96,40,20]:[fr?92:120,56,20]:o==='Outro'?[58,50,11]:o==='No meio'?[80,fr?90:100,11]:[80,54,11];
+function por(c,o,b,p,fr){const t=TOPO[c][fr?1:0],a=t+b.h/2,z=192-b.h/2,lim=(v,i,f)=>i>f?(i+f)/2:Math.min(f,Math.max(i,v)),fora=o==='Outro'&&p;
+ const y=lim(fora?p.y:o==='Em cima'?0:o==='Embaixo'?999:fr?(t+192)/2:124,a,z),d=Math.max(0,(c==='copo'?50-(y+b.h/2-44)*.09:42)-b.w/2);return{x:lim(fora?p.x:75,75-d,75+d),y}}
 function pintaCopo(p){const e=$('copo');if(!e)return;const c=p.categoria==='Gravação em copo'?'copo':'garrafa';
  e.innerHTML=lados(p).map(([n,t,r],i)=>{const k='k'+i,volta=/^Volta toda, tema: (.*)/.exec(p.foto);let a='';
   if(volta)a=prata(volta[1],'Pacifico',k,76,100,11).s(75,124);
-  else if(r){const v=r.pos==='vertical',b=r.fonte?prata(r.nome,r.fonte,k,...cabe(v,r.o),v):r.o==='Outro'?moldura('imagem',54,54):moldura('imagem'),x=CAIXA[c],q=por(c,r.o,b,r.p&&{x:x[0]+x[2]*r.p[0]/100,y:x[1]+x[3]*r.p[1]/100});a=b.s(q.x,q.y)}
-  return peca(c,i?310:40,k,a,n)}).join('')}
+  else if(r){const v=r.pos==='vertical',b=r.fonte?prata(r.nome,r.fonte,k,...cabe(v,r.o,!i),v):r.o==='Outro'?moldura('imagem',54,54):moldura('imagem'),x=CAIXA[c],q=por(c,r.o,b,r.p&&{x:x[0]+x[2]*r.p[0]/100,y:x[1]+x[3]*r.p[1]/100},!i);a=b.s(q.x,q.y)}
+  return peca(c,i?310:40,k,a,n,!i)}).join('')}
 function verCopo(p){pintaCopo(p);for(const [,,r] of lados(p))if(r?.fonte){const id='f-'+r.n+r.fonte.replace(/ /g,''),t=()=>document.fonts.load(`40px "${r.fonte}"`).then(()=>{if(aberto()?.id===p.id)pintaCopo(p)}).catch(()=>{});
   if(!$(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.onload=t;l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(r.fonte).replace(/%20/g,'+')+'&display=swap';document.head.append(l)}else t()}}
 const falta=p=>!p.fotos&&!FIM.includes(p.status)&&p.status!=='Pronto'&&(laser(p)?/^Logotipo/.test(p.foto)||/^Logotipo/.test(p.lado):p.categoria!=='Caneca com foto'||/^(Foto|Em moldura|Recortada)/.test(p.foto)||/^Colocar outra foto/.test(p.lado));

@@ -74,12 +74,14 @@ legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:1
 .op small{display:block;font-size:14px;font-weight:500}
 #q-cat .op{position:relative;min-height:84px;margin-bottom:12px;padding:14px 52px 14px 16px;gap:16px;border:0;border-radius:42px 16px 42px 16px;color:#fff;font-size:19px;font-weight:800;line-height:1.25;background:#cf1a6f}
 #q-cat .op:nth-of-type(2){background:#1d5aa8}#q-cat .op:nth-of-type(3){background:#00745a}#q-cat .op:nth-of-type(4){background:#a84300}#q-cat .op:nth-of-type(5){background:#6a3fb5}
+.cartao{margin-top:12px;padding:12px 14px 16px;border:2px solid var(--linha);border-radius:14px;scroll-margin-top:calc(clamp(150px,27vh,230px) + 56px)}.cartao.falta{border-color:#b3124f}.ct{display:flex;justify-content:space-between;align-items:center;font-size:18px}.ct button{min-height:44px;padding:4px 14px;border:0;background:none;color:#b3124f;font-weight:800;text-decoration:underline;cursor:pointer}.cartao .anexar{position:relative;margin-top:6px}.mais button:disabled{opacity:.45;cursor:not-allowed}.ar .abre+.abre{margin-top:8px}
+#aviso ul{list-style:none;margin:8px 0 0;padding:0}#aviso li button{display:block;width:100%;min-height:46px;margin-top:6px;padding:8px 14px;border:2px solid #b3124f;border-radius:12px;background:#fff0f5;color:#b3124f;font-weight:700;text-align:left;cursor:pointer}#aviso li button::after{content:" ›"}
 .pos .cor{padding:6px 16px}.pos>p{font-weight:700;margin:12px 0 6px}
 .abre{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;padding:8px 14px;border:2px solid var(--roxo);border-radius:12px;background:#fff;color:var(--tinta);text-align:left;cursor:pointer}.abre::after{content:"▾";color:var(--roxo);font-size:22px}.abre[aria-expanded=true]::after{content:"▴"}
 .abre span,.lf span{font-size:26px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.abre span.nao{font-size:17px;font-weight:700}
 .ar{text-align:center}.ar svg{display:block;width:min(230px,70%);height:auto;margin:8px auto;border-radius:18px;background:var(--roxo);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.ar svg *{pointer-events:none}.ar svg:active{cursor:grabbing}.ar .abre{justify-content:center;font-weight:800;color:var(--roxo)}.ar .abre::after{content:none}
 #lug{border:0;padding:16px 12px 20px;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--roxo);color:#fff;overflow:hidden;overscroll-behavior:none;touch-action:none}#lug[open]{display:flex;flex-direction:column;align-items:center;gap:12px}#lug p{align-self:flex-start;width:calc(100% - 76px);min-height:58px;font-weight:700}
-#lu-s{flex:1;width:100%;min-height:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#lu-s *{pointer-events:none}#lu-ok{width:min(420px,100%);min-height:58px;border:0;border-radius:16px;background:#ffd01f;color:var(--tinta);font-size:19px;font-weight:800;cursor:pointer}
+#lu-s{flex:1;width:100%;min-height:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#lu-s *{pointer-events:none}#lu-g{width:min(420px,100%);min-height:50px;border:2px solid #fff;border-radius:16px;background:none;color:#fff;font-weight:800;cursor:pointer}#lu-ok{width:min(420px,100%);min-height:58px;border:0;border-radius:16px;background:#ffd01f;color:var(--tinta);font-size:19px;font-weight:800;cursor:pointer}
 .lf{max-height:300px;overflow-y:auto;overscroll-behavior:contain;margin-top:6px;border:2px solid var(--linha);border-radius:12px;background:#fff}
 .lf label{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px;border-bottom:1px solid var(--linha);cursor:pointer}.lf input{position:absolute;opacity:0;width:1px;height:1px}.lf small{flex:none;width:22px;font-size:14px;color:#66547f}
 .lf label:has(:checked){background:var(--claro);box-shadow:inset 5px 0 var(--roxo)}.lf label:has(:focus-visible){outline:3px solid var(--rosa);outline-offset:-3px}
@@ -142,13 +144,13 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
     <p class="foto" id="lembrete"><b>As fotos vão pela conversa.</b> Depois de enviar o pedido, mande as fotos no WhatsApp. Se puder, mande como documento, para não perder qualidade.</p>
     <a class="zap" id="zap" href="https://wa.me/5544991478917" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
     <button type="button" class="zap btn" id="enviar" hidden>Enviar pedido</button>
-    <p id="aviso" role="alert"></p>
+    <div id="aviso" role="alert"></div>
     <div class="mais"><button type="button" id="copiar">Copiar pedido</button><button type="button" id="limpar">Montar outro pedido</button></div>
     <p class="nota" id="nota">Se o WhatsApp não abrir, copie o pedido e mande para (44) 99147-8917.</p>
   </section>
 </form>
 <dialog id="zoom" aria-label="Desenho em tela cheia"><div id="z-d"><svg id="z-s" role="img" aria-label="Desenho ampliado"></svg><div id="z-l"></div><button type="button" id="z-x" aria-label="Fechar">×</button></div></dialog>
-<dialog id="lug" aria-label="Escolher o lugar da gravação"><p>Arraste a gravação até o lugar que você quer.</p><svg id="lu-s" viewBox="5 0 140 212" tabindex="0" role="img" aria-label="Arraste para escolher o lugar. No teclado, use as setas."></svg><button type="button" id="lu-ok" autofocus>Pronto, é aqui</button><button type="button" id="lu-x" aria-label="Fechar">×</button></dialog>
+<dialog id="lug" aria-label="Escolher o lugar da gravação"><p>Arraste a gravação até o lugar que você quer.</p><svg id="lu-s" viewBox="5 0 140 212" tabindex="0" role="img" aria-label="Arraste para escolher o lugar. No teclado, use as setas."></svg><button type="button" id="lu-g"></button><button type="button" id="lu-ok" autofocus>Pronto, é aqui</button><button type="button" id="lu-x" aria-label="Fechar">×</button></dialog>
 <dialog id="conf" aria-labelledby="conf-t"><h2 id="conf-t">Está tudo certo?</h2>
   <dl id="resumo"></dl>
   <button type="button" class="zap btn" id="conf-ok">Confirmar pedido</button>
@@ -199,37 +201,64 @@ for(const q in Q)$('q-'+q).insertAdjacentHTML('beforeend',Q[q].map(([v,t,s])=>{
  `<input class="txt" type="text" id="x-${id}" maxlength="120" autocomplete="off" aria-label="${s.p}" placeholder="${s.ph||'Escreva a cor'}"></div>`:'')}).join(''));
 
 $('s-lados')||$('q-arte').insertAdjacentHTML('beforeend','<div class="sub" id="s-lados" hidden><p>Em quais lados vai arte?</p><label class="op"><input type="checkbox" id="la-1" checked><span>Lado 1</span></label><label class="op"><input type="checkbox" id="la-2" checked><span>Lado 2</span></label></div>');
-/* nome gravado: posição e fonte, em cada lado */
-for(const q of['frente','verso'])$('s-'+q+'-nome').insertAdjacentHTML('beforeend',`<div class="pos"><p>Como fica o nome?</p><div class="cores">${['Horizontal','Vertical'].map((t,i)=>`<label class="cor"><input type="radio" name="pos-${q}" value="${t}"${i?'':' checked'}>${t}</label>`).join('')}</div><p>Fonte da letra</p><button type="button" class="abre" id="ab-${q}" aria-expanded="false" aria-controls="lf-${q}"><span></span></button><div class="lf" id="lf-${q}" role="radiogroup" aria-label="Fonte da letra" hidden>${FONTES.map((f,i)=>`<label><input type="radio" name="fonte-${q}" value="${i+1}" aria-label="Fonte ${i+1}, ${f}"><small>${i+1}</small><span style="font-family:'${f}',cursive"></span></label>`).join('')}</div></div>`);
 /* lugar da gravação: três alturas, ou arrastar no desenho */
+/* mais de um nome ou imagem no mesmo lado: a chave é frente, verso ou, nos adicionados, f1, v2... */
+const extra={frente:[],verso:[]},ativo={},gira={},blocos={frente:[],verso:[]},mexeu={};let seq=0;const MAX_ITENS=4;
+const ladoDe=k=>k[0]==='f'?'frente':'verso',arqDe=k=>k==='frente'||k==='verso'?k[0]:k,chaves=q=>[q,...extra[q].map(e=>e.k)],varios=q=>extra[q].length>0;
+const tipoDe=k=>extra[ladoDe(k)].find(e=>e.k===k)?.tipo||val(k),atual=q=>chaves(q).includes(ativo[q])?ativo[q]:q,todas=()=>[...chaves('frente'),...chaves('verso')];
+const blocoNome=q=>`<div class="pos"><p>Como fica o nome?</p><div class="cores">${['Horizontal','Vertical'].map((t,i)=>`<label class="cor"><input type="radio" name="pos-${q}" value="${t}"${i?'':' checked'}>${t}</label>`).join('')}</div><p>Fonte da letra</p><button type="button" class="abre" id="ab-${q}" aria-expanded="false" aria-controls="lf-${q}"><span></span></button><div class="lf" id="lf-${q}" role="radiogroup" aria-label="Fonte da letra" hidden>${FONTES.map((f,i)=>`<label><input type="radio" name="fonte-${q}" value="${i+1}" aria-label="Fonte ${i+1}, ${f}"><small>${i+1}</small><span style="font-family:'${f}',cursive"></span></label>`).join('')}</div></div>`;
+for(const q of['frente','verso'])$('s-'+q+'-nome').insertAdjacentHTML('beforeend',blocoNome(q));
 const lugar={};let telaLugar='';
-const vai=(q,x,y)=>{lugar[q]={x,y};pid=null;desenhar()},ali=q=>lugar[q]||{x:75,y:124};
+const vai=(q,x,y)=>{mexeu[q]=true;lugar[atual(q)]={x,y};pid=null;desenhar()},ali=q=>lugar[atual(q)]||{x:75,y:124};
 function arrastavel(e,qual,toque){let i=null;const so=v=>v.preventDefault();
  /* no celular, impede a tela de rolar junto com o dedo */
  e.addEventListener('touchstart',so,{passive:false});e.addEventListener('touchmove',so,{passive:false});
- e.onpointerdown=v=>{if(enviando||v.button)return;e.setPointerCapture(v.pointerId);const r=e.getBoundingClientRect();i={x:v.clientX,y:v.clientY,p:ali(qual()),z:1/Math.min(r.width/140,r.height/212),foi:false}};
+ e.onpointerdown=v=>{if(enviando||v.button)return;e.setPointerCapture(v.pointerId);const r=e.getBoundingClientRect(),z=1/Math.min(r.width/140,r.height/212),q=qual(),X=75+(v.clientX-r.left-r.width/2)*z,Y=114+(v.clientY-r.top-r.height/2)*z;
+  const b=blocos[q].filter(b=>Math.abs(X-b.x)<b.w/2+5&&Math.abs(Y-b.y)<b.h/2+5).sort((a,b)=>Math.hypot(X-a.x,Y-a.y)-Math.hypot(X-b.x,Y-b.y))[0],novo=!!b&&b.k!==atual(q);if(novo)escolher(q,b.k);
+  i={x:v.clientX,y:v.clientY,p:ali(q),z,foi:novo}};
  e.onpointermove=v=>{if(!i)return;const a=v.clientX-i.x,b=v.clientY-i.y;if(!i.foi&&Math.hypot(a,b)<6)return;i.foi=true;vai(qual(),i.p.x+a*i.z,i.p.y+b*i.z)};
  e.onpointerup=()=>{const t=i&&!i.foi;i=null;if(t&&toque)toque()};e.onpointercancel=()=>i=null;
- e.onkeydown=v=>{const d={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[v.key],p=ali(qual());if(d&&!enviando){v.preventDefault();vai(qual(),p.x+d[0],p.y+d[1])}}}
+ e.onkeydown=v=>{const d={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[v.key],p=ali(qual());if(d&&!enviando){v.preventDefault();vai(qual(),p.x+d[0],p.y+d[1])}else if(v.key==='Enter'){v.preventDefault();const c=chaves(qual());escolher(qual(),c[(c.indexOf(atual(qual()))+1)%c.length])}}}
+function escolher(q,k){ativo[q]=k;verLugar();desenhar()}
+/* deita ou põe em pé o nome ou a imagem escolhida */
+function virar(q){const k=atual(q);if(tipoDe(k)==='nome')document.querySelector(`[name="pos-${k}"][value="${deitado(k)?'Horizontal':'Vertical'}"]`).checked=true;else gira[k]=!gira[k];pid=null;atualizar()}
 function abrirLugar(q){telaLugar=q;$('lug').showModal();desenhar()}
-arrastavel($('lu-s'),()=>telaLugar);$('lug').addEventListener('close',()=>telaLugar='');$('lu-ok').onclick=$('lu-x').onclick=()=>$('lug').close();
+arrastavel($('lu-s'),()=>telaLugar);$('lu-g').onclick=()=>virar(telaLugar);$('lug').addEventListener('close',()=>telaLugar='');$('lu-ok').onclick=$('lu-x').onclick=()=>$('lug').close();
 for(const [q,t] of[['frente','na frente'],['verso','atrás']]){$('x-'+q+'-nome').maxLength=90;
- $('q-'+q).insertAdjacentHTML('beforeend',`<div class="pos" id="loc-${q}"><p>Onde vai gravar ${t}?</p><div class="cores">${[['Em cima','Na parte superior'],['No meio','No meio'],['Embaixo','Embaixo'],['Outro','Outro']].map(([v,t])=>`<label class="cor"><input type="radio" name="loc-${q}" value="${v}"${v==='No meio'?' checked':''}><span>${t}</span></label>`).join('')}</div><div class="ar" id="arr-${q}" hidden><p class="dica">Arraste a gravação até o lugar que você quer, ou toque na peça para abrir em tela cheia.</p><svg id="ar-${q}" viewBox="5 0 140 212" tabindex="0" role="img" aria-label="Arraste para escolher o lugar da gravação. No teclado, use as setas."></svg><button type="button" class="abre" id="tl-${q}">Abrir em tela cheia</button></div></div>`);
- arrastavel($('ar-'+q),()=>q,()=>abrirLugar(q));$('tl-'+q).onclick=()=>abrirLugar(q)}
-const deitado=q=>val(q)==='nome'&&val('pos-'+q)==='Vertical',loc=q=>val('loc-'+q);
-function verLugar(){for(const q of['frente','verso']){const v=deitado(q);$('loc-'+q).hidden=!val(q);for(const e of document.querySelectorAll(`[name="loc-${q}"]`)){const some=v&&/^Em/.test(e.value);e.closest('label').hidden=some;if(some&&e.checked)document.querySelector(`[name="loc-${q}"][value="No meio"]`).checked=true;if(e.value==='No meio')e.nextElementSibling.textContent=v?'Centralizado':'No meio'}
- $('arr-'+q).hidden=loc(q)!=='Outro'}}
-function onde(q){const o=loc(q);if(o!=='Outro')return deitado(q)?'centralizado':o.toLowerCase();const [x,y,w,h]=CAIXA[val('cat')],p=lugar[q]||{x:75,y:124};return `marcado no desenho: ${Math.round((p.x-x)/w*100)}% da esquerda, ${Math.round((p.y-y)/h*100)}% do topo`}
+ $('q-'+q).insertAdjacentHTML('beforeend',`<div id="ex-${q}"></div><div class="mais" id="ad-${q}"><button type="button" data-t="nome">+ Adicionar nome</button><button type="button" data-t="logo">+ Adicionar imagem</button></div><div class="pos" id="loc-${q}"><p>Onde vai gravar ${t}?</p><div class="cores">${[['Em cima','Na parte superior'],['No meio','No meio'],['Embaixo','Embaixo'],['Outro','Outro']].map(([v,t])=>`<label class="cor"><input type="radio" name="loc-${q}" value="${v}"${v==='No meio'?' checked':''}><span>${t}</span></label>`).join('')}</div><div class="ar" id="arr-${q}" hidden><p class="dica" id="ex-d-${q}"></p><svg id="ar-${q}" viewBox="5 0 140 212" tabindex="0" role="img" aria-label="Arraste para escolher o lugar da gravação. No teclado, use as setas."></svg><button type="button" class="abre" id="gi-${q}"></button><button type="button" class="abre" id="tl-${q}">Abrir em tela cheia</button></div></div>`);
+ arrastavel($('ar-'+q),()=>q,()=>abrirLugar(q));$('tl-'+q).onclick=()=>abrirLugar(q);$('gi-'+q).onclick=()=>virar(q);
+ $('ad-'+q).onclick=e=>{const b=e.target.closest('button');if(b&&!enviando)adicionar(q,b.dataset.t)};
+ $('ex-'+q).onclick=e=>{const b=e.target.closest('button');if(!b||enviando)return;if(b.dataset.x)tirar(b.dataset.x);else if(b.dataset.i)tirarFoto(b.dataset.i)}}
+const loc=q=>varios(q)?'Outro':val('loc-'+q),deitado=k=>tipoDe(k)==='nome'?val('pos-'+k)==='Vertical':!!gira[k]&&loc(ladoDe(k))==='Outro';
+/* como chamar cada um na tela */
+const rotulo=k=>{const t=tipoDe(k)==='nome';return t&&escrito(k)?'“'+(escrito(k).length>16?escrito(k).slice(0,15)+'…':escrito(k))+'”':t?'o nome':'a imagem'};
+function verLugar(){for(const q of['frente','verso']){const v=deitado(q),m=varios(q),C=chaves(q);
+ /* enquanto ninguém arrastou, reparte o espaço entre todos */
+ if(m&&!mexeu[q]&&laser()){const t=TOPO[val('cat')][q==='frente'?1:0];C.forEach((k,i)=>lugar[k]={x:75,y:t+(i+.5)*(192-t)/C.length})}
+ $('loc-'+q).hidden=$('ad-'+q).hidden=$('ex-'+q).hidden=!val(q);for(const e of document.querySelectorAll(`[name="loc-${q}"]`)){const some=v&&/^Em/.test(e.value);e.closest('label').hidden=some;if(some&&e.checked)document.querySelector(`[name="loc-${q}"][value="No meio"]`).checked=true;if(e.value==='No meio')e.nextElementSibling.textContent=v?'Centralizado':'No meio'}
+ $('loc-'+q).querySelector('.cores').hidden=m;$('arr-'+q).hidden=loc(q)!=='Outro';for(const b of $('ad-'+q).children)b.disabled=C.length>=MAX_ITENS;
+ extra[q].forEach((e,i)=>$('ct-'+e.k).textContent=(e.tipo==='nome'?'Nome ':'Imagem ')+(i+2));
+ $('ex-d-'+q).textContent=m?'Toque no nome ou na imagem que quer mudar e arraste até o lugar. O quadro amarelo mostra qual está escolhido.':'Arraste a gravação até o lugar que você quer, ou toque na peça para abrir em tela cheia.';
+ const g=`Deixar ${rotulo(atual(q))} na ${deitado(atual(q))?'horizontal':'vertical'}`;$('gi-'+q).textContent=g;if(telaLugar===q)$('lu-g').textContent=g}}
+/* acha o espaço mais livre da peça para o que acabou de entrar */
+function vaga(q){const t=TOPO[val('cat')][q==='frente'?1:0];let m={x:75,y:124},d=-1e9;for(let y=t+16;y<=178;y+=3){const n=Math.min(...blocos[q].map(b=>Math.abs(y-b.y)-b.h/2));if(n>d){d=n;m={x:75,y}}}return m}
+function adicionar(q,tipo){if(chaves(q).length>=MAX_ITENS)return;desenhar();if(!varios(q)&&blocos[q][0])lugar[q]={x:blocos[q][0].x,y:blocos[q][0].y};
+ const k=q[0]+ ++seq;$('ex-'+q).insertAdjacentHTML('beforeend',`<div class="cartao" id="ca-${k}"><div class="ct"><b id="ct-${k}"></b><button type="button" data-x="${k}">Tirar</button></div>${tipo==='nome'?`<input class="txt" type="text" id="x-${k}-nome" maxlength="90" autocomplete="off" placeholder="Escreva o nome ou a frase" aria-label="Nome ou frase">${blocoNome(k)}`:`<label class="anexar">Escolher imagem ou PDF<input type="file" id="arq-${k}" accept="image/*,application/pdf"></label><div class="minis" id="m-${k}"></div><p class="dica" id="er-${k}" role="alert"></p>`}</div>`);
+ extra[q].push({k,tipo});if(tipo==='nome')ligarNome(k);else $('arq-'+k).addEventListener('change',e=>receber(e,k));
+ desenhar();const outros=blocos[q].filter(b=>b.k!==k);blocos[q]=outros;lugar[k]=vaga(q);ativo[q]=k;pid=null;atualizar();if(tipo==='nome')$('x-'+k+'-nome').focus()}
+function tirar(k){const q=ladoDe(k);for(let i;(i=fotos.findIndex(f=>f.lado===k))>=0;)tirarFoto(i);extra[q]=extra[q].filter(e=>e.k!==k);$('ca-'+k).remove();delete lugar[k];delete gira[k];ativo[q]=q;pid=null;atualizar()}
+function onde(k){const o=loc(ladoDe(k));if(o!=='Outro')return deitado(k)?'centralizado':o.toLowerCase();const [x,y,w,h]=CAIXA[val('cat')],p=lugar[k]||{x:75,y:124};return `marcado no desenho: ${Math.round((p.x-x)/w*100)}% da esquerda, ${Math.round((p.y-y)/h*100)}% do topo`}
 const escrito=q=>$('x-'+q+'-nome').value.trim(),fonte=q=>FONTES[val('fonte-'+q)-1];
 function abrir(q,v){$('lf-'+q).hidden=!v;$('ab-'+q).setAttribute('aria-expanded',v)}
-for(const q of['frente','verso']){$('ab-'+q).onclick=()=>{const v=$('lf-'+q).hidden;abrir(q,v);if(v)$('lf-'+q).querySelector(':checked')?.closest('label').scrollIntoView({block:'nearest'})};
+function ligarNome(q){$('ab-'+q).onclick=()=>{const v=$('lf-'+q).hidden;abrir(q,v);if(v)$('lf-'+q).querySelector(':checked')?.closest('label').scrollIntoView({block:'nearest'})};
  $('lf-'+q).addEventListener('click',e=>{if(e.target.tagName!=='INPUT'&&e.target.closest('label'))setTimeout(()=>abrir(q,false))})}
+for(const q of['frente','verso'])ligarNome(q);
 /* as fontes só são baixadas quando alguém escolhe copo ou garrafa */
 function fontes(){if($('gf'))return;document.head.insertAdjacentHTML('beforeend','<link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?'+FONTES.map(f=>'family='+f.replace(/ /g,'+')).join('&')+'&display=swap">')}
 const pedidas={};function carregarFonte(f){if(pedidas[f])return;pedidas[f]=1;const t=()=>document.fonts.load(`40px "${f}"`).then(()=>desenhar()).catch(()=>{}),g=$('gf');t();if(g)g.addEventListener('load',t)}
-function verFontes(){if(!laser())return;fontes();for(const q of['frente','verso']){const t=escrito(q)||'Seu nome',f=fonte(q),b=$('ab-'+q).firstChild;for(const e of $('lf-'+q).querySelectorAll('span'))e.textContent=t;
+function verFontes(){if(!laser())return;fontes();for(const q of todas().filter(k=>$('lf-'+k))){const t=escrito(q)||'Seu nome',f=fonte(q),b=$('ab-'+q).firstChild;for(const e of $('lf-'+q).querySelectorAll('span'))e.textContent=t;
  b.textContent=f?t:'Escolher a fonte';b.className=f?'':'nao';b.style.fontFamily=f?`'${f}',cursive`:'';if(f)carregarFonte(f)}}
-$('grupos').innerHTML=['1','2','c','d','a','b','f','v'].map(k=>`<div class="grupo" id="g-${k}" hidden><p id="gt-${k}"></p><div class="pega">${k==='c'?'<label class="anexar">Tirar foto<input type="file" id="cam-c" accept="image/*" capture="environment"></label>':''}<label class="anexar">${k==='c'?'Procurar no celular':'dab'.includes(k)?'Escolher arte':'fv'.includes(k)?'Escolher arquivo':'Escolher foto'}<input type="file" id="arq-${k}" accept="image/*${'dabfv'.includes(k)?',application/pdf':''}" multiple></label></div><div class="minis" id="m-${k}"></div></div>`).join('');
+$('grupos').innerHTML=['1','2','c','d','a','b','f','v'].map(k=>`<div class="grupo" id="g-${k}" hidden><p id="gt-${k}"></p><div class="pega">${k==='c'?'<label class="anexar">Tirar foto<input type="file" id="cam-c" accept="image/*" capture="environment"></label>':''}<label class="anexar">${k==='c'?'Procurar no celular':'dab'.includes(k)?'Escolher arte':'fv'.includes(k)?'Escolher arquivo':'Escolher foto'}<input type="file" id="arq-${k}" accept="image/*${'dabfv'.includes(k)?',application/pdf':''}"${'fv'.includes(k)?'':' multiple'}></label></div><div class="minis" id="m-${k}"></div></div>`).join('');
 const val=n=>document.querySelector(`input[name="${n}"]:checked`)?.value||'';
 const opc=(q,v)=>Q[q].find(o=>o[0]===v);
 /* detalhe escrito ou cor escolhida em uma opção */
@@ -238,15 +267,22 @@ function det(q,v){const s=opc(q,v)?.[2];if(!s)return null;const id=q+'-'+v,x=$('
 const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const qtd=()=>{const n=+$('qtd').value;return Number.isInteger(n)&&n>0?n:0};
 
-function faltas(){const f=[];
- if(!$('data').value||$('data').value<hojeISO()||!val('turno'))f.push('q-data');
- for(const q in Q)if(vale(q)){const v=val(q);if(!v||(det(q,v)===''&&!opc(q,v)[2].livre))f.push('q-'+q);else if(LADOS[q]&&v==='nome'&&!fonte(q))f.push('q-'+q)}
- if(laser()&&val('grav')==='volta'&&!$('tema').value.trim())f.push('q-tema');
- if(vale('arte')&&val('arte')==='um'&&!$('la-1').checked&&!$('la-2').checked)f.push('q-arte');
- if(!$('depois').checked&&grupos().some(g=>g.obriga&&!fotos.some(x=>x.lado===g.lado)))f.push('q-arquivos');
- if(!qtd())f.push('q-qtd');
- if(!$('nome').value.trim())f.push('q-nome');if(!/^\d{10,11}$/.test(fone()))f.push('q-fone');
+/* o que falta preencher: onde fica na página e como dizer */
+const FALTA={cat:'O que você quer personalizar',caneca:'Cor da caneca',fundo:'Fundo da arte',foto:'O que vai no lado 1',lado:'O que vai no lado 2',arte:'Como está a sua arte',grav:'Onde vai a gravação',frente:'O que vai na frente',verso:'O que vai atrás'};
+function faltas(){const f=[],L=(id,t)=>f.push({id,t}),d=$('data').value,G=grupos();
+ if(!d||d<hojeISO())L('q-data','O dia');if(!val('turno'))L('q-data','O turno, manhã ou tarde');
+ for(const q in Q)if(vale(q)){const v=val(q),s=v&&opc(q,v)[2];if(!v)L('q-'+q,FALTA[q]);else if(det(q,v)===''&&!s.livre)L('q-'+q,FALTA[q]+': '+(LADOS[q]?'escreva o nome ou a frase':s.p.replace(/[?:]$/,'').toLowerCase()));
+  if(v&&LADOS[q]){if(v==='nome'&&!fonte(q))L('q-'+q,FALTA[q]+': escolha a fonte da letra');
+   extra[q].forEach((e,i)=>{const n=`${q==='frente'?'Frente':'Trás'}, ${e.tipo==='nome'?'nome':'imagem'} ${i+2}: `;if(e.tipo==='nome'){if(!escrito(e.k))L('ca-'+e.k,n+'escreva o nome ou a frase');if(!fonte(e.k))L('ca-'+e.k,n+'escolha a fonte da letra')}})}}
+ if(laser()&&val('grav')==='volta'&&!$('tema').value.trim())L('q-tema','O tema do 360°');
+ if(vale('arte')&&val('arte')==='um'&&!$('la-1').checked&&!$('la-2').checked)L('q-arte','Em quais lados vai arte');
+ if(!$('depois').checked)for(const g of G)if(g.obriga&&!fotos.some(x=>x.lado===g.lado))L(KS.includes(g.lado)?'q-arquivos':'ca-'+g.lado,'Arquivo: '+g.t.toLowerCase());
+ if(!qtd())L('q-qtd','Quantidade');
+ if(!$('nome').value.trim())L('q-nome','Seu nome');if(!/^\d{10,11}$/.test(fone()))L('q-fone','Seu WhatsApp, com DDD');
  return f}
+function dizerFaltas(f){const h=`<b>Ainda não dá para enviar. Falta preencher:</b><ul>${f.map(x=>`<li><button type="button" data-ir="${x.id}">${esc(x.t)}</button></li>`).join('')}</ul>`;if($('aviso').dataset.h!==h){$('aviso').dataset.h=h;$('aviso').innerHTML=h}}
+const calar=()=>{$('aviso').textContent='';$('aviso').dataset.h=''};
+$('aviso').onclick=e=>{const b=e.target.closest('[data-ir]');if(b){$(b.dataset.ir).scrollIntoView();$(b.dataset.ir).querySelector('input:not([type=file])')?.focus({preventScroll:true})}};
 const DIRETO=!!PLANILHA;
 let fotos=[],pid=null,enviando=false;
 const fone=()=>{const d=$('fone').value.replace(/\D/g,'');return d.length>11&&d.startsWith('55')?d.slice(2):d};
@@ -256,7 +292,7 @@ function grupos(){const g=[],c=val('cat'),f=val('foto'),o=val('lado');
  if(c==='catalogo')g.push({lado:'c',envio:'c',t:'Foto da arte que você escolheu',obriga:1});
  if(c==='arte'&&val('arte')==='dois')g.push({lado:'d',envio:'12',t:'Arte com os dois lados',obriga:1});
  if(c==='arte'&&val('arte')==='um'){if($('la-1').checked)g.push({lado:'a',envio:'1',t:'Arte do lado 1',obriga:1});if($('la-2').checked)g.push({lado:'b',envio:'2',t:'Arte do lado 2',obriga:1})}
- if(laser())for(const [q,k,t] of[['frente','f','da frente'],['verso','v','de trás']])if(vale(q)&&val(q)==='logo')g.push({lado:k,envio:k,t:'Logotipo ou imagem '+t,obriga:1});
+ if(laser())for(const [q,t] of[['frente','da frente'],['verso','de trás']])if(vale(q)&&val(q))chaves(q).forEach((k,i)=>{if(tipoDe(k)==='logo')g.push({lado:arqDe(k),envio:q[0],t:(i?'Imagem '+(i+1)+' ':'Logotipo ou imagem ')+t,obriga:1})});
  if(c!=='foto')return g;
  if(['moldura','recorte','inteira'].includes(f))g.push(o==='repetir'?{lado:'1',envio:'12',t:'Foto dos dois lados'}:{lado:'1',envio:'1',t:'Foto do lado 1'});
  if(o==='outra')g.push({lado:'2',envio:'2',t:'Foto do lado 2'});
@@ -265,10 +301,14 @@ function grupos(){const g=[],c=val('cat'),f=val('foto'),o=val('lado');
 const l=(q)=>{const v=val(q);if(!v)return '____';const d=det(q,v);
   let t=v==='outro'?'':$('t-'+q+'-'+v).textContent;
   if(d===null)return t;if(opc(q,v)[2].livre)return d?t+', com a frase: '+d:t;const e=d||'____';return t?t+': '+e:e};
+/* número que o arquivo recebe na pasta do pedido, contado em cada lado */
+function numerar(){const c={};return grupos().flatMap(g=>fotos.filter(f=>f.lado===g.lado).map(f=>({f,n:c[g.envio]=(c[g.envio]||0)+1,lado:g.envio})))}
+const numFoto=k=>numerar().find(x=>x.f.lado===arqDe(k))?.n;
 /* o que vai para a planilha em cada categoria */
 function campos(){const c=val('cat');
  if(laser()){const s=val('grav'),volta=s==='volta';
-  const x=q=>!vale(q)?'Nada nesse lado':l(q)+' ('+(val(q)==='nome'?val('pos-'+q).toLowerCase()+', fonte '+(fonte(q)?val('fonte-'+q)+' '+fonte(q):'____')+', ':'')+onde(q)+')';
+  const um=(k,m)=>{const pe=deitado(k)?'vertical':'horizontal',n=m&&numFoto(k);return tipoDe(k)==='nome'?`Nome ou frase: ${escrito(k).replace(/\|/g,'/')||'____'} (${val('pos-'+k).toLowerCase()}, fonte ${fonte(k)?val('fonte-'+k)+' '+fonte(k):'____'}, ${onde(k)})`:`Logotipo ou imagem${n?', foto '+n:''} (${m||deitado(k)?pe+', ':''}${onde(k)})`};
+  const x=q=>!vale(q)?'Nada nesse lado':!val(q)?'____':varios(q)?chaves(q).map((k,i)=>i+1+') '+um(k,1)).join(' | '):um(q);
   return{caneca:c==='copo'?'Copo térmico':'Garrafa',fundo:'Gravação a laser: '+(s?$('t-grav-'+s).textContent.toLowerCase():'____'),
    foto:volta?'Volta toda, tema: '+($('tema').value.trim()||'____'):x('frente'),lado:volta?'Volta toda':x('verso')}}
  if(c==='catalogo')return{fundo:'Conforme a arte',foto:'Arte do catálogo',lado:'Conforme a arte'};
@@ -344,12 +384,15 @@ function prata(t,fam,k,W,H,max,vert){const L=[''];for(const p of t.split(/\s+/))
 const moldura=(t,w=74,h=60)=>({w,h,s:(x,y)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" fill="none" stroke="#dfe3e8" stroke-width="2" stroke-dasharray="6 5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${Math.min(12.5,w/t.length*1.7)}" font-weight="700" fill="#dfe3e8" font-family="Nunito,sans-serif">${t}</text>`});
 /* tamanho máximo do nome em cada posição, e o ponto onde o bloco fica sem sair da peça */
 const cabe=(v,o,fr)=>v?o==='Outro'?[96,40,20]:[fr?92:120,56,20]:o==='Outro'?[58,50,11]:o==='No meio'?[80,fr?90:100,11]:[80,54,11];
+/* largura, altura e letras por linha; com mais de um no mesmo lado, cada um fica menor */
+const tam=(n,nome,v,o,fr)=>!nome?n>1?[n>3?26:n>2?34:42,n>3?26:n>2?34:42]:o==='Outro'?[54,54]:o==='No meio'?[78,92]:[78,56]:n>1?v?[n>2?70:84,24,24]:[58,n>2?24:34,14]:cabe(v,o,fr);
 function por(c,o,b,p,fr){const t=TOPO[c][fr?1:0],a=t+b.h/2,z=192-b.h/2,lim=(v,i,f)=>i>f?(i+f)/2:Math.min(f,Math.max(i,v)),fora=o==='Outro'&&p;
  const y=lim(fora?p.y:o==='Em cima'?0:o==='Embaixo'?999:fr?(t+192)/2:124,a,z),d=Math.max(0,(c==='copo'?50-(y+b.h/2-44)*.09:42)-b.w/2);return{x:lim(fora?p.x:75,75-d,75+d),y}}
-function gravado(q,k){if(!vale(q))return '';const v=val(q),c=val('cat'),o=loc(q),f=fotos.find(f=>f.lado===k[0]);if(!v)return moldura(q==='frente'?'frente':'trás').s(75,q==='frente'?142:124);
- const [w,h]=o==='Outro'?[54,54]:o==='No meio'?[78,92]:[78,56],b=v==='nome'?prata(escrito(q)||'Seu nome',fonte(q)||'Pacifico',k,...cabe(deitado(q),o,q==='frente'),deitado(q)):!f?.prata?moldura(!f?'sua imagem':f.f.type==='application/pdf'?'PDF':'imagem',Math.min(w,74),Math.min(h,60)):{w,h,s:(x,y)=>`<image href="${f.prata}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`};
- const p=por(c,o,b,lugar[q],q==='frente');if(o==='Outro')lugar[q]=p;
- return b.s(p.x,p.y)+(k[1]?`<rect x="${p.x-b.w/2-3}" y="${p.y-b.h/2-3}" width="${b.w+6}" height="${b.h+6}" rx="5" fill="none" stroke="#ffd01f" stroke-width="1.5" stroke-dasharray="4 3"/>`:'')}
+function gravado(q,k){blocos[q]=[];if(!vale(q))return '';const c=val('cat'),o=loc(q),fr=q==='frente',C=chaves(q),n=C.length;if(!val(q))return moldura(fr?'frente':'trás').s(75,fr?142:124);
+ return C.map((K,i)=>{const nome=tipoDe(K)==='nome',v=deitado(K),[w,h,max]=tam(n,nome,v,o,fr),f=fotos.find(f=>f.lado===arqDe(K));
+  const b=nome?prata(escrito(K)||(i?'Nome '+(i+1):'Seu nome'),fonte(K)||'Pacifico',k,w,h,max,v):!f?.prata?moldura(!f?n>1?'imagem '+(i+1):'sua imagem':f.f.type==='application/pdf'?'PDF':'imagem',Math.min(w,74),Math.min(h,60)):{w,h,s:(x,y)=>`<image href="${f.prata}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"${v?` transform="rotate(-90 ${x} ${y})"`:''}/>`};
+  const p=por(c,o,b,lugar[K],fr);if(o==='Outro')lugar[K]=p;blocos[q].push({k:K,x:p.x,y:p.y,w:b.w,h:b.h});const sim=atual(q)===K;
+  return b.s(p.x,p.y)+(k[1]?`<rect x="${p.x-b.w/2-3}" y="${p.y-b.h/2-3}" width="${b.w+6}" height="${b.h+6}" rx="5" fill="none" stroke="${sim?'#ffd01f':'#ffffff70'}" stroke-width="${sim?1.8:1}" stroke-dasharray="4 3"/>`:'')}).join('')}
 /* deixa a imagem prateada: em fundo claro ou transparente grava o desenho, em fundo escuro grava as partes claras */
 async function pratear(x){if(x.f.type==='application/pdf')return;try{const m=new Image();m.src=x.url;await m.decode();const k=Math.min(1,360/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});
   const w=c.width=Math.max(1,Math.round(m.naturalWidth*k)),h=c.height=Math.max(1,Math.round(m.naturalHeight*k));g.drawImage(m,0,0,w,h);const I=g.getImageData(0,0,w,h),d=I.data,luz=i=>(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;
@@ -401,14 +444,14 @@ function atualizar(){
  const cat=val('cat');$('q-obs').hidden=!cat;$('q-tema').hidden=!laser()||val('grav')!=='volta';verFontes();verLugar();$('obs').placeholder=laser()?'Ex.: marca do copo, gravar o nome maior':'Ex.: centralizar o nome, deixar a foto mais clara';$('s-lados').hidden=val('arte')!=='um';
  for(const q in Q)for(const [v,,s] of Q[q])if(s){const id=q+'-'+v;$('s-'+id).hidden=val(q)!==v;if(s.cores)$('x-'+id).hidden=val('c-'+id)!=='Outra cor'}
  $('t-lado-repetir').textContent={nome:'Repetir o mesmo nome ou frase',sem:'Repetir o lado 1'}[val('foto')]||'Repetir a mesma foto';
- const G=grupos();$('lembrete').hidden=true;$('q-arquivos').hidden=!G.length;$('breve').hidden=cat!=='catalogo';$('dep-op').hidden=!G.some(g=>g.obriga&&!fotos.some(x=>x.lado===g.lado));
+ const G=grupos();$('lembrete').hidden=true;$('breve').hidden=cat!=='catalogo';$('dep-op').hidden=!G.some(g=>g.obriga&&!fotos.some(x=>x.lado===g.lado));$('q-arquivos').hidden=$('dep-op').hidden&&!G.some(g=>KS.includes(g.lado));
  for(const n of KS){const g=G.find(g=>g.lado===n);$('g-'+n).hidden=!g;if(g)$('gt-'+n).textContent=g.t}
  $('arq-t').textContent={catalogo:'Arte do catálogo',arte:'Envie a sua arte',copo:'Arquivos da gravação',garrafa:'Arquivos da gravação'}[cat]||'Suas fotos';
  $("arq-txt").textContent=cat==='catalogo'?'Por enquanto, tire uma foto da arte que você escolheu ou procure a imagem no celular.':cat==='arte'?'Aceita imagem ou PDF, até 15 MB cada. O arquivo vai no original.':laser()?'Aceita imagem ou PDF, até 15 MB cada. A gravação sai prateada, sem cor.':'';
- $('arq-l').textContent='O envio começa assim que você escolhe. Até 3 arquivos em cada parte.'+(cat==='foto'?' Se preferir, mande depois pelo WhatsApp da loja.':'');
+ $('arq-l').textContent='O envio começa assim que você escolhe.'+(laser()?'':' Até 3 arquivos em cada parte.')+(cat==='foto'?' Se preferir, mande depois pelo WhatsApp da loja.':'');
  const t=texto(),f=faltas();
  $('zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
- if(tentou){document.querySelectorAll('fieldset').forEach(e=>e.classList.toggle('falta',f.includes(e.id)));if(!f.length)$('aviso').textContent=''}
+ if(tentou){document.querySelectorAll('fieldset').forEach(e=>e.classList.toggle('falta',f.some(x=>x.id===e.id)));document.querySelectorAll('.cartao').forEach(e=>e.classList.toggle('falta',f.some(x=>x.id===e.id)));f.length?dizerFaltas(f):calar()}
  desenhar()}
 $('data').min=hojeISO();
 /* o texto junto da foto continua se o cliente trocar o tipo de foto */
@@ -420,29 +463,30 @@ $('form').addEventListener('submit',e=>e.preventDefault());
 const passo=n=>{$('qtd').value=Math.max(1,qtd()+n);$('qtd').dispatchEvent(new Event('input',{bubbles:true}))};
 $('mais').onclick=()=>passo(1);$('menos').onclick=()=>passo(-1);
 function completo(){const f=faltas();tentou=true;atualizar();if(!f.length)return true;
- $('aviso').textContent=f.length===1?'Falta 1 resposta. Veja a pergunta marcada.':'Faltam '+f.length+' respostas. Veja as perguntas marcadas.';
- $(f[0]).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return false}
+ dizerFaltas(f);$('aviso').scrollIntoView({block:'center'});return false}
 $('zap').addEventListener('click',e=>{if(!completo())e.preventDefault()});
 $('copiar').onclick=async()=>{if(!completo())return;const b=$('copiar');
  try{await navigator.clipboard.writeText(texto());b.textContent='Pedido copiado'}
  catch{const r=getSelection();r.selectAllChildren($('resumo'));b.textContent='Selecionado: toque em copiar'}
  setTimeout(()=>b.textContent='Copiar pedido',2500)};
-$('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();for(const q of['frente','verso']){abrir(q,false);delete lugar[q]}$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;$('aviso').textContent='';document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));atualizar();scrollTo(0,0)};
+$('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();for(const q of['frente','verso']){abrir(q,false);for(const e of[...extra[q]])tirar(e.k);delete lugar[q];delete gira[q];delete mexeu[q];ativo[q]=q}$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;calar();document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));atualizar();scrollTo(0,0)};
 
 /* ---------- pedido direto para a planilha ---------- */
-function miniaturas(){for(const n of KS)$('m-'+n).innerHTML=fotos.map((f,i)=>f.lado===n?`<div>${f.f.type==='application/pdf'?`<b class="pdf">PDF</b><small class="nm">${esc(f.f.name)}</small>`:`<img src="${f.url}" alt="Imagem escolhida">`}<button type="button" data-i="${i}" aria-label="Tirar este arquivo">×</button><progress id="b-${f.cod}" max="100" aria-label="Envio da foto"></progress><span id="p-${f.cod}"></span></div>`:'').join('');fotos.forEach(andar)}
+function miniaturas(){for(const n of[...KS,...todas().filter(k=>$('m-'+k))])$('m-'+n).innerHTML=fotos.map((f,i)=>f.lado===n?`<div>${f.f.type==='application/pdf'?`<b class="pdf">PDF</b><small class="nm">${esc(f.f.name)}</small>`:`<img src="${f.url}" alt="Imagem escolhida">`}<button type="button" data-i="${i}" aria-label="Tirar este arquivo">×</button><progress id="b-${f.cod}" max="100" aria-label="Envio da foto"></progress><span id="p-${f.cod}"></span></div>`:'').join('');fotos.forEach(andar)}
 /* porcentagem do que já chegou na loja */
 const pct=x=>x.previa||x.foi?100:Math.floor(100*(x.feitas||0)/((x.partes||1)+1));
 function andar(x){const s=$('p-'+x.cod),b=$('b-'+x.cod);if(!s)return;const p=pct(x);b.hidden=!x.subindo;b.value=p;s.className=p===100?'foi':'';
  s.textContent=p===100?'Enviada':!x.subindo?'Vai junto com o pedido':x.partes?'Enviando '+p+'%':'Na fila'}
-for(const id of[...KS.map(k=>'arq-'+k),'cam-c'])$(id).addEventListener('change',e=>{const er=[],n=id.slice(-1),orig='dabfv'.includes(n);
+for(const id of[...KS.map(k=>'arq-'+k),'cam-c'])$(id).addEventListener('change',e=>receber(e,id.slice(-1)));
+function receber(e,n){const er=[],orig='dabfv'.includes(n[0]),um='fv'.includes(n[0]);
  for(const f of e.target.files){
   if(!/^image\/(jpeg|png|webp|hei[cf])$/.test(f.type)&&!(orig&&f.type==='application/pdf'))er.push(f.name+' não é um tipo de arquivo que a página aceita.');
   else if(f.size>15*1024*1024)er.push(f.name+' passa de 15 MB. Mande essa pelo WhatsApp.');
-  else if(fotos.filter(x=>x.lado===n).length>=3){er.push('O limite é de 3 arquivos em cada parte.');break}
-  else{const x={f,orig,lado:n,url:URL.createObjectURL(f),foi:false,cod:novoId()};fotos.push(x);adiantar(x);if('fv'.includes(n))pratear(x)}}
- e.target.value='';pid=null;$('erro-foto').textContent=er.join(' ');miniaturas();atualizar()});
-$('q-arquivos').onclick=e=>{const b=e.target.closest('button');if(!b||enviando)return;const [x]=fotos.splice(b.dataset.i,1);URL.revokeObjectURL(x.url);x.fora=true;if(x.previa)post({tipo:'descartar',id:x.cod}).catch(()=>{});pid=null;miniaturas();atualizar()};
+  else if(!um&&fotos.filter(x=>x.lado===n).length>=3){er.push('O limite é de 3 arquivos em cada parte.');break}
+  else{const velha=um?fotos.findIndex(x=>x.lado===n):-1;if(velha>=0)tirarFoto(velha);const x={f,orig,lado:n,url:URL.createObjectURL(f),foi:false,cod:novoId()};fotos.push(x);adiantar(x);if(um)pratear(x)}}
+ e.target.value='';pid=null;($('er-'+n)||$('erro-foto')).textContent=er.join(' ');miniaturas();atualizar()}
+$('q-arquivos').onclick=e=>{const b=e.target.closest('button');if(b&&!enviando)tirarFoto(b.dataset.i)};
+function tirarFoto(i){const [x]=fotos.splice(i,1);URL.revokeObjectURL(x.url);x.fora=true;if(x.previa)post({tipo:'descartar',id:x.cod}).catch(()=>{});pid=null;miniaturas();atualizar()}
 /* deixa a foto leve para subir rápido: 2400 pontos é o dobro do que um lado da caneca usa na impressão */
 async function reduzir(f){const u=URL.createObjectURL(f);try{const m=new Image();m.src=u;await m.decode();
   const w=m.naturalWidth,h=m.naturalHeight,k=Math.min(1,2400/Math.max(w,h));if(k===1&&f.size<9e5)return f;
@@ -470,7 +514,7 @@ $('enviar').onclick=()=>{if(enviando||!completo())return;
  const a=L.findIndex(x=>x[0]==='Lado 1');if(a>=0&&L[a][1]===L[a+1][1])L.splice(a,2,['Lados 1 e 2',L[a][1]]);
  if(n||grupos().some(g=>!g.livre))L.push(['Fotos e artes',n?n+(n===1?' arquivo anexado':' arquivos anexados'):'Você vai enviar depois, pelo WhatsApp']);
  L.push(['Seu WhatsApp',$('fone').value.trim()]);
- $('resumo').innerHTML=L.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');$('conf').showModal();$('conf').scrollTop=0};
+ $('resumo').innerHTML=L.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b).replace(/ \| (?=\d\) )/g,'<br>')}</dd></div>`).join('');$('conf').showModal();$('conf').scrollTop=0};
 $('conf-x').onclick=()=>$('conf').close();
 $('conf-ok').onclick=()=>{$('conf').close();mandar()};
 async function mandar(){if(enviando||!completo())return;
@@ -479,7 +523,7 @@ async function mandar(){if(enviando||!completo())return;
  if(!pid){pid=novoId();fotos.forEach(f=>f.foi=false)}
  let recusado=false;
  try{
-  const G=grupos(),fila=G.flatMap(g=>fotos.filter(f=>f.lado===g.lado).map((f,i)=>({f,n:i+1,lado:g.envio}))),semFoto=G.filter(g=>!g.livre&&!fotos.some(f=>f.lado===g.lado));
+  const G=grupos(),fila=numerar(),semFoto=G.filter(g=>!g.livre&&!fotos.some(f=>f.lado===g.lado));
   const total=()=>{b.textContent=`Enviando ${fila.length===1?'arquivo':'arquivos'}: ${Math.floor(fila.reduce((s,{f})=>s+pct(f),0)/fila.length)}%`};
   if(fila.some(({f})=>f.subindo)){total();for(const {f} of fila)f.aoAndar=total;await Promise.all(fila.map(({f})=>f.sobe.then(total)));b.textContent='Enviando pedido...'}
   const prontas=fila.filter(x=>x.f.previa&&!x.f.foi),id=pid;

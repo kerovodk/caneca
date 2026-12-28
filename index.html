@@ -79,6 +79,8 @@ legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:1
 #aviso ul{list-style:none;margin:8px 0 0;padding:0}#aviso li button{display:block;width:100%;min-height:46px;margin-top:6px;padding:8px 14px;border:2px solid #b3124f;border-radius:12px;background:#fff0f5;color:#b3124f;font-weight:700;text-align:left;cursor:pointer}#aviso li button::after{content:" ›"}
 #modo{display:inline-flex;gap:4px;margin:12px auto 4px;padding:4px;border-radius:99px;background:var(--escuro)}#modo button{min-height:44px;padding:6px 18px;border:0;border-radius:99px;background:none;color:#fff;font-weight:800;cursor:pointer}#modo button[aria-pressed=true]{background:#ffd01f;color:var(--tinta)}
 #topo-p,#nav,#pm{display:none}
+/* toque duplo rápido não dá zoom; com dois dedos continua dando */
+*{touch-action:manipulation}#nav,#z-l,#modo{user-select:none;-webkit-user-select:none}
 /* passo a passo: uma pergunta por tela */
 .tela header{padding-top:12px}.tela header p{display:none}.tela h1{font-size:30px}.tela #topo-p{display:block;margin-bottom:16px}.tela form{padding-top:18px;padding-bottom:130px}
 @media(max-width:859px){.tela main{display:flex;flex-direction:column;min-height:100dvh}.primeira main{min-height:calc(100dvh - 122px)}.tela form,.tela #ok{flex:1}}

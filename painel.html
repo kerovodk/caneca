@@ -102,10 +102,11 @@ const passa=(p,f)=>f==='todos'||(f==='abertos'?!FIM.includes(p.status):p.status=
 const laser=p=>p.categoria.startsWith('Gravação');
 /* lê o que o cliente escolheu em cada lado da gravação */
 function lado(t){let m=/^Nome ou frase: (.*) \((horizontal|vertical), fonte (\d+) ([A-Za-z0-9 ]+)(?:, ([^()]*))?\)$/.exec(t),r=null;if(m)r={nome:m[1],pos:m[2],n:m[3],fonte:m[4],onde:m[5]||''};
- else if(m=/^Logotipo ou imagem(?: \(([^()]*)\))?$/.exec(t))r={onde:m[1]||''};if(r){const p=/(\d+)% da esquerda, (\d+)% do topo/.exec(r.onde);r.o=p?'Outro':{'em cima':'Em cima','embaixo':'Embaixo'}[r.onde]||'No meio';if(p)r.p=[+p[1],+p[2]]}return r}
-const lados=p=>[['Frente',p.foto],['Trás',p.lado]].map(([n,t])=>[n,t,lado(t)]);
-const fontesDe=p=>lados(p).filter(x=>x[2]?.fonte).map(([n,,r])=>n.toLowerCase()+' '+r.fonte).join(', ');
-const linhas=p=>lados(p).flatMap(([n,t,r])=>!r?[[n,t]]:[[n,r.fonte?r.nome:'Logotipo ou imagem'],...(r.fonte?[['Fonte '+(n==='Trás'?'de trás':'da frente'),r.n+' - '+r.fonte]]:[]),['Posição '+(n==='Trás'?'de trás':'da frente'),[r.pos,r.onde].filter(Boolean).join(', ')||'-']]);
+ else if(m=/^Logotipo ou imagem(?:, foto (\d+))?(?: \((?:(horizontal|vertical), )?([^()]*)\))?$/.exec(t))r={foto:m[1],pos:m[2],onde:m[3]||''};if(r){const p=/(\d+)% da esquerda, (\d+)% do topo/.exec(r.onde);r.o=p?'Outro':{'em cima':'Em cima','embaixo':'Embaixo'}[r.onde]||'No meio';if(p)r.p=[+p[1],+p[2]]}return r}
+/* um lado pode ter vários: "1) ... | 2) ..." */
+const lados=p=>[['Frente',p.foto],['Trás',p.lado]].map(([n,t])=>[n,t,(/^1\) /.test(t)?t.split(/ \| (?=\d\) )/).map(x=>x.replace(/^\d\) /,'')):[t]).map(lado).filter(Boolean)]);
+const fontesDe=p=>lados(p).map(([n,,R])=>[n,[...new Set(R.filter(r=>r.fonte).map(r=>r.fonte))]]).filter(x=>x[1].length).map(([n,f])=>n.toLowerCase()+' '+f.join(' e ')).join(', ');
+const linhas=p=>lados(p).flatMap(([n,t,R])=>!R.length?[[n,t]]:R.flatMap((r,i)=>{const s=R.length>1?' '+(i+1):'',d=(n==='Trás'?'de trás':'da frente')+s;return[[n+s,r.fonte?r.nome:'Logotipo ou imagem'+(r.foto?', arquivo “foto '+r.foto+'”':'')],...(r.fonte?[['Fonte '+d,r.n+' - '+r.fonte]]:[]),['Posição '+d,[r.pos,r.onde].filter(Boolean).join(', ')||'-']]}));
 /* copo ou garrafa com a gravação: sempre preto, e o laser deixa aparecer o inox */
 const FORMA={copo:'M22 44L36 198Q37 206 45 206H105Q113 206 114 198L128 44Z',garrafa:'M58 40Q30 46 30 74V196Q30 206 40 206H110Q120 206 120 196V74Q120 46 92 40Z'},CAIXA={copo:[22,44,106,162],garrafa:[30,42,90,164]},TOPO={copo:[54,90],garrafa:[66,98]};
 /* símbolo genérico no lugar da marca que já vem na frente da peça */
@@ -123,16 +124,18 @@ function prata(t,fam,k,W,H,max,vert){const L=[''];for(const p of t.split(/\s+/))
 const moldura=(t,w=74,h=60)=>({w,h,s:(x,y)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" fill="none" stroke="#dfe3e8" stroke-width="2" stroke-dasharray="6 5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${Math.min(12.5,w/t.length*1.7)}" font-weight="700" fill="#dfe3e8" font-family="Nunito,sans-serif">${t}</text>`});
 /* tamanho máximo do nome em cada posição, e o ponto onde o bloco fica sem sair da peça */
 const cabe=(v,o,fr)=>v?o==='Outro'?[96,40,20]:[fr?92:120,56,20]:o==='Outro'?[58,50,11]:o==='No meio'?[80,fr?90:100,11]:[80,54,11];
+/* largura, altura e letras por linha; com mais de um no mesmo lado, cada um fica menor */
+const tam=(n,nome,v,o,fr)=>!nome?n>1?[n>3?26:n>2?34:42,n>3?26:n>2?34:42]:o==='Outro'?[54,54]:o==='No meio'?[78,92]:[78,56]:n>1?v?[n>2?70:84,24,24]:[58,n>2?24:34,14]:cabe(v,o,fr);
 function por(c,o,b,p,fr){const t=TOPO[c][fr?1:0],a=t+b.h/2,z=192-b.h/2,lim=(v,i,f)=>i>f?(i+f)/2:Math.min(f,Math.max(i,v)),fora=o==='Outro'&&p;
  const y=lim(fora?p.y:o==='Em cima'?0:o==='Embaixo'?999:fr?(t+192)/2:124,a,z),d=Math.max(0,(c==='copo'?50-(y+b.h/2-44)*.09:42)-b.w/2);return{x:lim(fora?p.x:75,75-d,75+d),y}}
 function pintaCopo(p){const e=$('copo');if(!e)return;const c=p.categoria==='Gravação em copo'?'copo':'garrafa';
- e.innerHTML=lados(p).map(([n,t,r],i)=>{const k='k'+i,volta=/^Volta toda, tema: (.*)/.exec(p.foto);let a='';
+ e.innerHTML=lados(p).map(([n,t,R],i)=>{const k='k'+i,volta=/^Volta toda, tema: (.*)/.exec(p.foto);let a='';
   if(volta)a=prata(volta[1],'Pacifico',k,76,100,11).s(75,124);
-  else if(r){const v=r.pos==='vertical',b=r.fonte?prata(r.nome,r.fonte,k,...cabe(v,r.o,!i),v):r.o==='Outro'?moldura('imagem',54,54):moldura('imagem'),x=CAIXA[c],q=por(c,r.o,b,r.p&&{x:x[0]+x[2]*r.p[0]/100,y:x[1]+x[3]*r.p[1]/100},!i);a=b.s(q.x,q.y)}
+  else a=R.map((r,j)=>{const v=r.pos==='vertical',[w,h,m]=tam(R.length,!!r.fonte,v,r.o,!i),b=r.fonte?prata(r.nome,r.fonte,k,w,h,m,v):moldura(r.foto?'foto '+r.foto:'imagem',Math.min(w,74),Math.min(h,60)),x=CAIXA[c],q=por(c,r.o,b,r.p&&{x:x[0]+x[2]*r.p[0]/100,y:x[1]+x[3]*r.p[1]/100},!i);return b.s(q.x,q.y)}).join('');
   return peca(c,i?310:40,k,a,n,!i)}).join('')}
-function verCopo(p){pintaCopo(p);for(const [,,r] of lados(p))if(r?.fonte){const id='f-'+r.n+r.fonte.replace(/ /g,''),t=()=>document.fonts.load(`40px "${r.fonte}"`).then(()=>{if(aberto()?.id===p.id)pintaCopo(p)}).catch(()=>{});
+function verCopo(p){pintaCopo(p);for(const r of lados(p).flatMap(x=>x[2]))if(r.fonte){const id='f-'+r.n+r.fonte.replace(/ /g,''),t=()=>document.fonts.load(`40px "${r.fonte}"`).then(()=>{if(aberto()?.id===p.id)pintaCopo(p)}).catch(()=>{});
   if(!$(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.onload=t;l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(r.fonte).replace(/%20/g,'+')+'&display=swap';document.head.append(l)}else t()}}
-const falta=p=>!p.fotos&&!FIM.includes(p.status)&&p.status!=='Pronto'&&(laser(p)?/^Logotipo/.test(p.foto)||/^Logotipo/.test(p.lado):p.categoria!=='Caneca com foto'||/^(Foto|Em moldura|Recortada)/.test(p.foto)||/^Colocar outra foto/.test(p.lado));
+const falta=p=>!p.fotos&&!FIM.includes(p.status)&&p.status!=='Pronto'&&(laser(p)?lados(p).some(x=>x[2].some(r=>!r.fonte)):p.categoria!=='Caneca com foto'||/^(Foto|Em moldura|Recortada)/.test(p.foto)||/^Colocar outra foto/.test(p.lado));
 function desenhar(){
  const F=[['abertos','Abertos'],...status.map(s=>[s,s]),['todos','Todos']];
  $('filtros').innerHTML=F.map(([v,t])=>`<button type="button" data-f="${esc(v)}" aria-pressed="${v===filtro}">${esc(t)} ${pedidos.filter(p=>passa(p,v)).length}</button>`).join('');
@@ -163,7 +166,7 @@ async function fotos(p){const f=$('fts');
  if(!mini[p.id]){if(!p.fotos){f.innerHTML='';$('e-ft').textContent='Nenhum arquivo ainda. Se o cliente mandar pelo WhatsApp, anexe aqui embaixo.';return}
   $('e-ft').textContent='Carregando fotos...';try{const r=await api({tipo:'fotos',id:p.id});if(chave)mini[p.id]=r.fotos}catch(e){if(aberto()===p&&$('e-ft'))$('e-ft').textContent=e.message;return}}
  if(aberto()?.id!==p.id||!$('fts'))return;$('e-ft').textContent=mini[p.id].length?'':'As fotos não estão mais na pasta do Drive.';
- const cartao=(x,i)=>`<div><button type="button" class="ver" data-v="${i}" aria-label="Ampliar ${esc(x.nome)}">${x.mini.startsWith('data:image/')?`<img src="${esc(x.mini)}" alt="${esc(x.nome)}">`:x.pdf?'PDF':'Ver foto'}</button><button type="button" class="btn" data-b="${i}">Baixar</button><label class="btn leve arq">Trocar<input type="file" data-t="${i}" accept="image/*,application/pdf"></label></div>`;
+ const cartao=(x,i)=>`<div><button type="button" class="ver" data-v="${i}" aria-label="Ampliar ${esc(x.nome)}">${x.mini.startsWith('data:image/')?`<img src="${esc(x.mini)}" alt="${esc(x.nome)}">`:x.pdf?'PDF':'Ver foto'}</button><small>${esc(x.nome.replace(/^.* - |\.\w+$/g,''))}</small><button type="button" class="btn" data-b="${i}">Baixar</button><label class="btn leve arq">Trocar<input type="file" data-t="${i}" accept="image/*,application/pdf"></label></div>`;
  $('fts').innerHTML=['Catálogo','Lado 1','Lado 2','Dois lados','Frente','Verso','Frente e verso','Volta toda',''].map(n=>{const c=mini[p.id].map((x,i)=>ladoDe(x)===n?cartao(x,i):'').join('');return c?`<h4>${n==='Dois lados'?'Vai nos dois lados':n==='Catálogo'?'Arte do catálogo':n||'Lado não informado'}</h4><div class="gr">${c}</div>`:''}).join('');
  document.querySelector('[data-a=todas]').hidden=mini[p.id].length<2}
 const ladoDe=x=>(/^(Lado [12]|Dois lados|Catálogo|Frente e verso|Frente|Verso|Volta toda) - /.exec(x.nome)||['',''])[1];

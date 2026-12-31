@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Monte seu pedido | Bambolê</title>
-<meta name="description" content="Monte sua caneca, copo ou garrafa personalizada e envie o pedido para a Bambolê.">
+<meta name="description" content="Monte sua caneca, copo, garrafa, faca ou canivete personalizado e envie o pedido para a Bambolê.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Pacifico&display=swap">
 <style>
 :root{color-scheme:light;--roxo:#54228f;--escuro:#2b0f4d;--tinta:#26153d;--rosa:#e6217f;--claro:#f3ebfc;--linha:#cbb8e2;--verde:#0a7a3c}
@@ -29,7 +29,7 @@ header p{max-width:34em;margin:6px auto 0}
 </style>
 <header>
   <h1>Monte seu pedido</h1>
-  <p>Caneca, copo térmico ou garrafa. Toque nas opções, veja como fica e envie.</p>
+  <p>Caneca, copo, garrafa, faca ou canivete. Toque nas opções, veja como fica e envie.</p>
   <div id="modo" role="group" aria-label="Como você quer fazer o pedido"><button type="button" id="mo-p" aria-pressed="false">Passo a passo</button><button type="button" id="mo-t" aria-pressed="true">Tudo em uma tela</button></div>
 </header>
 <main>
@@ -74,7 +74,9 @@ legend{font-weight:800;font-size:21px;line-height:1.25;padding:0;margin-bottom:1
 .minis button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;border-radius:0 12px 0 12px;background:var(--escuro);color:#fff;font-size:22px;cursor:pointer}
 .op small{display:block;font-size:14px;font-weight:500}
 #q-cat .op{position:relative;min-height:84px;margin-bottom:12px;padding:14px 52px 14px 16px;gap:16px;border:0;border-radius:42px 16px 42px 16px;color:#fff;font-size:19px;font-weight:800;line-height:1.25;background:#cf1a6f}
-#q-cat .op:nth-of-type(2){background:#1d5aa8}#q-cat .op:nth-of-type(3){background:#00745a}#q-cat .op:nth-of-type(4){background:#a84300}#q-cat .op:nth-of-type(5){background:#6a3fb5}
+#q-cat .op:nth-of-type(2){background:#1d5aa8}#q-cat .op:nth-of-type(3){background:#00745a}#q-cat .op:nth-of-type(4){background:#a84300}#q-cat .op:nth-of-type(5){background:#6a3fb5}#q-cat .op:nth-of-type(6){background:#3f4a5a}
+.faca .ori{display:none!important}.ar.larga svg{width:100%}.tz{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0;font-weight:800}.tz button{width:56px;height:56px;border:0;border-radius:16px;background:var(--roxo);color:#fff;font-size:28px;font-weight:800;line-height:1;cursor:pointer}.tz span{min-width:132px;text-align:center}#lu-z{margin:0}#lu-z button{border:2px solid #fff}#horas{margin-top:14px}#horas p{margin-bottom:6px}
+@media(orientation:landscape) and (max-height:520px){#lug[open]{display:grid;grid-template:1fr auto/1fr 1fr 1fr;padding:8px 12px}#lug p{display:none}#lu-s{grid-column:1/-1;height:100%}#lu-ok,#lu-g{width:100%}.faca #lu-ok{grid-column:2/-1}}
 .cartao{margin-top:12px;padding:12px 14px 16px;border:2px solid var(--linha);border-radius:14px;scroll-margin-top:calc(clamp(150px,27vh,230px) + 56px)}.cartao.falta{border-color:#b3124f}.ct{display:flex;justify-content:space-between;align-items:center;font-size:18px}.ct button{min-height:44px;padding:4px 14px;border:0;background:none;color:#b3124f;font-weight:800;text-decoration:underline;cursor:pointer}.cartao .anexar{position:relative;margin-top:6px}.mais button:disabled{opacity:.45;cursor:not-allowed}.ar .abre+.abre{margin-top:8px}
 #aviso ul{list-style:none;margin:8px 0 0;padding:0}#aviso li button{display:block;width:100%;min-height:46px;margin-top:6px;padding:8px 14px;border:2px solid #b3124f;border-radius:12px;background:#fff0f5;color:#b3124f;font-weight:700;text-align:left;cursor:pointer}#aviso li button::after{content:" ›"}
 #modo{display:inline-flex;gap:4px;margin:12px auto 4px;padding:4px;border-radius:99px;background:var(--escuro)}#modo button{min-height:44px;padding:6px 18px;border:0;border-radius:99px;background:none;color:#fff;font-weight:800;cursor:pointer}#modo button[aria-pressed=true]{background:#ffd01f;color:var(--tinta)}
@@ -127,10 +129,13 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
   <fieldset id="q-data"><legend>Para que dia precisa?</legend>
     <input class="txt" id="data" type="date" aria-label="Data em que precisa do pedido">
     <div id="turnos" role="radiogroup" aria-label="Turno"><label class="op"><input type="radio" name="turno" id="turno-m" value="Manhã"><span>Manhã<small id="tt-m"></small></span></label><label class="op"><input type="radio" name="turno" id="turno-t" value="Tarde"><span>Tarde<small id="tt-t"></small></span></label></div>
-    <p class="dica" id="dica-dia" role="status"></p></fieldset>
+    <p class="dica" id="dica-dia" role="status"></p>
+    <div id="horas" hidden><p><b>Que horas?</b></p><div class="cores" role="radiogroup" aria-label="Horário"></div></div></fieldset>
   <fieldset id="q-cat"><legend>O que você quer personalizar?</legend></fieldset>
+  <fieldset id="q-faca"><legend>É faca ou canivete?</legend></fieldset>
+  <fieldset id="q-cabo"><legend>De que lado fica o cabo na hora de gravar?</legend></fieldset>
   <fieldset id="q-grav"><legend>Onde vai a gravação?</legend></fieldset>
-  <fieldset id="q-frente"><legend>O que vai na frente?</legend><p class="dica">O símbolo no desenho mostra onde já fica a marca do copo ou da garrafa.</p></fieldset>
+  <fieldset id="q-frente"><legend>O que vai na frente?</legend><p class="dica" id="simb">O símbolo no desenho mostra onde já fica a marca do copo ou da garrafa.</p></fieldset>
   <fieldset id="q-verso"><legend>O que vai atrás?</legend></fieldset>
   <fieldset id="q-tema"><legend>Qual tema você quer no 360°?</legend>
     <input class="txt" id="tema" type="text" maxlength="120" autocomplete="off" placeholder="Ex.: pescaria, time do coração, flores" aria-label="Tema do 360 graus"></fieldset>
@@ -157,6 +162,7 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
   <fieldset id="q-fone" hidden><legend>Seu WhatsApp, com DDD</legend>
     <input class="txt" id="fone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" placeholder="(44) 90000-0000" aria-label="Seu WhatsApp com DDD">
     <p class="dica">É por ele que a loja fala com você sobre o pedido.</p></fieldset>
+  <fieldset id="q-quem"><legend>Quem tirou o pedido?</legend></fieldset>
   <section class="fim">
     <p class="foto" id="lembrete"><b>As fotos vão pela conversa.</b> Depois de enviar o pedido, mande as fotos no WhatsApp. Se puder, mande como documento, para não perder qualidade.</p>
     <a class="zap" id="zap" href="https://wa.me/5544991478917" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
@@ -168,7 +174,7 @@ footer img{display:block;width:150px;height:auto;margin:0 auto 6px}
   <nav id="nav" aria-label="Telas do pedido"><button type="button" id="n-v">‹ Voltar</button><button type="button" id="n-ok">OK</button><button type="button" id="n-a">Avançar ›</button></nav>
 </form>
 <dialog id="zoom" aria-label="Desenho em tela cheia"><div id="z-d"><svg id="z-s" role="img" aria-label="Desenho ampliado"></svg><div id="z-l"></div><button type="button" id="z-x" aria-label="Fechar">×</button></div></dialog>
-<dialog id="lug" aria-label="Escolher o lugar da gravação"><p>Arraste a gravação até o lugar que você quer.</p><svg id="lu-s" viewBox="5 0 140 212" tabindex="0" role="img" aria-label="Arraste para escolher o lugar. No teclado, use as setas."></svg><button type="button" id="lu-g"></button><button type="button" id="lu-ok" autofocus>Pronto, é aqui</button><button type="button" id="lu-x" aria-label="Fechar">×</button></dialog>
+<dialog id="lug" aria-label="Escolher o lugar da gravação"><p>Arraste a gravação até o lugar que você quer.</p><svg id="lu-s" viewBox="5 0 140 212" tabindex="0" role="img" aria-label="Arraste para escolher o lugar. No teclado, use as setas."></svg><div class="tz" id="lu-z"><button type="button" data-z="-1" aria-label="Diminuir a gravação">−</button><span role="status"></span><button type="button" data-z="1" aria-label="Aumentar a gravação">+</button></div><button type="button" id="lu-g"></button><button type="button" id="lu-ok" autofocus>Pronto, é aqui</button><button type="button" id="lu-x" aria-label="Fechar">×</button></dialog>
 <dialog id="conf" aria-labelledby="conf-t"><h2 id="conf-t">Está tudo certo?</h2>
   <dl id="resumo"></dl>
   <button type="button" class="zap btn" id="conf-ok">Confirmar pedido</button>
@@ -189,6 +195,9 @@ const PLANILHA='https://script.google.com/macros/s/AKfycbz7g6D2xtUroOZ3hsHZh0muY
 /* WhatsApp da loja e cores disponíveis */
 const ZAP='5544991478917';
 const CORES_ALCA=[['Vermelha','#d9202a'],['Rosa','#f56fae'],['Laranja','#f47b20'],['Lilás','#b18ae0'],['Azul escuro','#1b2f7a'],['Verde','#1c9a4b'],['Marrom','#6b4226'],['Cinza','#8d9096'],['Preta','#1d1b22']];
+/* quem pode ter tirado o pedido (os mesmos nomes estão no código da planilha) */
+const QUEM=['Ana','Kesia','Maria','Thiago','Adriana'],SOZINHO='Cliente, pelo site';
+const HORAS={'Manhã':[8,9,10,11,12],'Tarde':[13,14,15,16,17,18]};
 /* fontes da gravação: todas do Google Fonts. O número é a posição na lista; fonte nova entra no fim. */
 const FONTES=['Pacifico','Great Vibes','Dancing Script','Lobster','Satisfy','Sacramento','Allura','Alex Brush','Parisienne','Kaushan Script','Caveat','Yellowtail','Courgette','Cookie','Playball','Amatic SC','Montserrat','Oswald','Bebas Neue','Anton','Poppins','Playfair Display','Cinzel','Abril Fatface','Special Elite','Righteous','Bangers','Fredoka','Black Ops One','Press Start 2P'];
 const CORES_FUNDO=[['Rosa','#f9a3cb'],['Vermelho','#d9202a'],['Amarelo','#ffd84a'],['Verde','#5cc27a'],['Azul-claro','#8fd0f5'],['Azul-escuro','#1d3f91'],['Lilás','#bb9be8'],['Preto','#1d1b22']];
@@ -199,7 +208,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const JUNTO={p:'Nome ou frase junto da foto, se quiser',ph:'Ex.: Feliz aniversário, Ana',livre:true};
 const GRAVA=[['nome','Nome ou frase',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['logo','Logotipo ou imagem']];
 const Q={
- cat:[['foto','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg><b>Caneca com foto<small>Você manda a foto e escolhe fundo, moldura e frase</small></b>'],['catalogo','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><b>Caneca com arte de catálogo<small>Uma arte pronta da loja</small></b>'],['arte','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 18v-7M9 14l3-3 3 3"/></svg><b>Arte do cliente<small>Você já tem a arte pronta, em imagem ou PDF</small></b>'],['copo','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M6 6l1.5 14.5h9L18 6M4.5 3.5h15V6h-15z"/></svg><b>Copo térmico<small>Gravação a laser, tipo Stanley</small></b>'],['garrafa','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5h4V6h-4zM10 6c-2.5 1-3 2.5-3 5v10.5h10V11c0-2.5-.5-4-3-5"/></svg><b>Garrafa<small>Gravação a laser</small></b>']],
+ cat:[['foto','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg><b>Caneca com foto<small>Você manda a foto e escolhe fundo, moldura e frase</small></b>'],['catalogo','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><b>Caneca com arte de catálogo<small>Uma arte pronta da loja</small></b>'],['arte','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 18v-7M9 14l3-3 3 3"/></svg><b>Arte do cliente<small>Você já tem a arte pronta, em imagem ou PDF</small></b>'],['copo','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M6 6l1.5 14.5h9L18 6M4.5 3.5h15V6h-15z"/></svg><b>Copo térmico<small>Gravação a laser, tipo Stanley</small></b>'],['garrafa','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5h4V6h-4zM10 6c-2.5 1-3 2.5-3 5v10.5h10V11c0-2.5-.5-4-3-5"/></svg><b>Garrafa<small>Gravação a laser</small></b>'],['faca','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11h8v4H2zM10 9.5h9q3 1 3 3-3 3-8 3h-4z"/></svg><b>Faca ou canivete<small>Gravação a laser na lâmina</small></b>']],
+ faca:[['faca','Faca'],['canivete','Canivete']],
+ cabo:[['esquerda','Cabo do lado esquerdo'],['direita','Cabo do lado direito']],
  grav:[['frente','Frente'],['tras','Trás'],['ambos','Ambos, frente e trás'],['volta','360°, na volta toda']],
  frente:GRAVA,verso:GRAVA,
  arte:[['dois','Um arquivo só, já com os dois lados prontos'],['um','Um arquivo para cada lado']],
@@ -208,30 +219,35 @@ const Q={
  foto:[['moldura','Foto em moldura',JUNTO],['recorte','Foto recortada, só a pessoa, sem o fundo',JUNTO],['inteira','Foto inteira, sem moldura',JUNTO],['nome','Só nome ou frase, sem foto',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['sem','Nada nesse lado']],
  lado:[['repetir','Repetir a mesma foto'],['outra','Colocar outra foto',JUNTO],['nome','Colocar nome ou frase',{p:'O que vai escrito?',ph:'Escreva exatamente como quer'}],['desenho','Colocar desenho ou logo',{p:'Qual?',ph:'Ex.: coração, logo da empresa'}],['fundo','Deixar só o fundo']]};
 /* perguntas de cada categoria */
-const PERG={foto:['caneca','fundo','foto','lado'],catalogo:['caneca'],arte:['caneca','arte'],copo:['grav','frente','verso'],garrafa:['grav','frente','verso']},NOME={copo:'Gravação em copo',garrafa:'Gravação em garrafa',foto:'Caneca com foto',catalogo:'Arte de catálogo',arte:'Arte do cliente'};
-const laser=()=>['copo','garrafa'].includes(val('cat'));
+const PERG={faca:['faca','cabo','frente'],foto:['caneca','fundo','foto','lado'],catalogo:['caneca'],arte:['caneca','arte'],copo:['grav','frente','verso'],garrafa:['grav','frente','verso']},NOME={copo:'Gravação em copo',garrafa:'Gravação em garrafa',foto:'Caneca com foto',catalogo:'Arte de catálogo',arte:'Arte do cliente'};
+const laser=()=>['copo','garrafa','faca'].includes(val('cat')),fa=()=>val('cat')==='faca',grav=()=>fa()?'frente':val('grav');
+const nomeCat=()=>fa()?'Gravação em '+(val('faca')||'faca'):NOME[val('cat')],geo=()=>geoFaca(val('faca')||'faca',val('cabo')||'esquerda');
+/* como a página chama o lado: na frente, atrás ou na lâmina */
+const nl=q=>fa()?'na lâmina':q==='frente'?'na frente':'atrás';
 const LADOS={frente:['frente','ambos'],verso:['tras','ambos']};
-const vale=q=>q==='cat'||((PERG[val('cat')]||[]).includes(q)&&(!LADOS[q]||LADOS[q].includes(val('grav'))));
+const vale=q=>q==='cat'||((PERG[val('cat')]||[]).includes(q)&&(!LADOS[q]||LADOS[q].includes(grav())));
 for(const q in Q)$('q-'+q).insertAdjacentHTML('beforeend',Q[q].map(([v,t,s])=>{
  const id=q+'-'+v;
  return `<label class="op"><input type="radio" name="${q}" id="${id}" value="${v}"><span id="t-${id}">${t}</span></label>`+(s?`<div class="sub" id="s-${id}" hidden><p>${s.p}</p>`+
  (s.cores?`<div class="cores">${[...s.cores,['Outra cor','conic-gradient(#e33,#fd3,#3b6,#39f,#a4e,#e33)']].map(([n,c],i)=>`<label class="cor"><input type="radio" name="c-${id}" id="c-${id}-${i}" value="${n}"><i style="background:${c}"></i>${n}</label>`).join('')}</div>`:'')+
  `<input class="txt" type="text" id="x-${id}" maxlength="120" autocomplete="off" aria-label="${s.p}" placeholder="${s.ph||'Escreva a cor'}"></div>`:'')}).join(''));
 
+$('horas').lastElementChild.innerHTML=Object.entries(HORAS).flatMap(([t,H])=>H.map(h=>`<label class="cor" data-t="${t}"><input type="radio" name="hora" value="${h}">${h}h</label>`)).join('');
+$('q-quem').insertAdjacentHTML('beforeend',[...QUEM,SOZINHO].map(n=>`<label class="op"><input type="radio" name="quem" value="${n}"><span>${n===SOZINHO?'Ninguém, fiz sozinho pelo site':n}</span></label>`).join(''));
 $('s-lados')||$('q-arte').insertAdjacentHTML('beforeend','<div class="sub" id="s-lados" hidden><p>Em quais lados vai arte?</p><label class="op"><input type="checkbox" id="la-1" checked><span>Lado 1</span></label><label class="op"><input type="checkbox" id="la-2" checked><span>Lado 2</span></label></div>');
 /* lugar da gravação: três alturas, ou arrastar no desenho */
 /* mais de um nome ou imagem no mesmo lado: a chave é frente, verso ou, nos adicionados, f1, v2... */
 const extra={frente:[],verso:[]},ativo={},gira={},blocos={frente:[],verso:[]},mexeu={};let seq=0;const MAX_ITENS=4;
 const ladoDe=k=>k[0]==='f'?'frente':'verso',arqDe=k=>k==='frente'||k==='verso'?k[0]:k,chaves=q=>[q,...extra[q].map(e=>e.k)],varios=q=>extra[q].length>0;
 const tipoDe=k=>extra[ladoDe(k)].find(e=>e.k===k)?.tipo||val(k),atual=q=>chaves(q).includes(ativo[q])?ativo[q]:q,todas=()=>[...chaves('frente'),...chaves('verso')];
-const blocoNome=q=>`<div class="pos"><p>Como fica o nome?</p><div class="cores">${['Horizontal','Vertical'].map((t,i)=>`<label class="cor"><input type="radio" name="pos-${q}" value="${t}"${i?'':' checked'}>${t}</label>`).join('')}</div><p>Fonte da letra</p><button type="button" class="abre" id="ab-${q}" aria-expanded="false" aria-controls="lf-${q}"><span></span></button><div class="lf" id="lf-${q}" role="radiogroup" aria-label="Fonte da letra" hidden>${FONTES.map((f,i)=>`<label><input type="radio" name="fonte-${q}" value="${i+1}" aria-label="Fonte ${i+1}, ${f}"><small>${i+1}</small><span style="font-family:'${f}',cursive"></span></label>`).join('')}</div></div>`;
+const blocoNome=q=>`<div class="pos"><p class="ori">Como fica o nome?</p><div class="cores ori">${['Horizontal','Vertical'].map((t,i)=>`<label class="cor"><input type="radio" name="pos-${q}" value="${t}"${i?'':' checked'}>${t}</label>`).join('')}</div><p>Fonte da letra</p><button type="button" class="abre" id="ab-${q}" aria-expanded="false" aria-controls="lf-${q}"><span></span></button><div class="lf" id="lf-${q}" role="radiogroup" aria-label="Fonte da letra" hidden>${FONTES.map((f,i)=>`<label><input type="radio" name="fonte-${q}" value="${i+1}" aria-label="Fonte ${i+1}, ${f}"><small>${i+1}</small><span style="font-family:'${f}',cursive"></span></label>`).join('')}</div></div>`;
 for(const q of['frente','verso'])$('s-'+q+'-nome').insertAdjacentHTML('beforeend',blocoNome(q));
-const lugar={};let telaLugar='';
+const lugar={},escala={};let telaLugar='',formaAntes='';
 const vai=(q,x,y)=>{mexeu[q]=true;lugar[atual(q)]={x,y};pid=null;desenhar()},ali=q=>lugar[atual(q)]||{x:75,y:124};
 function arrastavel(e,qual,toque){let i=null;const so=v=>v.preventDefault();
  /* no celular, impede a tela de rolar junto com o dedo */
  e.addEventListener('touchstart',so,{passive:false});e.addEventListener('touchmove',so,{passive:false});
- e.onpointerdown=v=>{if(enviando||v.button)return;e.setPointerCapture(v.pointerId);const r=e.getBoundingClientRect(),z=1/Math.min(r.width/140,r.height/212),q=qual(),X=75+(v.clientX-r.left-r.width/2)*z,Y=114+(v.clientY-r.top-r.height/2)*z;
+ e.onpointerdown=v=>{if(enviando||v.button)return;e.setPointerCapture(v.pointerId);const r=e.getBoundingClientRect(),f=fa(),z=1/(f?Math.min(r.width/320,r.height/110):Math.min(r.width/140,r.height/212)),q=qual(),X=(f?160:75)+(v.clientX-r.left-r.width/2)*z,Y=(f?55:114)+(v.clientY-r.top-r.height/2)*z;
   const b=blocos[q].filter(b=>Math.abs(X-b.x)<b.w/2+5&&Math.abs(Y-b.y)<b.h/2+5).sort((a,b)=>Math.hypot(X-a.x,Y-a.y)-Math.hypot(X-b.x,Y-b.y))[0],novo=!!b&&b.k!==atual(q);if(novo)escolher(q,b.k);
   i={x:v.clientX,y:v.clientY,p:ali(q),z,foi:novo}};
  e.onpointermove=v=>{if(!i)return;const a=v.clientX-i.x,b=v.clientY-i.y;if(!i.foi&&Math.hypot(a,b)<6)return;i.foi=true;vai(qual(),i.p.x+a*i.z,i.p.y+b*i.z)};
@@ -240,32 +256,41 @@ function arrastavel(e,qual,toque){let i=null;const so=v=>v.preventDefault();
 function escolher(q,k){ativo[q]=k;verLugar();desenhar()}
 /* deita ou põe em pé o nome ou a imagem escolhida */
 function virar(q){const k=atual(q);if(tipoDe(k)==='nome')document.querySelector(`[name="pos-${k}"][value="${deitado(k)?'Horizontal':'Vertical'}"]`).checked=true;else gira[k]=!gira[k];pid=null;atualizar()}
-function abrirLugar(q){telaLugar=q;$('lug').showModal();desenhar()}
-arrastavel($('lu-s'),()=>telaLugar);$('lu-g').onclick=()=>virar(telaLugar);$('lug').addEventListener('close',()=>telaLugar='');$('lu-ok').onclick=$('lu-x').onclick=()=>$('lug').close();
+/* mais e menos: de 50% a 200%, sem passar da peça */
+function mudaTam(q,d){const k=atual(q);escala[k]=Math.min(2,Math.max(.5,Math.round(((escala[k]||1)+d*.1)*10)/10));pid=null;desenhar();verLugar()}
+/* trocou de peça ou virou o cabo: acerta os lugares já marcados */
+function acertarForma(){if(!laser())return;const g=geo(),n=fa()?g.t+'|'+g.dir:'copo',a=formaAntes.split('|');if(n===formaAntes)return;
+ if(a[1]&&a[0]===g.t&&fa())for(const k in lugar)lugar[k].x=320-lugar[k].x;else if(formaAntes)for(const o of[lugar,mexeu,escala])for(const k in o)delete o[k];formaAntes=n}
+function abrirLugar(q){telaLugar=q;$('lug').showModal();desenhar();verLugar()}
+arrastavel($('lu-s'),()=>telaLugar);$('lu-g').onclick=()=>virar(telaLugar);$('lu-z').onclick=e=>{const b=e.target.closest('button');if(b)mudaTam(telaLugar,+b.dataset.z)};$('lug').addEventListener('close',()=>telaLugar='');$('lu-ok').onclick=$('lu-x').onclick=()=>$('lug').close();
 for(const [q,t] of[['frente','na frente'],['verso','atrás']]){$('x-'+q+'-nome').maxLength=90;
- $('q-'+q).insertAdjacentHTML('beforeend',`<div id="ex-${q}"></div><div class="mais" id="ad-${q}"><button type="button" data-t="nome">+ Adicionar nome</button><button type="button" data-t="logo">+ Adicionar imagem</button></div><div class="pos" id="loc-${q}"><p>Onde vai gravar ${t}?</p><div class="cores">${[['Em cima','Na parte superior'],['No meio','No meio'],['Embaixo','Embaixo'],['Outro','Outro']].map(([v,t])=>`<label class="cor"><input type="radio" name="loc-${q}" value="${v}"${v==='No meio'?' checked':''}><span>${t}</span></label>`).join('')}</div><div class="ar" id="arr-${q}" hidden><p class="dica" id="ex-d-${q}"></p><svg id="ar-${q}" viewBox="5 0 140 212" tabindex="0" role="img" aria-label="Arraste para escolher o lugar da gravação. No teclado, use as setas."></svg><button type="button" class="abre" id="gi-${q}"></button><button type="button" class="abre" id="tl-${q}">Abrir em tela cheia</button></div></div>`);
- arrastavel($('ar-'+q),()=>q,()=>abrirLugar(q));$('tl-'+q).onclick=()=>abrirLugar(q);$('gi-'+q).onclick=()=>virar(q);
+ $('q-'+q).insertAdjacentHTML('beforeend',`<div id="ex-${q}"></div><div class="mais" id="ad-${q}"><button type="button" data-t="nome">+ Adicionar nome</button><button type="button" data-t="logo">+ Adicionar imagem</button></div><div class="pos" id="loc-${q}"><p id="ot-${q}"></p><div class="cores">${[['Em cima','Na parte superior'],['No meio','No meio'],['Embaixo','Embaixo'],['Outro','Outro']].map(([v,t])=>`<label class="cor"><input type="radio" name="loc-${q}" value="${v}"${v==='No meio'?' checked':''}><span>${t}</span></label>`).join('')}</div><div class="ar" id="arr-${q}" hidden><p class="dica" id="ex-d-${q}"></p><svg id="ar-${q}" viewBox="5 0 140 212" tabindex="0" role="img" aria-label="Arraste para escolher o lugar da gravação. No teclado, use as setas."></svg><div class="tz" id="tz-${q}"><button type="button" data-z="-1" aria-label="Diminuir a gravação">−</button><span role="status"></span><button type="button" data-z="1" aria-label="Aumentar a gravação">+</button></div><button type="button" class="abre" id="gi-${q}"></button><button type="button" class="abre" id="tl-${q}">Abrir em tela cheia</button></div></div>`);
+ arrastavel($('ar-'+q),()=>q,()=>abrirLugar(q));$('tl-'+q).onclick=()=>abrirLugar(q);$('gi-'+q).onclick=()=>virar(q);$('tz-'+q).onclick=e=>{const b=e.target.closest('button');if(b&&!enviando)mudaTam(q,+b.dataset.z)};
  $('ad-'+q).onclick=e=>{const b=e.target.closest('button');if(b&&!enviando)adicionar(q,b.dataset.t)};
  $('ex-'+q).onclick=e=>{const b=e.target.closest('button');if(!b||enviando)return;if(b.dataset.x)tirar(b.dataset.x);else if(b.dataset.i)tirarFoto(b.dataset.i)}}
-const loc=q=>varios(q)?'Outro':val('loc-'+q),deitado=k=>tipoDe(k)==='nome'?val('pos-'+k)==='Vertical':!!gira[k]&&loc(ladoDe(k))==='Outro';
+const loc=q=>varios(q)?'Outro':val('loc-'+q),deitado=k=>fa()?false:tipoDe(k)==='nome'?val('pos-'+k)==='Vertical':!!gira[k]&&loc(ladoDe(k))==='Outro';
 /* como chamar cada um na tela */
 const rotulo=k=>{const t=tipoDe(k)==='nome';return t&&escrito(k)?'“'+(escrito(k).length>16?escrito(k).slice(0,15)+'…':escrito(k))+'”':t?'o nome':'a imagem'};
 function verLugar(){for(const q of['frente','verso']){const v=deitado(q),m=varios(q),C=chaves(q);
  /* enquanto ninguém arrastou, reparte o espaço entre todos */
- if(m&&!mexeu[q]&&laser()){const t=TOPO[val('cat')][q==='frente'?1:0];C.forEach((k,i)=>lugar[k]={x:75,y:t+(i+.5)*(192-t)/C.length})}
- $('loc-'+q).hidden=$('ad-'+q).hidden=$('ex-'+q).hidden=!val(q);for(const e of document.querySelectorAll(`[name="loc-${q}"]`)){const some=v&&/^Em/.test(e.value);e.closest('label').hidden=some;if(some&&e.checked)document.querySelector(`[name="loc-${q}"][value="No meio"]`).checked=true;if(e.value==='No meio')e.nextElementSibling.textContent=v?'Centralizado':'No meio'}
+ if(m&&!mexeu[q]&&fa()){const z=geo().z;C.forEach((k,i)=>lugar[k]={x:z[0]+(i+.5)*z[2]/C.length,y:z[1]+z[3]/2})}
+ else if(m&&!mexeu[q]&&laser()){const t=TOPO[val('cat')][q==='frente'?1:0];C.forEach((k,i)=>lugar[k]={x:75,y:t+(i+.5)*(192-t)/C.length})}
+ $('loc-'+q).hidden=$('ad-'+q).hidden=$('ex-'+q).hidden=!val(q);for(const e of document.querySelectorAll(`[name="loc-${q}"]`)){const some=(v||fa())&&/^Em/.test(e.value);e.closest('label').hidden=some;if(some&&e.checked)document.querySelector(`[name="loc-${q}"][value="No meio"]`).checked=true;if(e.value==='No meio')e.nextElementSibling.textContent=fa()?'Padrão':v?'Centralizado':'No meio'}
+ $('ot-'+q).textContent='Onde vai gravar '+nl(q)+'?';$('arr-'+q).classList.toggle('larga',fa());$('gi-'+q).hidden=$('lu-g').hidden=fa();
+ const pc='Tamanho '+Math.round((escala[atual(q)]||1)*100)+'%';$('tz-'+q).children[1].textContent=pc;if(telaLugar===q)$('lu-z').children[1].textContent=pc;
  $('loc-'+q).querySelector('.cores').hidden=m;$('arr-'+q).hidden=loc(q)!=='Outro';for(const b of $('ad-'+q).children)b.disabled=C.length>=MAX_ITENS;
  extra[q].forEach((e,i)=>$('ct-'+e.k).textContent=(e.tipo==='nome'?'Nome ':'Imagem ')+(i+2));
- $('ex-d-'+q).textContent=m?'Toque no nome ou na imagem que quer mudar e arraste até o lugar. O quadro amarelo mostra qual está escolhido.':'Arraste a gravação até o lugar que você quer, ou toque na peça para abrir em tela cheia.';
+ $('ex-d-'+q).textContent=m?'Toque no nome ou na imagem que quer mudar e arraste até o lugar. O quadro colorido mostra qual está escolhido. Use − e + para mudar o tamanho.':'Arraste a gravação até o lugar que você quer, ou toque na peça para abrir em tela cheia. Use − e + para mudar o tamanho.';
  const g=`Deixar ${rotulo(atual(q))} na ${deitado(atual(q))?'horizontal':'vertical'}`;$('gi-'+q).textContent=g;if(telaLugar===q)$('lu-g').textContent=g}}
 /* acha o espaço mais livre da peça para o que acabou de entrar */
-function vaga(q){const t=TOPO[val('cat')][q==='frente'?1:0];let m={x:75,y:124},d=-1e9;for(let y=t+16;y<=178;y+=3){const n=Math.min(...blocos[q].map(b=>Math.abs(y-b.y)-b.h/2));if(n>d){d=n;m={x:75,y}}}return m}
+function vaga(q){if(fa()){const z=geo().z;let m={x:z[0]+z[2]/2,y:z[1]+z[3]/2},d=-1e9;for(let x=z[0]+12;x<=z[0]+z[2]-12;x+=4){const n=Math.min(...blocos[q].map(b=>Math.abs(x-b.x)-b.w/2));if(n>d){d=n;m={x,y:m.y}}}return m}
+ const t=TOPO[val('cat')][q==='frente'?1:0];let m={x:75,y:124},d=-1e9;for(let y=t+16;y<=178;y+=3){const n=Math.min(...blocos[q].map(b=>Math.abs(y-b.y)-b.h/2));if(n>d){d=n;m={x:75,y}}}return m}
 function adicionar(q,tipo){if(chaves(q).length>=MAX_ITENS)return;desenhar();if(!varios(q)&&blocos[q][0])lugar[q]={x:blocos[q][0].x,y:blocos[q][0].y};
  const k=q[0]+ ++seq;$('ex-'+q).insertAdjacentHTML('beforeend',`<div class="cartao" id="ca-${k}"><div class="ct"><b id="ct-${k}"></b><button type="button" data-x="${k}">Tirar</button></div>${tipo==='nome'?`<input class="txt" type="text" id="x-${k}-nome" maxlength="90" autocomplete="off" placeholder="Escreva o nome ou a frase" aria-label="Nome ou frase">${blocoNome(k)}`:`<label class="anexar">Escolher imagem ou PDF<input type="file" id="arq-${k}" accept="image/*,application/pdf"></label><div class="minis" id="m-${k}"></div><p class="dica" id="er-${k}" role="alert"></p>`}</div>`);
  extra[q].push({k,tipo});if(tipo==='nome')ligarNome(k);else $('arq-'+k).addEventListener('change',e=>receber(e,k));
  desenhar();const outros=blocos[q].filter(b=>b.k!==k);blocos[q]=outros;lugar[k]=vaga(q);ativo[q]=k;pid=null;atualizar();if(tipo==='nome')$('x-'+k+'-nome').focus()}
-function tirar(k){const q=ladoDe(k);for(let i;(i=fotos.findIndex(f=>f.lado===k))>=0;)tirarFoto(i);extra[q]=extra[q].filter(e=>e.k!==k);$('ca-'+k).remove();delete lugar[k];delete gira[k];ativo[q]=q;pid=null;atualizar()}
-function onde(k){const o=loc(ladoDe(k));if(o!=='Outro')return deitado(k)?'centralizado':o.toLowerCase();const [x,y,w,h]=CAIXA[val('cat')],p=lugar[k]||{x:75,y:124};return `marcado no desenho: ${Math.round((p.x-x)/w*100)}% da esquerda, ${Math.round((p.y-y)/h*100)}% do topo`}
+function tirar(k){const q=ladoDe(k);for(let i;(i=fotos.findIndex(f=>f.lado===k))>=0;)tirarFoto(i);extra[q]=extra[q].filter(e=>e.k!==k);$('ca-'+k).remove();delete lugar[k];delete gira[k];delete escala[k];ativo[q]=q;pid=null;atualizar()}
+function onde(k){const o=loc(ladoDe(k));if(o!=='Outro')return fa()?'padrão':deitado(k)?'centralizado':o.toLowerCase();const [x,y,w,h]=fa()?geo().z:CAIXA[val('cat')],p=lugar[k]||{x:75,y:124};return `marcado no desenho: ${Math.round((p.x-x)/w*100)}% da esquerda, ${Math.round((p.y-y)/h*100)}% do topo${escala[k]&&escala[k]!==1?', tamanho '+Math.round(escala[k]*100)+'%':''}`}
 const escrito=q=>$('x-'+q+'-nome').value.trim(),fonte=q=>FONTES[val('fonte-'+q)-1];
 function abrir(q,v){$('lf-'+q).hidden=!v;$('ab-'+q).setAttribute('aria-expanded',v)}
 function ligarNome(q){$('ab-'+q).onclick=()=>{const v=$('lf-'+q).hidden;abrir(q,v);if(v&&emTelas)$('lf-'+q).scrollIntoView({block:'nearest'});if(v)$('lf-'+q).querySelector(':checked')?.closest('label').scrollIntoView({block:'nearest'})};
@@ -286,18 +311,20 @@ const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMon
 const qtd=()=>{const n=+$('qtd').value;return Number.isInteger(n)&&n>0?n:0};
 
 /* o que falta preencher: onde fica na página e como dizer */
-const FALTA={cat:'O que você quer personalizar',caneca:'Cor da caneca',fundo:'Fundo da arte',foto:'O que vai no lado 1',lado:'O que vai no lado 2',arte:'Como está a sua arte',grav:'Onde vai a gravação',frente:'O que vai na frente',verso:'O que vai atrás'};
+const FALTA={faca:'Se é faca ou canivete',cabo:'De que lado fica o cabo',cat:'O que você quer personalizar',caneca:'Cor da caneca',fundo:'Fundo da arte',foto:'O que vai no lado 1',lado:'O que vai no lado 2',arte:'Como está a sua arte',grav:'Onde vai a gravação',frente:'O que vai na frente',verso:'O que vai atrás'};
+const FT=q=>LADOS[q]&&fa()?'O que vai na lâmina':FALTA[q];
 function faltas(){const f=[],L=(id,t,p='')=>f.push({id,t,p}),d=$('data').value,G=grupos();
  if(!d||d<hojeISO())L('q-data','O dia');else if(semVaga())L('q-data','Outro dia, porque '+(d===hojeISO()?'hoje':'esse dia')+' não tem mais horário');
- if(!val('turno')&&!(d&&semVaga()))L('q-data','O turno, manhã ou tarde');
- for(const q in Q)if(vale(q)){const v=val(q),s=v&&opc(q,v)[2];if(!v)L('q-'+q,FALTA[q]);else if(det(q,v)===''&&!s.livre)L('q-'+q,FALTA[q]+': '+(LADOS[q]?'escreva o nome ou a frase':s.p.replace(/[?:]$/,'').toLowerCase()));
-  if(v&&LADOS[q]){if(v==='nome'&&!fonte(q))L('q-'+q,FALTA[q]+': escolha a fonte da letra','letra');
-   extra[q].forEach((e,i)=>{const n=`${q==='frente'?'Frente':'Trás'}, ${e.tipo==='nome'?'nome':'imagem'} ${i+2}: `;if(e.tipo==='nome'){if(!escrito(e.k))L('ca-'+e.k,n+'escreva o nome ou a frase');if(!fonte(e.k))L('ca-'+e.k,n+'escolha a fonte da letra')}})}}
- if(laser()&&val('grav')==='volta'&&!$('tema').value.trim())L('q-tema','O tema do 360°');
+ if(!val('turno')&&!(d&&semVaga()))L('q-data','O turno, manhã ou tarde');else if(val('turno')&&!val('hora'))L('q-data','O horário');
+ for(const q in Q)if(vale(q)){const v=val(q),s=v&&opc(q,v)[2];if(!v)L('q-'+q,FT(q));else if(det(q,v)===''&&!s.livre)L('q-'+q,FT(q)+': '+(LADOS[q]?'escreva o nome ou a frase':s.p.replace(/[?:]$/,'').toLowerCase()));
+  if(v&&LADOS[q]){if(v==='nome'&&!fonte(q))L('q-'+q,FT(q)+': escolha a fonte da letra','letra');
+   extra[q].forEach((e,i)=>{const n=`${fa()?'Lâmina':q==='frente'?'Frente':'Trás'}, ${e.tipo==='nome'?'nome':'imagem'} ${i+2}: `;if(e.tipo==='nome'){if(!escrito(e.k))L('ca-'+e.k,n+'escreva o nome ou a frase');if(!fonte(e.k))L('ca-'+e.k,n+'escolha a fonte da letra')}})}}
+ if(laser()&&grav()==='volta'&&!$('tema').value.trim())L('q-tema','O tema do 360°');
  if(vale('arte')&&val('arte')==='um'&&!$('la-1').checked&&!$('la-2').checked)L('q-arte','Em quais lados vai arte');
  if(!$('depois').checked)for(const g of G)if(g.obriga&&!fotos.some(x=>x.lado===g.lado))L(KS.includes(g.lado)?'q-arquivos':'ca-'+g.lado,'Arquivo: '+g.t.toLowerCase());
  if(!qtd())L('q-qtd','Quantidade');
  if(!$('nome').value.trim())L('q-nome','Seu nome');if(!/^\d{10,11}$/.test(fone()))L('q-fone',fone()?'Seu WhatsApp completo, com DDD e todos os números':'Seu WhatsApp, com DDD');
+ if(!val('quem'))L('q-quem','Quem tirou o pedido');
  return f}
 const semVaga=()=>$('turno-m').disabled&&$('turno-t').disabled;
 function dizerFaltas(f){const h=`<b>Ainda não dá para enviar. Falta preencher:</b><ul>${f.map(x=>`<li><button type="button" data-ir="${x.id}" data-p="${x.p}">${esc(x.t)}</button></li>`).join('')}</ul>`;if($('aviso').dataset.h!==h){$('aviso').dataset.h=h;$('aviso').innerHTML=h}}
@@ -312,7 +339,7 @@ function grupos(){const g=[],c=val('cat'),f=val('foto'),o=val('lado');
  if(c==='catalogo')g.push({lado:'c',envio:'c',t:'Foto da arte que você escolheu',obriga:1});
  if(c==='arte'&&val('arte')==='dois')g.push({lado:'d',envio:'12',t:'Arte com os dois lados',obriga:1});
  if(c==='arte'&&val('arte')==='um'){if($('la-1').checked)g.push({lado:'a',envio:'1',t:'Arte do lado 1',obriga:1});if($('la-2').checked)g.push({lado:'b',envio:'2',t:'Arte do lado 2',obriga:1})}
- if(laser())for(const [q,t] of[['frente','da frente'],['verso','de trás']])if(vale(q)&&val(q))chaves(q).forEach((k,i)=>{if(tipoDe(k)==='logo')g.push({lado:arqDe(k),envio:q[0],t:(i?'Imagem '+(i+1)+' ':'Logotipo ou imagem ')+t,obriga:1})});
+ if(laser())for(const [q,t] of[['frente',fa()?'da lâmina':'da frente'],['verso','de trás']])if(vale(q)&&val(q))chaves(q).forEach((k,i)=>{if(tipoDe(k)==='logo')g.push({lado:arqDe(k),envio:q[0],t:(i?'Imagem '+(i+1)+' ':'Logotipo ou imagem ')+t,obriga:1})});
  if(c!=='foto')return g;
  if(['moldura','recorte','inteira'].includes(f))g.push(o==='repetir'?{lado:'1',envio:'12',t:'Foto dos dois lados'}:{lado:'1',envio:'1',t:'Foto do lado 1'});
  if(o==='outra')g.push({lado:'2',envio:'2',t:'Foto do lado 2'});
@@ -326,10 +353,10 @@ function numerar(){const c={};return grupos().flatMap(g=>fotos.filter(f=>f.lado=
 const numFoto=k=>numerar().find(x=>x.f.lado===arqDe(k))?.n;
 /* o que vai para a planilha em cada categoria */
 function campos(){const c=val('cat');
- if(laser()){const s=val('grav'),volta=s==='volta';
+ if(laser()){const s=grav(),volta=s==='volta';
   const um=(k,m)=>{const pe=deitado(k)?'vertical':'horizontal',n=m&&numFoto(k);return tipoDe(k)==='nome'?`Nome ou frase: ${escrito(k).replace(/\|/g,'/')||'____'} (${val('pos-'+k).toLowerCase()}, fonte ${fonte(k)?val('fonte-'+k)+' '+fonte(k):'____'}, ${onde(k)})`:`Logotipo ou imagem${n?', foto '+n:''} (${m||deitado(k)?pe+', ':''}${onde(k)})`};
   const x=q=>!vale(q)?'Nada nesse lado':!val(q)?'____':varios(q)?chaves(q).map((k,i)=>i+1+') '+um(k,1)).join(' | '):um(q);
-  return{caneca:c==='copo'?'Copo térmico':'Garrafa',fundo:'Gravação a laser: '+(s?$('t-grav-'+s).textContent.toLowerCase():'____'),
+  return{caneca:fa()?legFaca():c==='copo'?'Copo térmico':'Garrafa',fundo:'Gravação a laser: '+(fa()?'na lâmina':s?$('t-grav-'+s).textContent.toLowerCase():'____'),
    foto:volta?'Volta toda, tema: '+($('tema').value.trim()||'____'):x('frente'),lado:volta?'Volta toda':x('verso')}}
  if(c==='catalogo')return{fundo:'Conforme a arte',foto:'Arte do catálogo',lado:'Conforme a arte'};
  if(c==='arte'){const d=val('arte')==='dois',x=n=>d?'Arte pronta com os dois lados':$('la-'+n).checked?'Arte do cliente':'Nada nesse lado';return{fundo:'Conforme a arte',foto:x(1),lado:x(2)}}
@@ -337,13 +364,14 @@ function campos(){const c=val('cat');
 function texto(){
  let dia='____';const d=$('data').value,c=val('cat'),k=campos();
  if(d&&d>=hojeISO()){const [a,m,j]=d.split('-').map(Number);dia=new Date(a,m-1,j).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'})}
- const L=[laser()?'*PEDIDO DE GRAVAÇÃO A LASER*':'☕ *PEDIDO DE CANECA PERSONALIZADA*','','*Para o dia:* '+dia+', '+(val('turno').toLowerCase()||'____'),'*Categoria:* '+(NOME[c]||'____')];
- if(laser()){L.push('*Gravação:* '+k.fundo.replace('Gravação a laser: ',''));if(val('grav')==='volta')L.push('*Tema:* '+k.foto.replace('Volta toda, tema: ',''));else{if(vale('frente'))L.push('*Frente:* '+k.foto);if(vale('verso'))L.push('*Trás:* '+k.lado)}}
+ const L=[laser()?'*PEDIDO DE GRAVAÇÃO A LASER*':'☕ *PEDIDO DE CANECA PERSONALIZADA*','','*Para o dia:* '+dia+', '+(val('turno').toLowerCase()||'____')+(val('hora')?', '+val('hora')+'h':''),'*Categoria:* '+(nomeCat()||'____')];
+ if(fa())L.push('*Peça:* '+k.caneca,'*Na lâmina:* '+k.foto);
+ else if(laser()){L.push('*Gravação:* '+k.fundo.replace('Gravação a laser: ',''));if(grav()==='volta')L.push('*Tema:* '+k.foto.replace('Volta toda, tema: ',''));else{if(vale('frente'))L.push('*Frente:* '+k.foto);if(vale('verso'))L.push('*Trás:* '+k.lado)}}
  else if(c)L.push('*Cor da caneca:* '+l('caneca'));
  if(c==='foto')L.push('*Fundo da arte:* '+k.fundo);
  if(c==='foto'||(c==='arte'&&val('arte')))L.push('*Lado 1:* '+k.foto,'*Lado 2:* '+k.lado);
  if($('obs').value.trim())L.push('*Observação:* '+$('obs').value.trim());
- L.push('*Quantidade:* '+(qtd()||'____'),'*Nome:* '+($('nome').value.trim()||'____'));
+ L.push('*Quantidade:* '+(qtd()||'____'),'*Nome:* '+($('nome').value.trim()||'____'),'*Quem tirou o pedido:* '+(val('quem')||'____'));
  return L.join('\n')}
 
 /* ---------- desenho ---------- */
@@ -396,34 +424,48 @@ function peca(c,x,k,arte,leg,frente){
  ${c==='copo'?'<rect x="17" y="26" width="116" height="14" rx="6" fill="#2f2b38"/><rect x="62" y="21" width="34" height="7" rx="3" fill="#4b4557"/><rect x="21" y="39" width="108" height="8" rx="3" fill="#d5d9df"/>':'<rect x="54" y="12" width="42" height="22" rx="6" fill="#2f2b38"/><rect x="58" y="33" width="34" height="9" fill="#d5d9df"/>'}
  <path d="${FORMA[c]}" fill="#24222b"/><g clip-path="url(#p${k})"><rect x="${c==='copo'?33:36}" y="50" width="6" height="150" fill="#fff" opacity=".14"/><rect y="199" width="150" height="10" fill="#c3c8d0"/>${arte}${frente?marca(c):''}</g>
  <text x="75" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">${leg}</text></g>`}
+/* faca e canivete: a lâmina é de aço, e o laser deixa a marca escura */
+const LAMINA={faca:[126,38,160,34],canivete:[158,42,126,29]};
+function geoFaca(t,dir){const z=[...LAMINA[t]];if(dir==='direita')z[0]=320-z[0]-z[2];return{t,dir,z}}
+function pecaFaca(g,x,y,e,k,arte,leg){const vira=g.dir==='direita'?' transform="translate(320 0) scale(-1 1)"':'',fc=g.t==='faca',L=fc?'M120 35H262Q300 37 313 51Q290 78 240 80H127Q120 80 120 73Z':'M150 39H262Q296 42 308 54Q286 74 242 76H150Z';
+ return `<g transform="translate(${x} ${y}) scale(${e})"><defs><linearGradient id="pr${k}" x2="1" y2="1"><stop stop-color="#3d424b"/><stop offset="1" stop-color="#1d2026"/></linearGradient><linearGradient id="la${k}" x2="0" y2="1"><stop stop-color="#f3f5f8"/><stop offset=".6" stop-color="#cfd4dc"/><stop offset="1" stop-color="#eef1f5"/></linearGradient><filter id="dk${k}"><feColorMatrix values="0 0 0 0 .14 0 0 0 0 .15 0 0 0 0 .18 0 0 0 1 0"/></filter><clipPath id="p${k}"><path d="${L}"${vira}/></clipPath></defs><ellipse cx="160" cy="90" rx="148" ry="6" fill="#2b0f4d" opacity=".45"/>
+ <g${vira}><path d="${L}" fill="url(#la${k})"/>${fc?'<path d="M127 75H240Q282 73 306 53" fill="none" stroke="#9aa1ad" stroke-width="1.2"/><path d="M104 34Q114 34 114 42V72Q114 78 104 78L32 85Q10 87 8 72V46Q9 33 24 33Z" fill="#3b2317"/><g fill="#d9c08a"><circle cx="32" cy="58" r="3.5"/><circle cx="62" cy="57" r="3.5"/><circle cx="92" cy="56" r="3.5"/></g><rect x="112" y="33" width="9" height="49" rx="3" fill="#aab0ba"/>':'<path d="M176 46H200" stroke="#8d939e" stroke-width="2.5" stroke-linecap="round"/><path d="M20 33H140Q154 33 154 46V66Q154 80 140 80H28Q8 80 8 60V46Q8 33 20 33Z" fill="#2f2b38"/><path d="M20 38H138" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/><circle cx="143" cy="56" r="5" fill="#aab0ba"/><circle cx="20" cy="57" r="4" fill="#aab0ba"/>'}</g>
+ <g clip-path="url(#p${k})">${arte}</g><text x="160" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">${leg}</text></g>`}
+const tamFaca=(n,nome,g)=>nome?n>1?[g.z[2]/n-5,g.z[3]*.85,16]:[g.z[2]*.8,g.z[3]*.88,26]:n>1?[Math.min(g.z[3],g.z[2]/n-5),Math.min(g.z[3],g.z[2]/n-5)]:[g.z[3]*1.5,g.z[3]];
+function porFaca(g,b,p){const [x,y,w,h]=g.z,lim=(v,i,f)=>i>f?(i+f)/2:Math.min(f,Math.max(i,v));p=p||{x:x+w/2,y:y+h/2};return{x:lim(p.x,x+b.w/2,x+w-b.w/2),y:lim(p.y,y+b.h/2,y+h-b.h/2)}}
+/* aumenta ou diminui um bloco */
+const escalar=(b,e)=>e===1?b:{w:b.w*e,h:b.h*e,s:(x,y)=>`<g transform="translate(${x} ${y}) scale(${e})">${b.s(0,0)}</g>`};
 /* cada gravação é um bloco com largura, altura e desenho em volta do ponto 0,0 */
 const medir=document.createElement('canvas').getContext('2d');
 function prata(t,fam,k,W,H,max,vert){const L=[''];for(const p of t.split(/\s+/)){const u=L[L.length-1];if(u&&(u+' '+p).length>max)L.push(p);else L[L.length-1]=(u+' '+p).trim()}
  medir.font=`100px "${fam}",cursive`;const m=Math.max(1,...L.map(s=>medir.measureText(s).width)),f=Math.min(44,100*W/m,H/L.length/1.2),w=m*f/100,h=L.length*f*1.2;
  return{w:vert?h:w,h:vert?w:h,s:(x,y)=>`<g transform="translate(${x} ${y})${vert?' rotate(-90)':''}">${L.map((s,i)=>`<text y="${(i-(L.length-1)/2)*f*1.2+f*.32}" text-anchor="middle" font-size="${f}" font-family="'${fam}',cursive" fill="url(#pr${k})">${esc(s)}</text>`).join('')}</g>`}}
-const moldura=(t,w=74,h=60)=>({w,h,s:(x,y)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" fill="none" stroke="#dfe3e8" stroke-width="2" stroke-dasharray="6 5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${Math.min(12.5,w/t.length*1.7)}" font-weight="700" fill="#dfe3e8" font-family="Nunito,sans-serif">${t}</text>`});
+const moldura=(t,w=74,h=60,cor='#dfe3e8')=>({w,h,s:(x,y)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${Math.min(7,h/5)}" fill="none" stroke="${cor}" stroke-width="2" stroke-dasharray="6 5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${Math.min(12.5,w/t.length*1.7)}" font-weight="700" fill="${cor}" font-family="Nunito,sans-serif">${t}</text>`});
 /* tamanho máximo do nome em cada posição, e o ponto onde o bloco fica sem sair da peça */
 const cabe=(v,o,fr)=>v?o==='Outro'?[96,40,20]:[fr?92:120,56,20]:o==='Outro'?[58,50,11]:o==='No meio'?[80,fr?90:100,11]:[80,54,11];
 /* largura, altura e letras por linha; com mais de um no mesmo lado, cada um fica menor */
 const tam=(n,nome,v,o,fr)=>!nome?n>1?[n>3?26:n>2?34:42,n>3?26:n>2?34:42]:o==='Outro'?[54,54]:o==='No meio'?[78,92]:[78,56]:n>1?v?[n>2?70:84,24,24]:[58,n>2?24:34,14]:cabe(v,o,fr);
 function por(c,o,b,p,fr){const t=TOPO[c][fr?1:0],a=t+b.h/2,z=192-b.h/2,lim=(v,i,f)=>i>f?(i+f)/2:Math.min(f,Math.max(i,v)),fora=o==='Outro'&&p;
  const y=lim(fora?p.y:o==='Em cima'?0:o==='Embaixo'?999:fr?(t+192)/2:124,a,z),d=Math.max(0,(c==='copo'?50-(y+b.h/2-44)*.09:42)-b.w/2);return{x:lim(fora?p.x:75,75-d,75+d),y}}
-function gravado(q,k){blocos[q]=[];if(!vale(q))return '';const c=val('cat'),o=loc(q),fr=q==='frente',C=chaves(q),n=C.length;if(!val(q))return moldura(fr?'frente':'trás').s(75,fr?142:124);
- return C.map((K,i)=>{const nome=tipoDe(K)==='nome',v=deitado(K),[w,h,max]=tam(n,nome,v,o,fr),f=fotos.find(f=>f.lado===arqDe(K));
-  const b=nome?prata(escrito(K)||(i?'Nome '+(i+1):'Seu nome'),fonte(K)||'Pacifico',k,w,h,max,v):!f?.prata?moldura(!f?n>1?'imagem '+(i+1):'sua imagem':f.f.type==='application/pdf'?'PDF':'imagem',Math.min(w,74),Math.min(h,60)):{w,h,s:(x,y)=>`<image href="${f.prata}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"${v?` transform="rotate(-90 ${x} ${y})"`:''}/>`};
-  const p=por(c,o,b,lugar[K],fr);if(o==='Outro')lugar[K]=p;blocos[q].push({k:K,x:p.x,y:p.y,w:b.w,h:b.h});const sim=atual(q)===K;
-  return b.s(p.x,p.y)+(k[1]?`<rect x="${p.x-b.w/2-3}" y="${p.y-b.h/2-3}" width="${b.w+6}" height="${b.h+6}" rx="5" fill="none" stroke="${sim?'#ffd01f':'#ffffff70'}" stroke-width="${sim?1.8:1}" stroke-dasharray="4 3"/>`:'')}).join('')}
+function gravado(q,k){blocos[q]=[];if(!vale(q))return '';const c=val('cat'),o=loc(q),fr=q==='frente',C=chaves(q),n=C.length;if(!val(q)){if(!fa())return moldura(fr?'frente':'trás').s(75,fr?142:124);const g=geo().z;return moldura('gravação',90,26,'#4b515c').s(g[0]+g[2]/2,g[1]+g[3]/2)}
+ return C.map((K,i)=>{const nome=tipoDe(K)==='nome',v=deitado(K),G=fa()?geo():null,[w,h,max]=G?tamFaca(n,nome,G):tam(n,nome,v,o,fr),f=fotos.find(f=>f.lado===arqDe(K));
+  const cru=nome?prata(escrito(K)||(i?'Nome '+(i+1):'Seu nome'),fonte(K)||'Pacifico',k,w,h,max,v):!f?.prata?moldura(!f?n>1?'imagem '+(i+1):'sua imagem':f.f.type==='application/pdf'?'PDF':'imagem',Math.min(w,74),Math.min(h,60),G?'#4b515c':undefined):{w,h,s:(x,y)=>`<image${G?` filter="url(#dk${k})"`:''} href="${f.prata}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"${v?` transform="rotate(-90 ${x} ${y})"`:''}/>`};
+  let e=o==='Outro'?escala[K]||1:1;const teto=G?[G.z[2],G.z[3]*1.1]:[c==='copo'?80:74,130],maxi=Math.min(teto[0]/cru.w,teto[1]/cru.h);if(e>1&&e>maxi)e=escala[K]=Math.max(1,Math.floor(maxi*10)/10);
+  const b=escalar(cru,e),p=G?porFaca(G,b,o==='Outro'&&lugar[K]):por(c,o,b,lugar[K],fr);if(o==='Outro')lugar[K]=p;blocos[q].push({k:K,x:p.x,y:p.y,w:b.w,h:b.h});const sim=atual(q)===K;
+  return b.s(p.x,p.y)+(k[1]?`<rect x="${p.x-b.w/2-3}" y="${p.y-b.h/2-3}" width="${b.w+6}" height="${b.h+6}" rx="5" fill="none" stroke="${sim?G?'#e6217f':'#ffd01f':G?'#5b5166':'#ffffff70'}" stroke-width="${sim?1.8:1}" stroke-dasharray="4 3"/>`:'')}).join('')}
 /* deixa a imagem prateada: em fundo claro ou transparente grava o desenho, em fundo escuro grava as partes claras */
 async function pratear(x){if(x.f.type==='application/pdf')return;try{const m=new Image();m.src=x.url;await m.decode();const k=Math.min(1,360/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});
   const w=c.width=Math.max(1,Math.round(m.naturalWidth*k)),h=c.height=Math.max(1,Math.round(m.naturalHeight*k));g.drawImage(m,0,0,w,h);const I=g.getImageData(0,0,w,h),d=I.data,luz=i=>(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;
   const cantos=[0,w-1,(h-1)*w,h*w-1].map(i=>i*4),vaza=cantos.some(i=>d[i+3]<128),claro=cantos.reduce((s,i)=>s+luz(i),0)/4>.6;let soma=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>128){soma+=luz(i);n++}
   const escuro=soma/(n||1)<.5;for(let i=0;i<d.length;i+=4){const z=luz(i),a=vaza?Math.max(.4,escuro?1-z:z):claro?1-z:z;d[i+3]*=a;d[i]=226;d[i+1]=230;d[i+2]=235}
   g.putImageData(I,0,0);x.prata=c.toDataURL();desenhar()}catch{}}
-function desenharLaser(){if(val('grav')!=='volta')return peca(val('cat'),40,'f',gravado('frente','f'),'Frente',1)+peca(val('cat'),310,'v',gravado('verso','v'),'Trás');
+const legFaca=()=>(val('faca')==='canivete'?'Canivete':'Faca')+', cabo do lado '+(val('cabo')==='direita'?'direito':'esquerdo');
+function desenharLaser(){if(fa())return pecaFaca(geo(),10,34,1.5,'f',gravado('frente','f'),val('cabo')?legFaca():'Lâmina');
+ if(grav()!=='volta')return peca(val('cat'),40,'f',gravado('frente','f'),'Frente',1)+peca(val('cat'),310,'v',gravado('verso','v'),'Trás');
  const folha=[60,86,172,196].map((y,i)=>[0,1,2,3,4].map(j=>`<g transform="translate(${8+j*32+(i%2)*14} ${y}) rotate(${(i+j)%2?35:-35}) scale(.8)" fill="none" stroke="#dfe3e8" stroke-width="2.4"><path d="M0 -13Q11 0 0 13Q-11 0 0 -13ZM0 -9V16"/></g>`).join('')).join(''),t=$('tema').value.trim()||'seu tema';
  return [['f',40,'Frente'],['v',310,'Trás']].map(([k,x,n])=>peca(val('cat'),x,k,folha+prata(t,'Pacifico',k,76,62,11).s(75,124),n,k==='f')).join('')}
 function desenhar(){
- if(laser()){$('desenho').innerHTML=desenharLaser();for(const q of['frente','verso'])if(vale(q)&&loc(q)==='Outro')for(const [e,k] of[[$('ar-'+q),'g'],...(telaLugar===q?[[$('lu-s'),'h']]:[])])e.innerHTML=peca(val('cat'),0,q[0]+k,gravado(q,q[0]+k),'',q==='frente');return}
+ if(laser()){$('desenho').innerHTML=desenharLaser();for(const q of['frente','verso'])if(vale(q)&&loc(q)==='Outro')for(const [e,k] of[[$('ar-'+q),'g'],...(telaLugar===q?[[$('lu-s'),'h']]:[])]){e.setAttribute('viewBox',fa()?'0 0 320 110':'5 0 140 212');e.innerHTML=fa()?pecaFaca(geo(),0,0,1,q[0]+k,gravado(q,q[0]+k),''):peca(val('cat'),0,q[0]+k,gravado(q,q[0]+k),'',q==='frente')}return}
  const cat=val('cat'),f=cat==='foto'?val('foto'):'',l=cat==='foto'?val('lado'):'',c=CORES_ALCA.find(c=>c[0]===val('c-caneca-alca'));
  const cor=val('caneca')==='alca'?(c?c[1]:'#b9a6d3'):'#f1ecf7';
  const a=!f?vazio('lado 1'):f==='sem'?'':f==='nome'?frase($('x-foto-nome').value.trim()||'Seu nome'):foto(pessoa,f)+legenda($('x-foto-'+f).value);
@@ -434,15 +476,15 @@ function desenhar(){
  $('desenho').innerHTML=caneca(40,true,A,cor,'Lado 1')+caneca(310,false,B,cor,'Lado 2')}
 
 /* desenho em tela cheia, chegando perto do nome ou da imagem do lado tocado */
-const cheio=g=>!!g.querySelector('g[clip-path] :is(text,image)')&&!g.querySelector('g[clip-path] rect[stroke-dasharray]');
+const cheio=g=>!!g&&!!g.querySelector('g[clip-path] :is(text,image)')&&!g.querySelector('g[clip-path] rect[stroke-dasharray]');
 /* giro: 0, 90 ou -90. Serve para quando o celular está com a rotação travada */
 let giro=0,ladoZ=0;const largo=()=>innerWidth>innerHeight;
 function girar(g){giro=largo()?0:g;const d=$('z-d');d.style.setProperty('--giro',giro+'deg');d.classList.toggle('gira',!!giro);d.classList.toggle('deitado',!!giro||innerHeight<520)}
 function ampliar(i){ladoZ=i;const era=giro;girar(0);const z=$('z-s');z.innerHTML=$('desenho').innerHTML;z.setAttribute('viewBox','0 0 500 240');if(!$('zoom').open){$('zoom').showModal();virou=desde=0;addEventListener('devicemotion',sensor)}
  const g=z.children[i],A=(cheio(g)?[...g.querySelectorAll('g[clip-path] :is(text,image)')]:[g]).map(e=>e.getBoundingClientRect()),M=z.getScreenCTM(),x=Math.min(...A.map(r=>r.left)),y=Math.min(...A.map(r=>r.top)),w=(Math.max(...A.map(r=>r.right))-x)/M.a,h=(Math.max(...A.map(r=>r.bottom))-y)/M.d;
  const W=Math.max(60,w*1.2),H=Math.max(60,h*1.3);z.setAttribute('viewBox',[(x-M.e)/M.a+w/2-W/2,(y-M.f)/M.d+h/2-H/2,W,H].join(' '));
- $('z-l').innerHTML=[...z.children].map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===i}">${c.lastElementChild.textContent}</button>`).join('')+(largo()?'':'<button type="button" class="girar">⟳ Girar</button>');girar(era)}
-$('desenho').onclick=e=>{const C=[...$('desenho').children],r=$('desenho').getBoundingClientRect(),i=e.clientX>r.left+r.width/2?1:0;ampliar(!cheio(C[i])&&cheio(C[1-i])?1-i:i)};
+ $('z-l').innerHTML=(z.children.length>1?[...z.children]:[]).map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===i}">${c.lastElementChild.textContent}</button>`).join('')+(largo()?'':'<button type="button" class="girar">⟳ Girar</button>');girar(era)}
+$('desenho').onclick=e=>{const C=[...$('desenho').children],r=$('desenho').getBoundingClientRect(),i=C.length>1&&e.clientX>r.left+r.width/2?1:0;ampliar(!cheio(C[i])&&cheio(C[1-i])?1-i:i)};
 $('desenho').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ampliar(cheio($('desenho').children[0])||!cheio($('desenho').children[1])?0:1)}};
 $('z-l').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.className)girar(giro?0:90);else ampliar(+b.dataset.k)};
 addEventListener('resize',()=>{if($('zoom').open)ampliar(ladoZ)});
@@ -460,15 +502,16 @@ async function buscarVagas(){if(!DIRETO)return;try{vagas=await post({tipo:'vagas
 const KS=['1','2','c','d','a','b','f','v'];
 let tentou=false;
 function atualizar(){
- verTurnos();
+ verTurnos();acertarForma();const tn=val('turno');$('horas').hidden=!tn;for(const e of $('horas').querySelectorAll('label')){e.hidden=e.dataset.t!==tn;if(e.hidden)e.firstChild.checked=false}
+ document.body.classList.toggle('faca',fa());$('simb').hidden=fa();$('q-frente').querySelector('legend').textContent='O que vai '+nl('frente')+'?';
  for(const q in Q)$('q-'+q).hidden=!vale(q);
- const cat=val('cat');$('q-obs').hidden=!cat;$('q-tema').hidden=!laser()||val('grav')!=='volta';verFontes();verLugar();$('obs').placeholder=laser()?'Ex.: marca do copo, gravar o nome maior':'Ex.: centralizar o nome, deixar a foto mais clara';$('s-lados').hidden=val('arte')!=='um';
+ const cat=val('cat');$('q-obs').hidden=!cat;$('q-tema').hidden=!laser()||grav()!=='volta';verFontes();verLugar();$('obs').placeholder=fa()?'Ex.: marca e tamanho da faca':laser()?'Ex.: marca do copo, gravar o nome maior':'Ex.: centralizar o nome, deixar a foto mais clara';$('s-lados').hidden=val('arte')!=='um';
  for(const q in Q)for(const [v,,s] of Q[q])if(s){const id=q+'-'+v;$('s-'+id).hidden=val(q)!==v;if(s.cores)$('x-'+id).hidden=val('c-'+id)!=='Outra cor'}
  $('t-lado-repetir').textContent={nome:'Repetir o mesmo nome ou frase',sem:'Repetir o lado 1'}[val('foto')]||'Repetir a mesma foto';
  const G=grupos();$('lembrete').hidden=true;$('breve').hidden=cat!=='catalogo';$('dep-op').hidden=!G.some(g=>g.obriga&&!fotos.some(x=>x.lado===g.lado));$('q-arquivos').hidden=$('dep-op').hidden&&!G.some(g=>KS.includes(g.lado));
  for(const n of KS){const g=G.find(g=>g.lado===n);$('g-'+n).hidden=!g;if(g)$('gt-'+n).textContent=g.t}
- $('arq-t').textContent={catalogo:'Arte do catálogo',arte:'Envie a sua arte',copo:'Arquivos da gravação',garrafa:'Arquivos da gravação'}[cat]||'Suas fotos';
- $("arq-txt").textContent=cat==='catalogo'?'Por enquanto, tire uma foto da arte que você escolheu ou procure a imagem no celular.':cat==='arte'?'Aceita imagem ou PDF, até 15 MB cada. O arquivo vai no original.':laser()?'Aceita imagem ou PDF, até 15 MB cada. A gravação sai prateada, sem cor.':'';
+ $('arq-t').textContent={catalogo:'Arte do catálogo',arte:'Envie a sua arte',copo:'Arquivos da gravação',garrafa:'Arquivos da gravação',faca:'Arquivos da gravação'}[cat]||'Suas fotos';
+ $("arq-txt").textContent=cat==='catalogo'?'Por enquanto, tire uma foto da arte que você escolheu ou procure a imagem no celular.':cat==='arte'?'Aceita imagem ou PDF, até 15 MB cada. O arquivo vai no original.':laser()?'Aceita imagem ou PDF, até 15 MB cada. A gravação sai '+(fa()?'em um tom só, sem cor.':'prateada, sem cor.'):'';
  $('arq-l').textContent='O envio começa assim que você escolhe.'+(laser()?'':' Até 3 arquivos em cada parte.')+(cat==='foto'?' Se preferir, mande depois pelo WhatsApp da loja.':'');
  const t=texto(),f=faltas();
  $('zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
@@ -477,15 +520,15 @@ function atualizar(){
 /* ---------- passo a passo ---------- */
 let emTelas=false,aqui='q-data',nTela=0;
 /* o que fazer em cada tela */
-const COMO={data:'Toque no campo e escolha o dia. Depois toque em Manhã ou Tarde.',cat:'Toque em uma das opções.',grav:'Toque no lugar em que você quer a gravação.',tema:'Escreva o tema que você quer.',caneca:'Toque no tipo de caneca. Se aparecerem cores, toque em uma também.',fundo:'Toque no que vai atrás da foto. Se aparecerem cores, toque em uma também.',foto:'Toque no que vai nesse lado. Se quiser nome ou frase, escreva no campo.',lado:'Toque no que vai do outro lado. Se quiser nome ou frase, escreva no campo.',arte:'Toque em como estão os seus arquivos.',obs:'Escreva algo que a loja precisa saber. Se não tiver nada, toque em OK.',qtd:'Use os botões − e + para escolher quantas peças.',nome:'Escreva o seu nome.',fone:'Escreva com o DDD, por exemplo 44 90000-0000.',
+const COMO={data:'Toque no campo e escolha o dia. Depois toque em Manhã ou Tarde e no horário.',faca:'Toque em uma das opções.',cabo:'Olhe para o lado da lâmina que vai receber a gravação e toque em onde fica o cabo. O desenho mostra como fica.',quem:'Toque no nome de quem atendeu. Se você está fazendo sozinho, toque na última opção.',cat:'Toque em uma das opções.',grav:'Toque no lugar em que você quer a gravação.',tema:'Escreva o tema que você quer.',caneca:'Toque no tipo de caneca. Se aparecerem cores, toque em uma também.',fundo:'Toque no que vai atrás da foto. Se aparecerem cores, toque em uma também.',foto:'Toque no que vai nesse lado. Se quiser nome ou frase, escreva no campo.',lado:'Toque no que vai do outro lado. Se quiser nome ou frase, escreva no campo.',arte:'Toque em como estão os seus arquivos.',obs:'Escreva algo que a loja precisa saber. Se não tiver nada, toque em OK.',qtd:'Use os botões − e + para escolher quantas peças.',nome:'Escreva o seu nome.',fone:'Escreva com o DDD, por exemplo 44 90000-0000.',
  oque:'Toque em nome ou em imagem. Se for nome, escreva do jeito que você quer.',letra:'Escolha se o nome fica deitado ou em pé. Depois toque em “Escolher a fonte” e na letra que você gostar.',mais:'Toque em um botão para adicionar. Se for só isso, toque em OK.'};
-function como(t){const q=t.id.slice(2);if(t.p==='lugar')return varios(q)?'':'Toque no lugar que você quer. Em “Outro”, você arrasta com o dedo.';
+function como(t){const q=t.id.slice(2);if(fa()&&t.p==='letra')return 'Toque em “Escolher a fonte” e na letra que você gostar.';if(t.p==='lugar')return varios(q)?'':fa()?'“Padrão” é no centro da lâmina. Em “Outro”, você arrasta e muda o tamanho.':'Toque no lugar que você quer. Em “Outro”, você arrasta com o dedo.';
  if(q==='arquivos')return val('cat')==='foto'?'Toque em “Escolher foto”. Se preferir mandar depois pelo WhatsApp, toque em OK.':'Toque no botão tracejado e escolha o arquivo. Se não tiver agora, marque “Vou enviar a arte depois”.';return t.s||COMO[t.p||q]||''}
 const nomeTela=t=>t.p?t.id+'|'+t.p:t.id;
 /* as telas saem das perguntas que valem para o que já foi escolhido */
-function telas(){const T=[];for(const f of $('form').querySelectorAll(':scope>fieldset')){if(f.hidden)continue;const q=f.id.slice(2),t=f.querySelector('legend').textContent,n=q==='frente'?'na frente':'atrás';
+function telas(){const T=[];for(const f of $('form').querySelectorAll(':scope>fieldset')){if(f.hidden)continue;const q=f.id.slice(2),t=f.querySelector('legend').textContent,n=nl(q);
   T.push({id:f.id,p:LADOS[q]?'oque':'',t});
-  if(LADOS[q]&&val(q)){if(val(q)==='nome')T.push({id:f.id,p:'letra',t:'Como fica o nome '+n+'?'});T.push({id:f.id,p:'mais',t:'Quer gravar mais alguma coisa '+n+'?'},{id:f.id,p:'lugar',t:'Onde vai gravar '+n+'?'})}}
+  if(LADOS[q]&&val(q)){if(val(q)==='nome')T.push({id:f.id,p:'letra',t:fa()?'Qual letra para o nome?':'Como fica o nome '+n+'?'});T.push({id:f.id,p:'mais',t:'Quer gravar mais alguma coisa '+n+'?'},{id:f.id,p:'lugar',t:'Onde vai gravar '+n+'?'})}}
  T.push({id:'fim',p:'',t:'Pronto para enviar?',s:'Toque em Enviar pedido para conferir tudo antes de confirmar.'});return T}
 const faltaNa=t=>faltas().filter(x=>x.id.startsWith('ca-')?t.p==='mais'&&t.id==='q-'+ladoDe(x.id.slice(3)):x.id===t.id&&(x.p||(LADOS[t.id.slice(2)]?'oque':''))===t.p);
 function mostrarTela(){const T=telas();let i=T.findIndex(t=>nomeTela(t)===aqui);if(i<0){i=Math.min(nTela,T.length-1);aqui=nomeTela(T[i])}nTela=i;const t=T[i],fim=t.id==='fim';
@@ -519,7 +562,7 @@ $('copiar').onclick=async()=>{if(!completo())return;const b=$('copiar');
  try{await navigator.clipboard.writeText(texto());b.textContent='Pedido copiado'}
  catch{const r=getSelection();r.selectAllChildren($('resumo'));b.textContent='Selecionado: toque em copiar'}
  setTimeout(()=>b.textContent='Copiar pedido',2500)};
-$('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();for(const q of['frente','verso']){abrir(q,false);for(const e of[...extra[q]])tirar(e.k);delete lugar[q];delete gira[q];delete mexeu[q];ativo[q]=q}$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;calar();document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));aqui='q-data';atualizar();scrollTo(0,0)};
+$('limpar').onclick=()=>{const n=$('nome').value,w=$('fone').value;$('form').reset();for(const q of['frente','verso']){abrir(q,false);for(const e of[...extra[q]])tirar(e.k);delete lugar[q];delete gira[q];delete escala[q];delete mexeu[q];ativo[q]=q}$('nome').value=n;$('fone').value=w;fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];pid=null;miniaturas();tentou=false;calar();document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));aqui='q-data';atualizar();scrollTo(0,0)};
 
 /* ---------- pedido direto para a planilha ---------- */
 function miniaturas(){for(const n of[...KS,...todas().filter(k=>$('m-'+k))])$('m-'+n).innerHTML=fotos.map((f,i)=>f.lado===n?`<div>${f.f.type==='application/pdf'?`<b class="pdf">PDF</b><small class="nm">${esc(f.f.name)}</small>`:`<img src="${f.url}" alt="Imagem escolhida">`}<button type="button" data-i="${i}" aria-label="Tirar este arquivo">×</button><progress id="b-${f.cod}" max="100" aria-label="Envio da foto"></progress><span id="p-${f.cod}"></span></div>`:'').join('');fotos.forEach(andar)}
@@ -577,7 +620,7 @@ async function mandar(){if(enviando||!completo())return;
   const total=()=>{b.textContent=`Enviando ${fila.length===1?'arquivo':'arquivos'}: ${Math.floor(fila.reduce((s,{f})=>s+pct(f),0)/fila.length)}%`};
   if(fila.some(({f})=>f.subindo)){total();for(const {f} of fila)f.aoAndar=total;await Promise.all(fila.map(({f})=>f.sobe.then(total)));b.textContent='Enviando pedido...'}
   const prontas=fila.filter(x=>x.f.previa&&!x.f.foi),id=pid;
-  const r=await post({tipo:'pedido',id,categoria:NOME[val('cat')],nome:$('nome').value.trim(),whatsapp:fone(),caneca:l('caneca'),...campos(),obs:$('obs').value.trim(),quantidade:qtd(),dia:$('data').value,turno:val('turno'),fotos:prontas.map(x=>({previa:x.f.cod,lado:x.lado,n:x.n}))});
+  const r=await post({tipo:'pedido',id,categoria:nomeCat(),hora:val('hora'),quem:val('quem'),nome:$('nome').value.trim(),whatsapp:fone(),caneca:l('caneca'),...campos(),obs:$('obs').value.trim(),quantidade:qtd(),dia:$('data').value,turno:val('turno'),fotos:prontas.map(x=>({previa:x.f.cod,lado:x.lado,n:x.n}))});
   for(const x of prontas)x.f.foi=true;
   /* arquivo que não subiu antes: manda agora, inteiro */
   const inteira=async({f,n,lado})=>{for(let t=0;t<2;t++)try{const a=f.leve||f.f;await post({tipo:'foto',id,lado,n,mime:a.type,dados:await base64(a)});f.foi=true;return true}catch{}return false};
